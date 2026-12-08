@@ -176,7 +176,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--art-p
 .hero.has-art .hero-text{background:var(--field);padding:24px 28px;border-radius:6px;max-width:34rem}
 .art-slot.has-art:not(.hero){padding-block:clamp(90px,14vw,190px)}
 .art-slot.has-art .head>*{background:var(--paper);padding:14px 18px;border-radius:6px;width:fit-content}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 
 /* little motions on clickable things (no page transitions). Turned off for people who ask for less motion. */
 .btn,.filters button,.top nav a,.ink-btn svg,.card,.foot a,#copy{transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,color .15s ease,border-color .15s ease,background-size .2s ease}

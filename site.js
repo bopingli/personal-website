@@ -11,7 +11,7 @@ window.ART = {
   projects: "",           // banner at the top of Projects
   resume: "",             // banner at the top of Resume
   contact: "",            // banner at the top of Contact
-  portrait: ""            // your photo or self-portrait on About, e.g. "images/me.jpg"
+  portrait: "images/me.webp" // your photo or self-portrait on About ("" brings back the drawing)
 };
 
 /* ============================================================
@@ -123,6 +123,6 @@ window.PROJECTS = [
   const pf = document.querySelector(".portrait");
   if (pf && A.portrait){
     const im = new Image(); im.src = A.portrait; im.alt = "Photo of Boping Li";
-    pf.replaceChildren(im);
+    pf.replaceChildren(im); pf.removeAttribute("aria-hidden");
   }
 }
