@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boping Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>try{var k=localStorage.getItem("ink");if(k)document.documentElement.dataset.ink=k}catch(e){}</script>
+</head>
+<body data-page="home">
+<!-- Top banner: the same on every page. Change the name here and in the footer. -->
+<header class="top">
+  <div class="brand"><button class="ink-btn" type="button" id="ink-btn" aria-label="Change colour scheme" title="Change colours"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="11" cy="15" r="10" style="fill:var(--ink-b)"/><circle cx="19" cy="15" r="10" style="fill:var(--ink-p);mix-blend-mode:multiply"/></svg></button><a href="index.html">Boping Li</a></div>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<!-- art-slot: set ART.home in site.js to show your own art here instead of the drawing -->
+<section class="hero band on-blue art-slot">
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice">
+      <defs>
+        <pattern id="dw" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3" fill="#fff" opacity=".28"/></pattern>
+        <pattern id="dp" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3.6" style="fill:var(--ink-p)"/></pattern>
+      </defs>
+      <circle cx="770" cy="120" r="100" fill="url(#dw)"/>
+      <circle cx="935" cy="255" r="205" style="fill:var(--ink-y)"/>
+      <circle cx="1105" cy="105" r="110" fill="url(#dp)"/>
+      <!-- desk -->
+      <rect x="640" y="500" width="600" height="18" rx="4" fill="#17181d"/>
+      <rect x="640" y="500" width="600" height="4" fill="#fff" opacity=".35"/>
+      <rect x="668" y="518" width="22" height="90" fill="#17181d"/>
+      <polygon points="700,500 1090,500 1130,516 680,516" fill="#000" opacity=".3"/>
+      <!-- dev board with a chip -->
+      <rect x="648" y="440" width="140" height="60" rx="4" style="fill:var(--ink-p)"/>
+      <rect x="696" y="452" width="40" height="36" rx="2" fill="#17181d"/>
+      <g style="fill:var(--ink-y)"><rect x="690" y="456" width="6" height="4"/><rect x="690" y="466" width="6" height="4"/><rect x="690" y="476" width="6" height="4"/><rect x="736" y="456" width="6" height="4"/><rect x="736" y="466" width="6" height="4"/><rect x="736" y="476" width="6" height="4"/></g>
+      <circle cx="664" cy="456" r="5" fill="#fff"/><circle cx="772" cy="484" r="5" fill="#fff"/>
+      <path d="M664 456 V484 H692 M742 470 H772 V484" fill="none" stroke="#fff" stroke-width="3"/>
+      <!-- laptop -->
+      <rect x="752" y="244" width="340" height="232" rx="12" fill="none" stroke="#17181d" stroke-width="3" opacity=".55"/>
+      <rect x="744" y="250" width="340" height="232" rx="12" fill="#f4f5f7"/>
+      <rect x="760" y="266" width="308" height="198" rx="4" style="fill:var(--ink-p)"/>
+      <g fill="#fff">
+        <rect x="778" y="286" width="90" height="9" rx="4.5"/><rect x="876" y="286" width="60" height="9" rx="4.5" style="fill:var(--ink-y)"/>
+        <rect x="798" y="308" width="150" height="9" rx="4.5"/>
+        <rect x="798" y="330" width="70" height="9" rx="4.5" fill="#17181d"/><rect x="876" y="330" width="110" height="9" rx="4.5"/>
+        <rect x="818" y="352" width="120" height="9" rx="4.5"/>
+        <rect x="818" y="374" width="84" height="9" rx="4.5" style="fill:var(--ink-y)"/>
+        <rect x="798" y="396" width="40" height="9" rx="4.5"/>
+        <rect x="778" y="418" width="24" height="9" rx="4.5"/>
+        <rect class="cursor" x="778" y="438" width="14" height="16" fill="#17181d"/>
+      </g>
+      <path d="M714 482 H1114 L1136 500 H692 Z" fill="#d6dae0"/>
+      <rect x="880" y="486" width="68" height="6" rx="3" fill="#a9afb8"/>
+      <!-- mug -->
+      <path d="M1176 432 a20 20 0 0 1 0 40" fill="none" stroke="#fff" stroke-width="8"/>
+      <rect x="1116" y="420" width="64" height="80" rx="8" fill="#fff"/>
+      <rect x="1116" y="446" width="64" height="14" style="fill:var(--ink-b)"/>
+      <path d="M1134 408 c-10 -16 10 -24 0 -42 M1160 408 c-10 -16 10 -24 0 -42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </svg>
+  </div>
+  <div class="hero-text">
+    <h1>Boping Li</h1>
+    <p>Electrical and computer engineering student at UT Austin, graduating in May 2028. I write embedded software and drivers, build knowledge-graph pipelines, and help run an anime convention on the side.</p>
+    <div class="row"><a class="btn" href="projects.html">See my projects</a><a class="btn ghost" href="resume.html">Read my resume</a></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h3>Right now</h3>
+      <ul>
+        <li>Research assistant on the POI-KB project at UT Austin's Dell Medical School</li>
+        <li>Just finished an embedded software internship at Inspire Semiconductor, writing Linux and U-Boot drivers for RISC-V</li>
+        <li>B.S. in Electrical and Computer Engineering at UT Austin, GPA 3.72</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Looking for</h3>
+      <p>Internships in embedded software, firmware and systems engineering. Based in Austin, Texas.</p>
+      <a href="contact.html">Get in touch</a>
+    </div>
+    <div>
+      <h3>Off the keyboard</h3>
+      <p>Outreach and volunteer lead for KomoriCon, an Austin anime convention, since 2022, and a volunteer voter registrar with TXvotes.</p>
+      <a href="about.html">More about me</a>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="row" style="justify-content:space-between;margin-bottom:24px"><h2 style="margin:0">Recent projects</h2><a class="btn ghost" href="projects.html">All projects</a></div>
+    <div class="grid" id="recent"></div>
+  </div>
+</section>
+</main>
+<script>addEventListener("DOMContentLoaded", () => { document.getElementById("recent").innerHTML = PROJECTS.slice(0, 3).map(projectCard).join(""); });</script>
+<footer class="foot band">
+  <div><strong>Boping Li</strong><br>Boping@utexas.edu</div>
+  <nav aria-label="Elsewhere"><a href="https://github.com/bopingli">GitHub</a><a href="resume.html">Resume</a><a href="contact.html">Say hello</a></nav>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume | Boping Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>try{var k=localStorage.getItem("ink");if(k)document.documentElement.dataset.ink=k}catch(e){}</script>
+</head>
+<body data-page="resume">
+<!-- Top banner: the same on every page. Change the name here and in the footer. -->
+<header class="top">
+  <div class="brand"><button class="ink-btn" type="button" id="ink-btn" aria-label="Change colour scheme" title="Change colours"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="11" cy="15" r="10" style="fill:var(--ink-b)"/><circle cx="19" cy="15" r="10" style="fill:var(--ink-p);mix-blend-mode:multiply"/></svg></button><a href="index.html">Boping Li</a></div>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.html" aria-current="page">Resume</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<section class="band art-slot">
+  <div class="wrap head">
+    <h1 class="misreg">Resume</h1>
+    <p>Electrical and computer engineering student at UT Austin with internships in embedded software and field engineering, and research on knowledge graphs. <span class="muted">Updated December 2026.</span></p>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <h2>At a glance</h2>
+    <!-- The timeline is drawn from the list in the script at the bottom of this page. -->
+    <div class="tl" id="tl"></div>
+    <p class="tl-key">Bars that fade out are still going.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cv">
+    <div>
+      <h2>Experience</h2>
+      <div class="entry"><div class="when">Aug 2026 – now</div><div>
+        <h3>Research assistant, POI-KB project</h3>
+        <p class="muted" style="margin:0">UT Austin Dell Medical School, Austin, TX</p>
+        <ul><li>Develop POI-KB to support AI/NLP-based education in perioperative injury prevention and management.</li>
+        <li>Stabilized RDF pipelines and developed OWL/SPARQL benchmarks to validate graph and query results.</li>
+        <li>Refine APIs with provenance tracking; integrate tests and prepare deployment and benchmark reports.</li></ul></div></div>
+      <div class="entry"><div class="when">Jun – Aug 2026</div><div>
+        <h3>Embedded software engineering intern</h3>
+        <p class="muted" style="margin:0">Inspire Semiconductor LLC, Austin, TX</p>
+        <ul><li>Programmed a Linux PCIe driver for RISC-V with bidirectional data transfer and interrupt signaling.</li>
+        <li>Wrote a U-Boot GPIO driver via the Driver Model with devicetree binding and full Kconfig support.</li>
+        <li>Created a new Yocto machine target for RTL simulation, validating SoC firmware before silicon tape-out.</li></ul></div></div>
+      <div class="entry"><div class="when">Jun – Aug 2025</div><div>
+        <h3>Field engineering intern</h3>
+        <p class="muted" style="margin:0">SkyStar Storage Energy Service LLC, Potosi, WI</p>
+        <ul><li>Restored site capacity by 38% through targeted firmware updates and onsite preventive maintenance.</li>
+        <li>Updated compressor thermal management system (TMS) firmware to restore inefficient CATL units.</li>
+        <li>Performed maintenance on 128 battery units, preventing environmental equipment damage on site.</li></ul></div></div>
+      <div class="entry"><div class="when">Aug 2024 – now</div><div>
+        <h3>Fundraising team member</h3>
+        <p class="muted" style="margin:0">TXvotes, Austin, TX</p>
+        <ul><li>Earned Volunteer Deputy Registrar certification for Travis County and registered 100+ voters.</li>
+        <li>Led voter outreach through classroom presentations and tabling, guiding students on registering and voting.</li>
+        <li>Contributed 40 hours to the "40 for 40" fundraising campaign, emailing potential donors.</li></ul></div></div>
+      <div class="entry"><div class="when">Mar 2022 – now</div><div>
+        <h3>Outreach and volunteer lead</h3>
+        <p class="muted" style="margin:0">KomoriCon, Austin, TX</p>
+        <ul><li>Planned and executed an anime convention serving 3,000+ guests, generating over $16k in profit in one day.</li>
+        <li>Managed communications for 213 vendors, 50 volunteers, 16 panelists and venue representatives.</li></ul></div></div>
+
+      <h2 style="margin-top:40px">Education</h2>
+      <div class="entry"><div class="when">Expected May 2028</div><div>
+        <h3>B.S. Electrical and Computer Engineering, The University of Texas at Austin</h3>
+        <p>GPA 3.72/4. Coursework: algorithms, embedded systems, circuit theory, linear systems and signals, Software Design I and II, random processes, discrete math, digital logic design, software lab, data science lab.</p></div></div>
+
+      <h2 style="margin-top:40px">Projects</h2>
+      <div class="entry"><div class="when">Jan – May 2026</div><div>
+        <h3>Online library system</h3>
+        <p class="muted" style="margin:0">Java, JavaFX, TCP/IP, multithreading</p>
+        <ul><li>Developed a JavaFX GUI and TCP socket protocol for a Java client-server library management system.</li>
+        <li>Synchronized concurrent checkout and return operations to prevent race conditions on the same book.</li>
+        <li>Added authentication, role-based access control, catalog search, sorting, filtering and user chat.</li></ul></div></div>
+      <div class="entry"><div class="when">Aug – Dec 2025</div><div>
+        <h3>FPGA timer</h3>
+        <p class="muted" style="margin:0">RTL design, Verilog, Xilinx Vivado</p>
+        <ul><li>Designed a multi-mode timer in Verilog using RTL methodology on a Xilinx Basys3 FPGA board.</li>
+        <li>Translated a high-level state machine into a custom datapath and controller FSM for timer control.</li>
+        <li>Integrated 10 switches, push-button inputs and four 7-segment displays with 10 ms resolution.</li>
+        <li>Ran Vivado synthesis, implementation and bitstream generation to verify FPGA operation.</li></ul></div></div>
+      <div class="entry"><div class="when">Feb – May 2025</div><div>
+        <h3>Embedded Connect Four game</h3>
+        <p class="muted" style="margin:0">C++, Assembly, MSPM0</p>
+        <ul><li>Developed a Connect Four game in C++ and Assembly on the MSPM0, with sound effects and OOP.</li>
+        <li>Engineered game logic, graphics and FSMs, integrating DAC, ADC and I/O for gameplay and sound.</li>
+        <li>Implemented UART communication to load game data and sprites onto a graphical LCD.</li>
+        <li>Debugged UART, DAC and ADC signals with a digital oscilloscope to resolve data-transfer issues.</li></ul></div></div>
+    </div>
+    <aside>
+      <section><h3>Programming and web</h3><ul class="chips"><li>Python</li><li>Java</li><li>C++</li><li>C</li><li>JavaScript</li><li>Assembly</li><li>Verilog</li><li>MATLAB</li><li>HTML</li><li>CSS</li></ul></section>
+      <section><h3>Tools and platforms</h3><ul class="chips"><li>Git</li><li>GitHub</li><li>Linux</li><li>JavaFX</li><li>QEMU</li><li>U-Boot</li><li>Yocto</li><li>Xilinx Vivado</li><li>KiCad</li><li>SolidWorks</li></ul></section>
+      <section><h3>Software</h3><ul class="chips"><li>OOP</li><li>Client-server</li><li>TCP/IP</li><li>Multithreading</li><li>Synchronization</li></ul></section>
+      <section><h3>Data</h3><ul class="chips"><li>RDF</li><li>OWL</li><li>SPARQL</li><li>Knowledge graphs</li><li>Data pipelines</li><li>Data validation</li><li>Provenance tracking</li><li>Excel</li></ul></section>
+      <section><h3>Honors and languages</h3><p>AIME qualifier (2022–23). English and Mandarin Chinese.</p></section>
+      <section><h3>Want a PDF?</h3><p>Email me and I'll send the latest version. <a href="contact.html">Contact</a></p></section>
+    </aside>
+  </div>
+</section>
+</main>
+<script>{
+  /* EDIT: label, start and end as year + fraction (Jun 2026 = 2026.42), colour.
+     Use NOW as the end for things that are still going. */
+  const FROM = 2022, TO = 2029, NOW = 2026.95;
+  const rows = [
+    ["KomoriCon", 2022.17, NOW, "var(--pink)"],
+    ["UT Austin, B.S. ECE", 2024.6, 2028.4, "var(--blue)"],
+    ["TXvotes", 2024.58, NOW, "var(--yellow)"],
+    ["SkyStar internship", 2025.42, 2025.67, "var(--ink)"],
+    ["Inspire Semiconductor internship", 2026.42, 2026.67, "var(--ink)"],
+    ["POI-KB research", 2026.58, NOW, "var(--blue)"]
+  ];
+  const pc = y => ((y - FROM) / (TO - FROM) * 100).toFixed(2) + "%";
+  const ticks = [];
+  for (let y = FROM; y < TO; y++) ticks.push(`<span style="left:${pc(y + .5)}">${y}</span>`);
+  document.getElementById("tl").innerHTML =
+    `<div class="tl-axis"><span></span><div class="ticks">${ticks.join("")}</div></div>` +
+    rows.map(([t, a, b, c]) => `<div class="tl-row"><b>${t}</b><div class="track" style="--n:${TO - FROM}"><span class="bar${b === NOW ? " open" : ""}" style="left:${pc(a)};width:${pc(b - a + FROM)};background:${c}"></span></div></div>`).join("");
+}</script>
+<footer class="foot band">
+  <div><strong>Boping Li</strong><br>Boping@utexas.edu</div>
+  <nav aria-label="Elsewhere"><a href="https://github.com/bopingli">GitHub</a><a href="resume.html">Resume</a><a href="contact.html">Say hello</a></nav>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

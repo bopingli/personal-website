@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Boping Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>try{var k=localStorage.getItem("ink");if(k)document.documentElement.dataset.ink=k}catch(e){}</script>
+</head>
+<body data-page="contact">
+<!-- Top banner: the same on every page. Change the name here and in the footer. -->
+<header class="top">
+  <div class="brand"><button class="ink-btn" type="button" id="ink-btn" aria-label="Change colour scheme" title="Change colours"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="11" cy="15" r="10" style="fill:var(--ink-b)"/><circle cx="19" cy="15" r="10" style="fill:var(--ink-p);mix-blend-mode:multiply"/></svg></button><a href="index.html">Boping Li</a></div>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="resume.html">Resume</a><a href="contact.html" aria-current="page">Contact</a></nav>
+</header>
+<main>
+<section class="band art-slot">
+  <div class="wrap head">
+    <h1 class="misreg">Say hello</h1>
+    <p>Email is the best way to reach me. I'm happy to talk about internships, embedded and systems work, or research.</p>
+  </div>
+</section>
+<section class="band tint">
+  <div class="wrap postcard">
+    <form id="msg" novalidate>
+      <div><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+      <div><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="c-body">Message</label><textarea id="c-body" name="body" required></textarea></div>
+      <div class="row"><button class="btn" type="submit">Write the email</button></div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+    <div class="addr">
+      <svg class="stamp" viewBox="0 0 120 140" aria-hidden="true">
+        <rect x="4" y="4" width="112" height="132" fill="#fff" stroke="#17181d" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/>
+        <rect x="14" y="14" width="92" height="112" style="fill:var(--ink-b)"/>
+        <circle cx="70" cy="58" r="26" style="fill:var(--ink-y)"/>
+        <path d="M14 126 L14 98 L44 70 L70 96 L86 82 L106 102 L106 126 Z" style="fill:var(--ink-p)"/>
+        <text x="22" y="34" font-family="Archivo, sans-serif" font-weight="800" font-size="13" fill="#fff">ATX</text>
+      </svg>
+      <dl>
+        <dt>Email</dt><dd>Boping@utexas.edu <button class="btn ghost" type="button" id="copy" style="min-height:36px;padding:0 12px;font-size:14px;margin-left:6px">Copy</button></dd>
+        <dt>Website</dt><dd><a href="https://boping.github.io/">boping.github.io</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/bopingli">github.com/bopingli</a></dd>
+        <dt>Based in</dt><dd>Austin, Texas (Central time)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+<script>{
+  /* EDIT: your address. The form opens the visitor's email app; nothing is sent from this page. */
+  const EMAIL = "Boping@utexas.edu";
+  const val = id => document.getElementById(id).value.trim();
+  const form = document.getElementById("msg"), status = document.getElementById("status");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = val("c-name"), from = val("c-email"), body = val("c-body");
+    if (!name || !from || !body){ status.textContent = "Please fill in all three boxes."; return; }
+    const href = `mailto:${EMAIL}?subject=${encodeURIComponent("Hello from " + name)}&body=${encodeURIComponent(body + "\n\n" + name + " (" + from + ")")}`;
+    status.textContent = "";
+    const a = document.createElement("a");
+    a.href = href; a.textContent = "Open it in your email app";
+    status.append("Your email is ready. ", a, ". If nothing opens, copy my address on the right.");
+  });
+  document.getElementById("copy").addEventListener("click", async e => {
+    try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = "Copied"; }
+    catch { e.target.textContent = "Select and copy"; }
+  });
+}</script>
+<footer class="foot band">
+  <div><strong>Boping Li</strong><br>Boping@utexas.edu</div>
+  <nav aria-label="Elsewhere"><a href="https://github.com/bopingli">GitHub</a><a href="resume.html">Resume</a><a href="contact.html">Say hello</a></nav>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

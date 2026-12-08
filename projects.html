@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Boping Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>try{var k=localStorage.getItem("ink");if(k)document.documentElement.dataset.ink=k}catch(e){}</script>
+</head>
+<body data-page="projects">
+<!-- Top banner: the same on every page. Change the name here and in the footer. -->
+<header class="top">
+  <div class="brand"><button class="ink-btn" type="button" id="ink-btn" aria-label="Change colour scheme" title="Change colours"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="11" cy="15" r="10" style="fill:var(--ink-b)"/><circle cx="19" cy="15" r="10" style="fill:var(--ink-p);mix-blend-mode:multiply"/></svg></button><a href="index.html">Boping Li</a></div>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<section class="band art-slot">
+  <div class="wrap">
+    <div class="head">
+      <h1 class="misreg">Projects</h1>
+      <p>Class builds, lab work and research, from FPGA logic and microcontrollers up to client-server software and knowledge graphs.</p>
+    </div>
+  </div>
+</section>
+<section class="band tint">
+  <div class="wrap">
+    <!-- A button's data-tag must match the tags in site.js -->
+    <div class="filters" role="group" aria-label="Filter projects" style="margin:0 0 24px">
+      <button type="button" id="f-all" data-tag="All" aria-pressed="true">All</button>
+      <button type="button" id="f-software" data-tag="Software" aria-pressed="false">Software</button>
+      <button type="button" id="f-embedded" data-tag="Embedded" aria-pressed="false">Embedded</button>
+      <button type="button" id="f-hardware" data-tag="Hardware" aria-pressed="false">Hardware</button>
+      <button type="button" id="f-research" data-tag="Research" aria-pressed="false">Research</button>
+    </div>
+    <div class="grid" id="all"></div>
+    <p class="empty" id="none" hidden>No projects with that tag yet.</p>
+  </div>
+</section>
+</main>
+<script>addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("all"), none = document.getElementById("none");
+  const btns = [...document.querySelectorAll(".filters button")];
+  const show = tag => {
+    const html = PROJECTS.map((p, i) => tag === "All" || p.tags.includes(tag) ? projectCard(p, i) : "").join("");
+    grid.innerHTML = html;
+    none.hidden = html !== "";
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tag === tag)));
+  };
+  btns.forEach(b => b.addEventListener("click", () => show(b.dataset.tag)));
+  show("All");
+});</script>
+<footer class="foot band">
+  <div><strong>Boping Li</strong><br>Boping@utexas.edu</div>
+  <nav aria-label="Elsewhere"><a href="https://github.com/bopingli">GitHub</a><a href="resume.html">Resume</a><a href="contact.html">Say hello</a></nav>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
