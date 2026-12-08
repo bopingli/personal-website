@@ -30,9 +30,9 @@
 <section class="band tint">
   <div class="wrap">
     <h2>At a glance</h2>
-    <!-- The timeline is drawn from the list in the script at the bottom of this page. -->
-    <div class="tl" id="tl"></div>
-    <p class="tl-key">Bars that fade out are still going.</p>
+    <!-- The metro map is drawn from the list in the script at the bottom of this page. -->
+    <div class="metro" id="metro"></div>
+    <p class="tl-key">Each line is a part of life and each station is a role. Solid track is done, dotted track is still ahead.<span class="swipe"> Swipe sideways to see earlier years.</span></p>
   </div>
 </section>
 
@@ -109,23 +109,47 @@
 </section>
 </main>
 <script>{
-  /* EDIT: label, start and end as year + fraction (Jun 2026 = 2026.42), colour.
-     Use NOW as the end for things that are still going. */
+  /* EDIT: one row per role. start (a) and end (b) are year + fraction (Jun 2026 = 2026.42).
+     Use NOW as the end for things that are still going. k picks the line: school, work or community. */
   const FROM = 2022, TO = 2029, NOW = 2026.95;
+  const LINES = [["community", "Community", "var(--pink)"], ["school", "School", "var(--blue)"], ["work", "Work", "var(--ink)"]];
   const rows = [
-    ["KomoriCon", 2022.17, NOW, "var(--pink)"],
-    ["UT Austin, B.S. ECE", 2024.6, 2028.4, "var(--blue)"],
-    ["TXvotes", 2024.58, NOW, "var(--yellow)"],
-    ["SkyStar internship", 2025.42, 2025.67, "var(--ink)"],
-    ["Inspire Semiconductor internship", 2026.42, 2026.67, "var(--ink)"],
-    ["POI-KB research", 2026.58, NOW, "var(--blue)"]
+    {t: "KomoriCon", k: "community", a: 2022.17, b: NOW, d: "Mar 2022"},
+    {t: "TXvotes", k: "community", a: 2024.58, b: NOW, d: "Aug 2024"},
+    {t: "UT Austin", k: "school", a: 2024.6, b: 2028.4, d: "Aug 2024", end: ["Graduate", "May 2028"]},
+    {t: "SkyStar", k: "work", a: 2025.42, b: 2025.67, d: "Jun 2025"},
+    {t: "Inspire Semiconductor", k: "work", a: 2026.42, b: 2026.67, d: "Jun 2026"},
+    {t: "POI-KB research", k: "work", a: 2026.58, b: NOW, d: "Aug 2026"}
   ];
-  const pc = y => ((y - FROM) / (TO - FROM) * 100).toFixed(2) + "%";
-  const ticks = [];
-  for (let y = FROM; y < TO; y++) ticks.push(`<span style="left:${pc(y + .5)}">${y}</span>`);
-  document.getElementById("tl").innerHTML =
-    `<div class="tl-axis"><span></span><div class="ticks">${ticks.join("")}</div></div>` +
-    rows.map(([t, a, b, c]) => `<div class="tl-row"><b>${t}</b><div class="track" style="--n:${TO - FROM}"><span class="bar${b === NOW ? " open" : ""}" style="left:${pc(a)};width:${pc(b - a + FROM)};background:${c}"></span></div></div>`).join("");
+  const L = 130, R = 985, x = y => (L + (y - FROM) / (TO - FROM) * (R - L)).toFixed(1);
+  const Y = {community: 82, school: 192, work: 302};
+  const label = (cx, y, up, t, d) => {
+    const ty = up ? y - 22 : y + 32;
+    return `<text x="${cx}" y="${ty}" text-anchor="middle" class="nm">${t}</text><text x="${cx}" y="${ty + (up ? -16 : 15)}" text-anchor="middle" class="when">${d}</text>`;
+  };
+  let s = `<svg viewBox="0 0 1000 365" role="img" aria-label="Timeline drawn as a metro map: community, school and work lines from ${FROM} to ${TO - 1}">`;
+  for (let y = FROM; y <= TO; y++) {
+    s += `<line x1="${x(y)}" x2="${x(y)}" y1="26" y2="340" class="grid"/>`;
+    if (y < TO) s += `<text class="yr" x="${x(y + .5)}" y="16" text-anchor="middle">${y}</text>`;
+  }
+  s += `<line x1="${x(NOW)}" x2="${x(NOW)}" y1="28" y2="340" class="now"/><text class="today" x="${+x(NOW) + 6}" y="355">TODAY</text>`;
+  for (const [k, name, c] of LINES) {
+    const rs = rows.filter(r => r.k === k), y = Y[k];
+    const a = Math.min(...rs.map(r => r.a)), b = Math.max(...rs.map(r => r.b));
+    s += `<text class="ln" x="0" y="${y + 5}" style="fill:${c}">${name}</text>`;
+    s += `<line x1="${x(a)}" x2="${x(Math.min(b, NOW))}" y1="${y}" y2="${y}" class="track" style="stroke:${c}"/>`;
+    if (b > NOW) s += `<line x1="${x(NOW)}" x2="${x(b)}" y1="${y}" y2="${y}" class="track ahead" style="stroke:${c}"/>`;
+    else s += `<path d="M${+x(NOW) + 8} ${y - 12} l14 12 l-14 12" class="arrow" style="stroke:${c}"/>`;
+    rs.forEach((r, i) => {
+      const up = k === "community" ? true : k === "school" ? false : i % 2 === 0;
+      s += `<circle class="st" cx="${x(r.a)}" cy="${y}" r="9"/>` + label(x(r.a), y, up, r.t, r.d);
+      if (r.end) s += `<circle class="st" cx="${x(r.b)}" cy="${y}" r="9"/>` + label(x(r.b), y, up, r.end[0], r.end[1]);
+    });
+  }
+  const box = document.getElementById("metro");
+  box.innerHTML = s + `</svg>`;
+  const toEnd = () => { box.scrollLeft = box.scrollWidth; }; /* on narrow screens, start at the most recent years */
+  toEnd(); addEventListener("load", toEnd);
 }</script>
 <footer class="foot band">
   <div><strong>Boping Li</strong><br>Boping@utexas.edu</div>
