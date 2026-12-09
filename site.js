@@ -28,13 +28,13 @@ window.PROJECTS = [
    code:"https://github.com/bopingli/online-library", demo:"", more:"library.html"},
   {title:"FPGA timer", year:2025, tags:["Hardware"], stack:"Verilog, RTL design, Xilinx Vivado", ink:"pink", art:"rings", img:"",
    text:"A multi-mode timer on a Basys3 board. I turned a high-level state machine into a custom datapath and controller, wired up 10 switches, push buttons and four 7-segment displays, and timed it to 10 ms.",
-   code:"", demo:""},
+   code:"", demo:"", more:"fpga-timer.html"},
   {title:"Embedded Connect Four", year:2025, tags:["Embedded"], stack:"C++, Assembly, MSPM0", ink:"yellow", art:"dots", img:"",
    text:"Connect Four on an MSPM0 microcontroller with graphics, sound effects and finite state machines. Sprites load over UART to an LCD, and I chased down signal bugs with an oscilloscope.",
-   code:"", demo:""},
+   code:"", demo:"", more:"connect-four.html"},
   {title:"POI-KB knowledge base", year:2026, tags:["Research"], stack:"RDF, OWL, SPARQL, Knowledge graphs", ink:"blue", art:"waves", img:"",
    text:"Research at UT Austin's Dell Medical School: a knowledge graph for AI and NLP-based education on perioperative injury. I keep the RDF pipelines stable and write OWL/SPARQL benchmarks that check its results.",
-   code:"", demo:""}
+   code:"", demo:"", more:"poi-kb.html"}
 ];
 
 {
@@ -89,12 +89,18 @@ window.PROJECTS = [
     return `<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" style="fill:${bg}"/>${g}</svg>`;
   }
 
-  window.projectCard = (p, i) => `<article class="card">${art(p, i)}<div class="body">
-    <h3>${esc(p.title)} <span class="yr">${esc(p.year)}</span></h3>
+  window.projectCard = (p, i) => `<article class="card${p.more ? " linked" : ""}">${art(p, i)}<div class="body">
+    <h3>${p.more ? `<a class="stretch" href="${esc(p.more)}">${esc(p.title)}</a>` : esc(p.title)} <span class="yr">${esc(p.year)}</span></h3>
     <p>${esc(p.text)}</p>
     <ul class="chips">${esc(p.stack).split(", ").map(t => `<li>${t}</li>`).join("")}</ul>
     ${p.code || p.demo || p.more ? `<div class="links">${p.more ? `<a href="${esc(p.more)}">Read more</a>` : ""}${p.code ? `<a href="${esc(p.code)}">Code</a>` : ""}${p.demo ? `<a href="${esc(p.demo)}">Live demo</a>` : ""}</div>` : ""}
   </div></article>`;
+
+  /* article pages: <div class="art-frame" data-project="Title"> gets that project's picture */
+  document.querySelectorAll(".art-frame").forEach(el => {
+    const i = PROJECTS.findIndex(p => p.title === el.dataset.project);
+    if (i >= 0) el.innerHTML = art(PROJECTS[i], i);
+  });
 
   /* logo button: cycles the colour schemes defined in site.css and remembers the choice across pages */
   const SCHEMES = [["classic", "Blue and yellow"], ["marine", "Teal and sunflower"], ["forest", "Green and orange"], ["scarlet", "Red and aqua"]];

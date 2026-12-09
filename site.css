@@ -111,7 +111,18 @@ p{margin:0 0 1em;max-width:66ch}
 .card .yr{font-weight:500;color:var(--muted);font-size:14px;font-stretch:100%;white-space:nowrap}
 .empty{padding:40px 0;color:var(--muted)}
 
-/* project write-up pages (library.html) */
+/* whole card clicks through to its article page */
+.card.linked{position:relative;cursor:pointer}
+.card .stretch{text-decoration:none}
+.card .stretch::after{content:"";position:absolute;inset:0;z-index:1}
+.card .links a{position:relative;z-index:2}
+.card.linked:hover h3 .stretch{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px}
+.card.linked:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.card .stretch:focus-visible{outline:none}
+
+/* project write-up pages (library.html and the other article pages) */
+.art-frame{border:2px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:7px 7px 0 var(--blue)}
+.art-frame .art{display:block;width:100%;aspect-ratio:4/3;height:auto}
 .crumb{margin:0 0 18px;font-weight:600}
 .shot{margin:0;display:flex;flex-direction:column;gap:10px}
 .shot img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--blue);background:#f4f4f4}
