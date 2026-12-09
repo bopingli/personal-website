@@ -256,3 +256,18 @@ main a:not(.btn):hover{text-decoration-color:var(--pink);text-underline-offset:5
 .c4-art .blab{font:800 20px Archivo,sans-serif;fill:#17181d;text-anchor:middle}
 .c4-art .spk{fill:#17181d}
 .c4-art .spk-ring{fill:none;stroke:color-mix(in srgb,var(--paper) 45%,#17181d);stroke-width:2}
+/* Habit tracker page: drawing of the LED row, Argon and buttons */
+.habit-art .pcb{fill:color-mix(in srgb,var(--blue) 18%,var(--paper))}
+.habit-art .panel{fill:#17181d}
+.habit-art .glow{opacity:.28}
+.habit-art .off{fill:#2a2c33;stroke:#3a3d46;stroke-width:2}
+.habit-art .cap{font:600 13px "Instrument Sans",sans-serif;letter-spacing:.12em;fill:#9a9ca6;text-anchor:middle}
+.habit-art .argon{fill:#17181d}
+.habit-art .chip{fill:#3a3d46}
+.habit-art .ufl{fill:var(--yellow)}
+.habit-art .ant-wire{fill:none;stroke:#17181d;stroke-width:3}
+.habit-art .antenna{fill:#17181d}
+.habit-art .pins rect{fill:var(--yellow)}
+.habit-art .lab{font:800 13px Archivo,sans-serif;font-stretch:110%;letter-spacing:.06em;fill:var(--ink);text-anchor:middle}
+.habit-art .sub{font:500 14px "Instrument Sans",sans-serif;fill:var(--ink);text-anchor:middle}
+.habit-art .btn{stroke:var(--ink);stroke-width:2.5}

@@ -37,7 +37,10 @@ window.PROJECTS = [
    code:"", demo:"", more:"poi-kb.html"},
   {title:"Predicting chess blunders", year:2026, stack:"Python, LightGBM, PyTorch, scikit-learn, Stockfish", ink:"pink", art:"sun", img:"images/chess-card.webp",
    text:"Data Science Lab team project: can a player's clock predict a blunder in online blitz chess? We labelled 694,000 Lichess moves with Stockfish and trained logistic regression, LightGBM and a GRU. Blunders are predictable before the move, but from the position, not the clock.",
-   code:"", demo:"", more:"chess.html"}
+   code:"", demo:"", more:"chess.html"},
+  {title:"Wi-Fi habit tracker", year:2025, stack:"C++, Particle Argon, Shift registers, Webhooks, Google Apps Script", ink:"yellow", art:"stripes", img:"",
+   text:"A desk habit tracker on a Particle Argon. Three buttons, one per habit, light seven RGB LEDs for the week, and each habit owns a colour so a day's mix shows what got done. Data goes over Wi-Fi through a Particle webhook into a Google Sheet.",
+   code:"", demo:"", more:"habit-tracker.html"}
 ];
 
 {
