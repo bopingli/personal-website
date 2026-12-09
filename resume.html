@@ -32,7 +32,7 @@
     <h2>At a glance</h2>
     <!-- The metro map is drawn from the list in the script at the bottom of this page. -->
     <div class="metro" id="metro"></div>
-    <p class="tl-key">Each line is a part of life and each station is a role. Solid track is done, dotted track is still ahead.<span class="swipe"> Swipe sideways to see earlier years.</span></p>
+    <p class="tl-key">Each line is a part of life and each station is a role. Roles that overlap run side by side, a track stops where a role ended, and an arrow means it is still going.<span class="swipe"> Swipe sideways to see earlier years.</span></p>
   </div>
 </section>
 
@@ -146,29 +146,38 @@
     {t: "POI-KB research", k: "work", a: 2026.58, b: NOW, d: "Aug 2026"}
   ];
   const L = 130, R = 985, x = y => (L + (y - FROM) / (TO - FROM) * (R - L)).toFixed(1);
-  const Y = {community: 82, school: 192, work: 302};
+  const Y = {community: 100, school: 222, work: 340}, GAP = 22; /* roles that overlap run side by side, GAP apart */
   const label = (cx, y, up, t, d) => {
     const ty = up ? y - 22 : y + 32;
     return `<text x="${cx}" y="${ty}" text-anchor="middle" class="nm">${t}</text><text x="${cx}" y="${ty + (up ? -16 : 15)}" text-anchor="middle" class="when">${d}</text>`;
   };
-  let s = `<svg viewBox="0 0 1000 365" role="img" aria-label="Timeline drawn as a metro map: community, school and work lines from ${FROM} to ${TO - 1}">`;
+  let s = `<svg viewBox="0 0 1000 420" role="img" aria-label="Timeline drawn as a metro map: community, school and work lines from ${FROM} to ${TO - 1}">`;
   for (let y = FROM; y <= TO; y++) {
-    s += `<line x1="${x(y)}" x2="${x(y)}" y1="26" y2="340" class="grid"/>`;
+    s += `<line x1="${x(y)}" x2="${x(y)}" y1="26" y2="395" class="grid"/>`;
     if (y < TO) s += `<text class="yr" x="${x(y + .5)}" y="16" text-anchor="middle">${y}</text>`;
   }
-  s += `<line x1="${x(NOW)}" x2="${x(NOW)}" y1="28" y2="340" class="now"/><text class="today" x="${+x(NOW) + 6}" y="355">TODAY</text>`;
+  s += `<line x1="${x(NOW)}" x2="${x(NOW)}" y1="28" y2="395" class="now"/><text class="today" x="${+x(NOW) + 6}" y="410">TODAY</text>`;
   for (const [k, name, c] of LINES) {
-    const rs = rows.filter(r => r.k === k), y = Y[k];
-    const a = Math.min(...rs.map(r => r.a)), b = Math.max(...rs.map(r => r.b));
-    s += `<text class="ln" x="0" y="${y + 5}" style="fill:${c}">${name}</text>`;
-    s += `<line x1="${x(a)}" x2="${x(Math.min(b, NOW))}" y1="${y}" y2="${y}" class="track" style="stroke:${c}"/>`;
-    if (b > NOW) s += `<line x1="${x(NOW)}" x2="${x(b)}" y1="${y}" y2="${y}" class="track ahead" style="stroke:${c}"/>`;
-    else s += `<path d="M${+x(NOW) + 8} ${y - 12} l14 12 l-14 12" class="arrow" style="stroke:${c}"/>`;
-    rs.forEach((r, i) => {
-      const up = k === "school" ? false : i % 2 === 0;
-      s += `<circle class="st" cx="${x(r.a)}" cy="${y}" r="9"/>` + label(x(r.a), y, up, r.t, r.d);
-      if (r.end) s += `<circle class="st" cx="${x(r.b)}" cy="${y}" r="9"/>` + label(x(r.b), y, up, r.end[0], r.end[1]);
-    });
+    const rs = rows.filter(r => r.k === k).sort((p, q) => p.a - q.a), ends = [];
+    for (const r of rs) { /* put each role in the first lane that is free by the time it starts */
+      r.lane = ends.findIndex(e => e < r.a - (k === "school" ? 0 : .5)); /* a new role only reuses a lane after a clear gap, so it can't read as the same one */
+      if (r.lane < 0) r.lane = ends.length;
+      ends[r.lane] = r.b;
+    }
+    const n = ends.length, ly = i => Y[k] + (i - (n - 1) / 2) * GAP;
+    s += `<text class="ln" x="0" y="${Y[k] + 5}" style="fill:${c}">${name}</text>`;
+    let tracks = "", stops = "", alt = 0;
+    for (const r of rs) {
+      const y = ly(r.lane);
+      tracks += `<line x1="${x(r.a)}" x2="${x(Math.min(r.b, NOW))}" y1="${y}" y2="${y}" class="track" style="stroke:${c}"/>`;
+      if (r.b > NOW && r.end) tracks += `<line x1="${x(NOW)}" x2="${x(r.b)}" y1="${y}" y2="${y}" class="track ahead" style="stroke:${c}"/>`;
+      else if (r.b >= NOW) tracks += `<path d="M${+x(NOW) + 8} ${y - 9} l11 9 l-11 9" class="arrow" style="stroke:${c}"/>`;
+      else stops += `<circle class="st end" cx="${x(r.b)}" cy="${y}" r="5"/>`; /* the role ended here */
+      const up = k === "school" ? false : r.lane ? false : alt++ % 2 === 0;
+      stops += `<circle class="st" cx="${x(r.a)}" cy="${y}" r="9"/>` + label(x(r.a), ly(up ? 0 : n - 1), up, r.t, r.d);
+      if (r.end) stops += `<circle class="st" cx="${x(r.b)}" cy="${y}" r="9"/>` + label(x(r.b), ly(up ? 0 : n - 1), up, r.end[0], r.end[1]);
+    }
+    s += tracks + stops;
   }
   const box = document.getElementById("metro");
   box.innerHTML = s + `</svg>`;
