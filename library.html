@@ -26,11 +26,11 @@
     <p class="crumb"><a href="projects.html">&larr; All projects</a></p>
     <div class="head">
       <h1 class="misreg">Online library system</h1>
-      <p>A client-server library app in Java. A multithreaded socket server keeps the catalog, and a JavaFX desktop client lets members log in, search, borrow and return. Built as my Software Design II final, spring 2026.</p>
+      <p>A client-server library app in Java. A multithreaded socket server keeps the catalog, and a JavaFX desktop client gives members search, borrowing and returns, and gives librarians tools to run the collection. Built as my Software Design II final, spring 2026.</p>
     </div>
     <div class="row" style="margin-top:24px">
       <a class="btn" href="https://github.com/bopingli/online-library">Code on GitHub</a>
-      <ul class="chips"><li>Java</li><li>JavaFX</li><li>TCP sockets</li><li>Multithreading</li><li>CSV persistence</li></ul>
+      <ul class="chips"><li>Java</li><li>JavaFX</li><li>TCP sockets</li><li>Multithreading</li><li>Role-based access</li></ul>
     </div>
   </div>
 </section>
@@ -38,23 +38,24 @@
 <section class="band" style="padding-top:0">
   <div class="wrap split">
     <figure class="shot">
-      <img src="images/library-borrow.webp" width="1360" height="1088" alt="The library client: a catalog table on the left, the member's checked-out items on the right, and the status line reading No copies available">
+      <img src="images/library-borrow.webp" width="2000" height="1240" alt="The library client signed in as a member: a catalog table on the left, the member's checked-out items on the right, and the status line reading No copies available">
       <figcaption>Another member already has the only copy of <em>Design Patterns</em>, so the server turns the borrow down.</figcaption>
     </figure>
     <div>
       <h2>What it does</h2>
       <p>Start the server once, then open as many clients as you like. Each member sees the same live catalog, and copies disappear for everyone the moment someone borrows one.</p>
       <ul class="ticks">
-        <li><strong>Log in</strong> with any username. The first login creates the member, later ones need the same password.</li>
+        <li><strong>Log in</strong> with any username. The first login creates a member account, later ones need the same password.</li>
         <li><strong>Search</strong> the catalog by ID, type, title, author or summary.</li>
         <li><strong>Borrow</strong> a selected item. The server refuses if no copies are left or you already have one.</li>
         <li><strong>Return</strong> items from your own checked-out list.</li>
-        <li><strong>Pick up where you left off.</strong> Every change is saved to a CSV file, so checkouts survive a restart.</li>
+        <li><strong>Run the library</strong> as a librarian: add and remove items, see every loan and who has it, and promote members.</li>
+        <li><strong>Pick up where you left off.</strong> The catalog, checkouts and accounts are saved to CSV files, so everything survives a restart.</li>
       </ul>
       <dl class="facts" style="margin-top:28px">
         <div><dt>Course</dt><dd>Software Design II</dd></div>
         <div><dt>When</dt><dd>Jan – May 2026</dd></div>
-        <div><dt>Size</dt><dd>8 classes, about 1,000 lines</dd></div>
+        <div><dt>Size</dt><dd>9 classes, about 1,500 lines</dd></div>
         <div><dt>Runs on</dt><dd>JDK 11+ and JavaFX</dd></div>
       </dl>
     </div>
@@ -93,14 +94,34 @@
 </section>
 
 <section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Members and librarians</h2>
+      <p>Every account has a role. Members browse, borrow and return. Librarians get an extra tab in the client for running the collection.</p>
+      <ul class="ticks">
+        <li><strong>Add items</strong> with a type, author, page count and number of copies. The server picks the next free ID, like B3.</li>
+        <li><strong>Remove items</strong>, but only once every copy is back on the shelf.</li>
+        <li><strong>See every loan</strong>: each checked-out copy and the member who has it.</li>
+        <li><strong>Change roles</strong>: promote a member to librarian or back. A librarian can't demote themselves, so the library never ends up with no librarians.</li>
+      </ul>
+      <p>The role check happens on the server for every librarian command, not just in the UI. A member who sends <code>ADD_ITEM</code> from a modified client still gets <code>ERR|Librarians only</code>.</p>
+    </div>
+    <figure class="shot">
+      <img src="images/library-librarian.webp" width="2000" height="1240" alt="The Librarian tab: an add-item form, a list of catalog items to remove, a table of every checked-out copy with who borrowed it, and a row for changing a member's role" loading="lazy">
+      <figcaption>The Librarian tab, right after adding <em>Refactoring</em> as B3. The loans table shows who has what.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band tint">
   <div class="wrap split" style="align-items:start">
     <div>
       <h2>The protocol</h2>
       <p>Client and server talk in a small plain-text protocol of my own rather than Java serialization, so you can test the server just by typing commands into a terminal. One command per line, fields split by <code>|</code>, and every reply starts with <code>OK</code> or <code>ERR</code>.</p>
-      <p>Lists come back as a count, one <code>ITEM</code> line per entry and a closing <code>END</code>, so the client always knows when a reply is finished. The server swaps out any <code>|</code> or newline in user text so a title can't break the framing.</p>
+      <p>Librarians get four more commands: <code>ADD_ITEM</code>, <code>REMOVE_ITEM</code>, <code>LOANS</code> and <code>SET_ROLE</code>. Lists come back as a count, one <code>ITEM</code> line per entry and a closing <code>END</code>, so the client always knows when a reply is finished. The server swaps out any <code>|</code> or newline in user text so a title can't break the framing.</p>
     </div>
     <pre class="term" aria-label="Example session"><span class="you">LOGIN|ping|pw</span>
-OK|Logged in as new member
+OK|Logged in as new member|MEMBER
 <span class="you">SEARCH|patterns</span>
 OK|ITEMS|1
 ITEM|B2|Book|Design Patterns|GoF|395|Classic object oriented patterns|0|1
@@ -108,19 +129,20 @@ END
 <span class="you">BORROW|B2</span>
 ERR|No copies available
 <span class="you">BORROW|B1</span>
-OK|Borrowed: Clean Code</pre>
+OK|Borrowed: Clean Code
+<span class="you">ADD_ITEM|Book|Refactoring|Martin Fowler|448|...|2</span>
+ERR|Librarians only</pre>
   </div>
 </section>
 
-<section class="band tint">
+<section class="band">
   <div class="wrap">
     <h2>More screens</h2>
     <div class="grid shots">
       <figure class="shot"><img src="images/library-login.webp" width="1720" height="620" alt="Login form with host, port, username and password fields" loading="lazy"><figcaption>Log in to any server by host and port.</figcaption></figure>
-      <figure class="shot"><img src="images/library-search.webp" width="1360" height="1088" alt="Catalog filtered to three items after searching for book" loading="lazy"><figcaption>Searching "book" also finds the audiobook.</figcaption></figure>
-      <figure class="shot"><img src="images/library-return.webp" width="1360" height="1088" alt="After returning Clean Code, its available count goes back to 2" loading="lazy"><figcaption>Returning a book puts the copy straight back.</figcaption></figure>
+      <figure class="shot"><img src="images/library-search.webp" width="2000" height="1240" alt="Catalog filtered to three items after searching for book" loading="lazy"><figcaption>Searching "book" also finds the audiobook.</figcaption></figure>
     </div>
-    <p class="note" style="margin-top:20px">Screenshots from the real app running two members against the sample catalog.</p>
+    <p class="note" style="margin-top:20px">Screenshots from the real app running two members and a librarian against the sample catalog.</p>
   </div>
 </section>
 </main>
