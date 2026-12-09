@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FPGA timer | Boping Li</title>
-<meta name="description" content="A multi-mode timer in Verilog on a Xilinx Basys3 FPGA board.">
+<title>FPGA stopwatch/timer | Boping Li</title>
+<meta name="description" content="A programmable stopwatch/timer in Verilog on a Basys3 FPGA board: four modes, switch presets and 10 ms resolution.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,17 +21,17 @@
   <nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
-<!-- Article page. Text is from the resume for now; replace it as the full write-up comes in.
-     The picture is the project's drawn art from site.js; set img: on the project there to use a photo. -->
+<!-- Article page. Source: the ECE 316 Lab 6 handout and our submitted report (fall 2025).
+     The picture is an inline SVG of the board; swap in a photo with an <img> in the same figure. -->
 <section class="band art-slot">
   <div class="wrap">
     <p class="crumb"><a href="projects.html">&larr; All projects</a></p>
     <div class="head">
-      <h1 class="misreg">FPGA timer</h1>
-      <p>A multi-mode timer built in Verilog on a Xilinx Basys3 board, designed the RTL way: a state machine first, then a custom datapath and controller to run it.</p>
+      <h1 class="misreg">FPGA stopwatch/timer</h1>
+      <p>A programmable stopwatch and countdown timer in Verilog on a Basys3 board, with four modes, a preset loaded from switches and a 10&nbsp;ms display. It was the final lab of Digital Logic Design, where the handout gives only the spec and the design is up to you.</p>
     </div>
     <div class="row" style="margin-top:24px">
-      <ul class="chips"><li>Verilog</li><li>RTL design</li><li>Xilinx Vivado</li><li>Basys3</li></ul>
+      <ul class="chips"><li>Verilog</li><li>RTL design</li><li>FSMs</li><li>Xilinx Vivado</li><li>Basys3</li></ul>
     </div>
   </div>
 </section>
@@ -39,22 +39,56 @@
 <section class="band" style="padding-top:0">
   <div class="wrap split">
     <figure class="shot">
-      <div class="art-frame" data-project="FPGA timer"></div>
-      <figcaption>Photos and diagrams coming soon.</figcaption>
+      <div class="art-frame"><svg class="art timer-art" viewBox="0 0 600 450" role="img" aria-label="Drawing of the timer on the board: four 7-segment digits reading 42.07, with two mode switches, eight preset switches and the start/stop and reset buttons below.">
+  <rect x="0" y="0" width="600" height="450" class="pcb"/>
+  <rect x="20" y="24" width="560" height="236" rx="10" class="panel"/>
+  <polygon class="dim" points="44,60 51,53 99,53 106,60 99,67 51,67"/>
+<polygon class="lit" points="110,64 117,71 117,119 110,126 103,119 103,71"/>
+<polygon class="lit" points="110,134 117,141 117,189 110,196 103,189 103,141"/>
+<polygon class="dim" points="44,200 51,193 99,193 106,200 99,207 51,207"/>
+<polygon class="dim" points="40,134 47,141 47,189 40,196 33,189 33,141"/>
+<polygon class="lit" points="40,64 47,71 47,119 40,126 33,119 33,71"/>
+<polygon class="lit" points="44,130 51,123 99,123 106,130 99,137 51,137"/>
+<polygon class="lit" points="174,60 181,53 229,53 236,60 229,67 181,67"/>
+<polygon class="lit" points="240,64 247,71 247,119 240,126 233,119 233,71"/>
+<polygon class="dim" points="240,134 247,141 247,189 240,196 233,189 233,141"/>
+<polygon class="lit" points="174,200 181,193 229,193 236,200 229,207 181,207"/>
+<polygon class="lit" points="170,134 177,141 177,189 170,196 163,189 163,141"/>
+<polygon class="dim" points="170,64 177,71 177,119 170,126 163,119 163,71"/>
+<polygon class="lit" points="174,130 181,123 229,123 236,130 229,137 181,137"/>
+<polygon class="lit" points="334,60 341,53 389,53 396,60 389,67 341,67"/>
+<polygon class="lit" points="400,64 407,71 407,119 400,126 393,119 393,71"/>
+<polygon class="lit" points="400,134 407,141 407,189 400,196 393,189 393,141"/>
+<polygon class="lit" points="334,200 341,193 389,193 396,200 389,207 341,207"/>
+<polygon class="lit" points="330,134 337,141 337,189 330,196 323,189 323,141"/>
+<polygon class="lit" points="330,64 337,71 337,119 330,126 323,119 323,71"/>
+<polygon class="dim" points="334,130 341,123 389,123 396,130 389,137 341,137"/>
+<polygon class="lit" points="464,60 471,53 519,53 526,60 519,67 471,67"/>
+<polygon class="lit" points="530,64 537,71 537,119 530,126 523,119 523,71"/>
+<polygon class="lit" points="530,134 537,141 537,189 530,196 523,189 523,141"/>
+<polygon class="dim" points="464,200 471,193 519,193 526,200 519,207 471,207"/>
+<polygon class="dim" points="460,134 467,141 467,189 460,196 453,189 453,141"/>
+<polygon class="dim" points="460,64 467,71 467,119 460,126 453,119 453,71"/>
+<polygon class="dim" points="464,130 471,123 519,123 526,130 519,137 471,137"/>
+<circle class="lit" cx="275" cy="200" r="9"/>
+
+  <text x="235" y="238" class="cap">SECONDS</text><text x="425" y="238" class="cap">HUNDREDTHS</text>
+  <rect x="40" y="318" width="26" height="52" rx="4" class="sw"/><rect x="44" y="322" width="18" height="22" rx="3" class="knob"/><rect x="82" y="318" width="26" height="52" rx="4" class="sw"/><rect x="86" y="344" width="18" height="22" rx="3" class="knob"/><rect x="144" y="318" width="26" height="52" rx="4" class="sw"/><rect x="148" y="344" width="18" height="22" rx="3" class="knob"/><rect x="186" y="318" width="26" height="52" rx="4" class="sw"/><rect x="190" y="322" width="18" height="22" rx="3" class="knob"/><rect x="228" y="318" width="26" height="52" rx="4" class="sw"/><rect x="232" y="344" width="18" height="22" rx="3" class="knob"/><rect x="270" y="318" width="26" height="52" rx="4" class="sw"/><rect x="274" y="322" width="18" height="22" rx="3" class="knob"/><rect x="312" y="318" width="26" height="52" rx="4" class="sw"/><rect x="316" y="322" width="18" height="22" rx="3" class="knob"/><rect x="354" y="318" width="26" height="52" rx="4" class="sw"/><rect x="358" y="344" width="18" height="22" rx="3" class="knob"/><rect x="396" y="318" width="26" height="52" rx="4" class="sw"/><rect x="400" y="322" width="18" height="22" rx="3" class="knob"/><rect x="438" y="318" width="26" height="52" rx="4" class="sw"/><rect x="442" y="344" width="18" height="22" rx="3" class="knob"/>
+  <text x="73" y="398" class="lab">MODE</text><text x="292" y="398" class="lab">PRESET SECONDS</text>
+  <circle cx="512" cy="330" r="20" class="btn-start"/><circle cx="512" cy="386" r="20" class="btn-reset"/>
+  <text x="548" y="335" class="lab" style="text-anchor:start">S/S</text><text x="548" y="391" class="lab" style="text-anchor:start">RST</text>
+</svg></div>
+      <figcaption>The board's interface: four 7-segment digits, two mode switches, eight preset switches and two buttons.</figcaption>
     </figure>
     <div>
-      <h2>What it does</h2>
-      <ul class="ticks">
-        <li><strong>Several timer modes</strong> switched from the board's inputs.</li>
-        <li><strong>Real inputs and outputs:</strong> 10 switches, push buttons and four 7-segment displays.</li>
-        <li><strong>10 ms resolution,</strong> counted from the board clock.</li>
-        <li><strong>Verified on hardware</strong> after Vivado synthesis, implementation and bitstream generation.</li>
-      </ul>
+      <h2>The brief</h2>
+      <p>Build a custom processor that runs a stopwatch/timer. The two left digits show seconds and the two right digits show hundredths, so the right pair runs 00 to 99 every second. One button starts and stops; the other resets.</p>
+      <p>We had to capture the design formally first, as a high-level state machine (HLSM) and then a datapath plus controller FSM, and only then write the Verilog and show it working on the board.</p>
       <dl class="facts" style="margin-top:28px">
-        <div><dt>When</dt><dd>Aug – Dec 2025</dd></div>
-        <div><dt>Board</dt><dd>Xilinx Basys3</dd></div>
-        <div><dt>Language</dt><dd>Verilog</dd></div>
-        <div><dt>Resolution</dt><dd>10 ms</dd></div>
+        <div><dt>Course</dt><dd>ECE 316 Digital Logic Design, UT Austin</dd></div>
+        <div><dt>When</dt><dd>Fall 2025 (Lab 6, final lab)</dd></div>
+        <div><dt>Team</dt><dd>Boping Li and a lab partner</dd></div>
+        <div><dt>Board</dt><dd>Digilent Basys3 (Artix-7), 100&nbsp;MHz clock</dd></div>
       </dl>
     </div>
   </div>
@@ -62,19 +96,81 @@
 
 <section class="band tint">
   <div class="wrap">
-    <h2>How it works</h2>
+    <h2>Four modes</h2>
+    <p>Two switches pick the mode. In the preset modes, eight more switches set the starting seconds as two decimal digits, four switches each. All four modes ran on the board in our demo.</p>
     <div class="cols">
-      <div><h3>From state machine to hardware</h3><p>I started from a high-level state machine for the timer, then turned it into a custom datapath and a controller FSM that drives it.</p></div>
-      <div><h3>Inputs and displays</h3><p>Ten switches and the push buttons pick the mode and control the timer, and the count shows on four 7-segment displays.</p></div>
-      <div><h3>Synthesis to bitstream</h3><p>Vivado took the design through synthesis, implementation and bitstream generation, and I checked it running on the board.</p></div>
+      <div><h3>00 &middot; Stopwatch</h3><p>Starts at 00.00 and counts up to 99.99, where it stops. Start/stop pauses and resumes; reset goes back to 00.00.</p></div>
+      <div><h3>01 &middot; Timer</h3><p>Starts at 99.99 and counts down to 00.00. Same pause, resume and reset behaviour, but reset goes back to 99.99.</p></div>
+      <div><h3>10 / 11 &middot; Preset</h3><p>Like the two above, but starting from the seconds set on the switches, for example 42.00. Reset reloads the preset.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>What I learned</h2>
-    <p class="muted">The full write-up for this project is on its way.</p>
+    <h2>From state machine to hardware</h2>
+    <p>The controller is a five-state FSM. The datapath is one count register holding 0 to 9999 (hundredths of a second) that can load a value, add one, subtract one or hold, and the FSM picks which on every 10&nbsp;ms tick.</p>
+    <figure class="diagram" aria-label="State diagram. INIT loads the start value and goes to IDLE. From IDLE, a start press goes to COUNT UP or COUNT DOWN depending on the mode. Another press returns to IDLE. Reaching 99.99 counting up, or 00.00 counting down, goes to FIN, which holds. Reset from any state returns to INIT.">
+      <svg viewBox="0 0 900 300" role="img" aria-hidden="true">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ink)"/></marker></defs>
+        <g style="fill:none;stroke:var(--ink);stroke-width:2.5">
+          <path d="M162 150 H282" marker-end="url(#arr)"/>
+          <path d="M392 125 C450 70 480 70 532 72" marker-end="url(#arr)"/>
+          <path d="M536 98 C480 110 440 130 396 140" marker-end="url(#arr)"/>
+          <path d="M392 175 C450 230 480 230 532 228" marker-end="url(#arr)"/>
+          <path d="M536 202 C480 190 440 170 396 160" marker-end="url(#arr)"/>
+          <path d="M668 80 C730 90 760 110 784 130" marker-end="url(#arr)"/>
+          <path d="M668 220 C730 210 760 190 784 170" marker-end="url(#arr)"/>
+        </g>
+        <circle cx="110" cy="150" r="52" class="box"/><text x="110" y="155">INIT</text>
+        <circle cx="340" cy="150" r="56" class="fill-y"/><text x="340" y="155">IDLE</text>
+        <rect x="532" y="44" width="136" height="60" rx="30" class="fill-b"/><text x="600" y="79" class="on">COUNT UP</text>
+        <rect x="532" y="196" width="136" height="60" rx="30" class="fill-b"/><text x="600" y="231" class="on">COUNT DOWN</text>
+        <circle cx="830" cy="150" r="48" class="fill-p"/><text x="830" y="155">FIN</text>
+        <text x="222" y="138" class="small">load start value</text>
+        <text x="450" y="58" class="small">press, counting up</text>
+        <text x="450" y="262" class="small">press, counting down</text>
+        <text x="455" y="150" class="small">press = pause</text>
+        <text x="745" y="70" class="small">hit 99.99</text>
+        <text x="745" y="240" class="small">hit 00.00</text>
+        <text x="110" y="232" class="small">reset from any state</text>
+      </svg>
+    </figure>
+    <figure class="diagram" style="margin-top:36px" aria-label="Block diagram. The switches and buttons pass through a synchronizer and edge detector into the controller FSM, which drives the count register. The register's value is split into four decimal digits, which the display multiplexer shows on the four 7-segment displays. A clock divider turns the 100 MHz board clock into a 100 Hz tick for counting and a fast refresh clock for the display.">
+      <svg viewBox="0 0 900 270" role="img" aria-hidden="true">
+        <rect x="10" y="30" width="190" height="72" rx="6" class="box"/><text x="105" y="62">Switches, buttons</text><text x="105" y="84" class="small">mode, preset, start, reset</text>
+        <path d="M200 66 H240" class="wire"/>
+        <rect x="240" y="30" width="190" height="72" rx="6" class="box"/><text x="335" y="62">Synchronizer</text><text x="335" y="84" class="small">one press = one edge</text>
+        <path d="M430 66 H470" class="wire"/>
+        <rect x="470" y="30" width="190" height="72" rx="6" class="fill-y"/><text x="565" y="62">Controller FSM</text><text x="565" y="84" class="small">load, +1, &minus;1, hold</text>
+        <path d="M660 66 H700" class="wire"/>
+        <rect x="700" y="30" width="190" height="72" rx="6" class="fill-b"/><text x="795" y="62" class="on">Count register</text><text x="795" y="84" class="on small">0 to 9999</text>
+        <path d="M795 102 V170" class="wire"/>
+        <rect x="700" y="170" width="190" height="72" rx="6" class="box"/><text x="795" y="202">Digit split</text><text x="795" y="224" class="small">&divide;1000, &divide;100, &divide;10, mod 10</text>
+        <path d="M700 206 H660" class="wire"/>
+        <rect x="470" y="170" width="190" height="72" rx="6" class="box"/><text x="565" y="202">Display mux</text><text x="565" y="224" class="small">one digit at a time</text>
+        <path d="M470 206 H430" class="wire"/>
+        <rect x="240" y="170" width="190" height="72" rx="6" class="fill-p"/><text x="335" y="202">4 &times; 7-segment</text><text x="335" y="224" class="small">SS.hh</text>
+        <rect x="10" y="170" width="190" height="72" rx="6" class="box"/><text x="105" y="202">Clock divider</text><text x="105" y="224" class="small">100 MHz &rarr; 100 Hz + refresh</text>
+      </svg>
+    </figure>
+    <div class="cols" style="margin-top:32px">
+      <div><h3>A 10 ms heartbeat</h3><p>A clock divider counts the 100&nbsp;MHz board clock down to a 100&nbsp;Hz tick, so each tick is exactly one hundredth of a second. A second, faster output drives the display refresh.</p></div>
+      <div><h3>Clean button presses</h3><p>Buttons are asynchronous and a press lasts many ticks. Each one passes through two flip-flops and an edge detector, so a single press toggles start/stop exactly once.</p></div>
+      <div><h3>One count, four digits</h3><p>Rather than chaining four decimal counters, we kept a single binary count and split it into digits for display. The four displays share segment lines, so a multiplexer lights one digit at a time, faster than the eye can see.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <h2>What I took away</h2>
+    <div class="cols">
+      <div><h3>Design on paper first</h3><p>Drawing the HLSM and the datapath before writing Verilog made the code mostly a translation. The states and register operations were already decided.</p></div>
+      <div><h3>Hardware isn't software</h3><p>Things that are free in code, like reading a button, need real care on a chip: synchronizing inputs, catching edges, and keeping everything on one clock.</p></div>
+      <div><h3>Spec to bitstream</h3><p>With no step-by-step manual, we owned the whole flow: architecture, Verilog modules, pin constraints, and Vivado synthesis through bitstream onto the board, where all four modes worked.</p></div>
+    </div>
+    <p class="note" style="margin-top:24px">Tools: Verilog, Xilinx Vivado, Digilent Basys3. Lab code isn&rsquo;t posted, so future students can&rsquo;t copy it.</p>
   </div>
 </section>
 </main>
