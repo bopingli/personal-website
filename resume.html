@@ -133,7 +133,7 @@
   /* EDIT: one row per role. start (a) and end (b) are year + fraction (Jun 2026 = 2026.42).
      Use NOW as the end for things that are still going. k picks the line: school, work or community. */
   const FROM = 2020, TO = 2030, NOW = 2026.95;
-  const LINES = [["community", "Community", "var(--pink)"], ["school", "School", "var(--blue)"], ["work", "Work", "var(--ink)"], ["life", "Life", "var(--muted)"]];
+  const LINES = [["community", "Community", "var(--pink)"], ["school", "School", "var(--blue)"], ["work", "Work", "var(--ink)"]];
   const rows = [
     {t: "Dulles High", k: "school", a: 2020.6, b: 2024.4, d: "Aug 2020"},
     {t: "Speech and Debate", k: "community", a: 2021.6, b: 2024.4, d: "Aug 2021"},
@@ -143,21 +143,21 @@
     {t: "UT Austin", k: "school", a: 2024.6, b: 2028.4, d: "Aug 2024", end: ["Graduate", "May 2028"]},
     {t: "SkyStar", k: "work", a: 2025.42, b: 2025.67, d: "Jun 2025"},
     {t: "Inspire Semiconductor", k: "work", a: 2026.42, b: 2026.67, d: "Jun 2026"},
-    {t: "Start family", k: "life", a: 2028.5, b: TO, d: "2028, tentative", plan: true}, /* plan: a dashed, tentative arrow */
+    {t: "Summer internship + return offer", k: "work", a: 2027.42, b: TO, d: "Summer 2027, tentative", plan: true}, /* plan: a dashed, tentative arrow */
     {t: "POI-KB research", k: "work", a: 2026.58, b: NOW, d: "Aug 2026"}
   ];
   const L = 130, R = 985, x = y => (L + (y - FROM) / (TO - FROM) * (R - L)).toFixed(1);
-  const Y = {community: 100, school: 222, work: 340, life: 440}, GAP = 22; /* roles that overlap run side by side, GAP apart */
+  const Y = {community: 100, school: 222, work: 340}, GAP = 22; /* roles that overlap run side by side, GAP apart */
   const label = (cx, y, up, t, d) => {
     const ty = up ? y - 22 : y + 32;
     return `<text x="${cx}" y="${ty}" text-anchor="middle" class="nm">${t}</text><text x="${cx}" y="${ty + (up ? -16 : 15)}" text-anchor="middle" class="when">${d}</text>`;
   };
-  let s = `<svg viewBox="0 0 1000 500" role="img" aria-label="Timeline drawn as a metro map: community, school and work lines from ${FROM} to ${TO - 1}">`;
+  let s = `<svg viewBox="0 0 1000 420" role="img" aria-label="Timeline drawn as a metro map: community, school and work lines from ${FROM} to ${TO - 1}">`;
   for (let y = FROM; y <= TO; y++) {
-    s += `<line x1="${x(y)}" x2="${x(y)}" y1="26" y2="475" class="grid"/>`;
+    s += `<line x1="${x(y)}" x2="${x(y)}" y1="26" y2="395" class="grid"/>`;
     if (y < TO) s += `<text class="yr" x="${x(y + .5)}" y="16" text-anchor="middle">${y}</text>`;
   }
-  s += `<line x1="${x(NOW)}" x2="${x(NOW)}" y1="28" y2="475" class="now"/><text class="today" x="${+x(NOW) + 6}" y="490">TODAY</text>`;
+  s += `<line x1="${x(NOW)}" x2="${x(NOW)}" y1="28" y2="395" class="now"/><text class="today" x="${+x(NOW) + 6}" y="410">TODAY</text>`;
   for (const [k, name, c] of LINES) {
     const rs = rows.filter(r => r.k === k).sort((p, q) => p.a - q.a), ends = [];
     for (const r of rs) { /* put each role in the first lane that is free by the time it starts */
@@ -172,7 +172,7 @@
       const y = ly(r.lane);
       if (r.plan) {
         tracks += `<line x1="${x(r.a)}" x2="${+x(r.b) - 14}" y1="${y}" y2="${y}" class="track plan" style="stroke:${c}"/><path d="M${+x(r.b) - 14} ${y - 11} l13 11 l-13 11" class="arrow" style="stroke:${c}"/>`;
-        stops += `<circle class="st plan" cx="${x(r.a)}" cy="${y}" r="9"/>` + label(x(r.a), y, true, r.t, r.d);
+        stops += `<circle class="st plan" cx="${x(r.a)}" cy="${y}" r="9"/>` + label(((+x(r.a) + +x(r.b)) / 2).toFixed(1), ly(0), true, r.t, r.d); /* label sits over the middle of the plan */
         continue;
       }
       tracks += `<line x1="${x(r.a)}" x2="${x(Math.min(r.b, NOW))}" y1="${y}" y2="${y}" class="track" style="stroke:${c}"/>`;
