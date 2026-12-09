@@ -25,7 +25,7 @@ window.ART = {
 window.PROJECTS = [
   {title:"Online library system", year:2026, tags:["Software"], stack:"Java, JavaFX, TCP/IP, Multithreading", ink:"blue", art:"blocks", img:"images/library-card.webp",
    text:"A client-server library app: a multithreaded socket server, a JavaFX client and a plain-text protocol I designed. Borrows and returns are synchronized so two people can't take the last copy, and checkouts are saved between runs.",
-   code:"https://github.com/bopingli/online-library", demo:"", more:"library.html"},
+   code:"", demo:"", more:"library.html"},
   {title:"FPGA timer", year:2025, tags:["Hardware"], stack:"Verilog, RTL design, Xilinx Vivado", ink:"pink", art:"rings", img:"",
    text:"A multi-mode timer on a Basys3 board. I turned a high-level state machine into a custom datapath and controller, wired up 10 switches, push buttons and four 7-segment displays, and timed it to 10 ms.",
    code:"", demo:""},
