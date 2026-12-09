@@ -16,26 +16,26 @@ window.ART = {
 
 /* ============================================================
    YOUR PROJECTS: one object per project.
-   tags must match a filter button on projects.html. ink is blue, pink or yellow;
+   ink is blue, pink or yellow;
    art picks the drawn pattern (rings, stripes, dots, waves, blocks, sun).
    img: "images/library.png" uses your own picture instead of the drawn pattern.
    code / demo: paste a link to show that button, or leave "".
    more: a page with the full write-up, e.g. "library.html", shows a "Read more" link.
    ============================================================ */
 window.PROJECTS = [
-  {title:"Online library system", year:2026, tags:["Software"], stack:"Java, JavaFX, TCP/IP, Multithreading, Role-based access", ink:"blue", art:"blocks", img:"images/library-card.webp",
+  {title:"Online library system", year:2026, stack:"Java, JavaFX, TCP/IP, Multithreading, Role-based access", ink:"blue", art:"blocks", img:"images/library-card.webp",
    text:"A client-server library app: a multithreaded socket server, a JavaFX client and a plain-text protocol I designed. Members borrow and return; librarians add and remove items, see every loan and assign roles. Checkouts are synchronized so two people can't take the last copy.",
    code:"https://github.com/bopingli/online-library", demo:"", more:"library.html"},
-  {title:"FPGA timer", year:2025, tags:["Hardware"], stack:"Verilog, RTL design, Xilinx Vivado", ink:"pink", art:"rings", img:"",
+  {title:"FPGA timer", year:2025, stack:"Verilog, RTL design, Xilinx Vivado", ink:"pink", art:"rings", img:"",
    text:"A multi-mode timer on a Basys3 board. I turned a high-level state machine into a custom datapath and controller, wired up 10 switches, push buttons and four 7-segment displays, and timed it to 10 ms.",
    code:"", demo:"", more:"fpga-timer.html"},
-  {title:"Embedded Connect Four", year:2025, tags:["Embedded"], stack:"C, Assembly, MSPM0", ink:"yellow", art:"dots", img:"",
+  {title:"Embedded Connect Four", year:2025, stack:"C, Assembly, MSPM0", ink:"yellow", art:"dots", img:"",
    text:"Two-player Connect Four on a TI MSPM0, the final lab of ECE 319K, built with Eric Shi. A slide pot aims, buttons drop pieces, sprites draw on an LCD and sounds play through a DAC, all driven by timer interrupts.",
    code:"", demo:"", more:"connect-four.html"},
-  {title:"POI-KB knowledge base", year:2026, tags:["Research"], stack:"RDF, OWL, SPARQL, Knowledge graphs", ink:"blue", art:"waves", img:"",
+  {title:"POI-KB knowledge base", year:2026, stack:"RDF, OWL, SPARQL, Knowledge graphs", ink:"blue", art:"waves", img:"",
    text:"Research at UT Austin's Dell Medical School: a knowledge graph for AI and NLP-based education on perioperative injury. I keep the RDF pipelines stable and write OWL/SPARQL benchmarks that check its results.",
    code:"", demo:"", more:"poi-kb.html"},
-  {title:"Predicting chess blunders", year:2026, tags:["Data"], stack:"Python, LightGBM, PyTorch, scikit-learn, Stockfish", ink:"pink", art:"sun", img:"images/chess-card.webp",
+  {title:"Predicting chess blunders", year:2026, stack:"Python, LightGBM, PyTorch, scikit-learn, Stockfish", ink:"pink", art:"sun", img:"images/chess-card.webp",
    text:"Data Science Lab team project: can a player's clock predict a blunder in online blitz chess? We labelled 694,000 Lichess moves with Stockfish and trained logistic regression, LightGBM and a GRU. Blunders are predictable before the move, but from the position, not the clock.",
    code:"", demo:"", more:"chess.html"}
 ];

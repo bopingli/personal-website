@@ -30,31 +30,12 @@
 </section>
 <section class="band tint">
   <div class="wrap">
-    <!-- A button's data-tag must match the tags in site.js -->
-    <div class="filters" role="group" aria-label="Filter projects" style="margin:0 0 24px">
-      <button type="button" id="f-all" data-tag="All" aria-pressed="true">All</button>
-      <button type="button" id="f-software" data-tag="Software" aria-pressed="false">Software</button>
-      <button type="button" id="f-embedded" data-tag="Embedded" aria-pressed="false">Embedded</button>
-      <button type="button" id="f-hardware" data-tag="Hardware" aria-pressed="false">Hardware</button>
-      <button type="button" id="f-research" data-tag="Research" aria-pressed="false">Research</button>
-      <button type="button" id="f-data" data-tag="Data" aria-pressed="false">Data</button>
-    </div>
     <div class="grid" id="all"></div>
-    <p class="empty" id="none" hidden>No projects with that tag yet.</p>
   </div>
 </section>
 </main>
 <script>addEventListener("DOMContentLoaded", () => {
-  const grid = document.getElementById("all"), none = document.getElementById("none");
-  const btns = [...document.querySelectorAll(".filters button")];
-  const show = tag => {
-    const html = PROJECTS.map((p, i) => tag === "All" || p.tags.includes(tag) ? projectCard(p, i) : "").join("");
-    grid.innerHTML = html;
-    none.hidden = html !== "";
-    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tag === tag)));
-  };
-  btns.forEach(b => b.addEventListener("click", () => show(b.dataset.tag)));
-  show("All");
+  document.getElementById("all").innerHTML = PROJECTS.map(projectCard).join("");
 });</script>
 <footer class="foot band">
   <div><strong>Boping Li</strong><br>Boping@utexas.edu</div>
