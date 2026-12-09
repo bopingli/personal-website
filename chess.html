@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting chess blunders | Boping Li</title>
+<meta name="description" content="A data science project: can a player's clock history predict severe blunders in online blitz chess, beyond what the board already shows?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<script>try{var k=localStorage.getItem("ink");if(k)document.documentElement.dataset.ink=k}catch(e){}</script>
+</head>
+<body data-page="chess">
+<!-- Top banner: the same on every page. Change the name here and in the footer. -->
+<header class="top">
+  <div class="brand"><button class="ink-btn" type="button" id="ink-btn" aria-label="Change colour scheme" title="Change colours"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="11" cy="15" r="10" style="fill:var(--ink-b)"/><circle cx="19" cy="15" r="10" style="fill:var(--ink-p);mix-blend-mode:multiply"/></svg></button><a href="index.html">Boping Li</a></div>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<section class="band art-slot">
+  <div class="wrap">
+    <p class="crumb"><a href="projects.html">&larr; All projects</a></p>
+    <div class="head">
+      <h1 class="misreg">Predicting chess blunders</h1>
+      <p>Does a player's clock tell you they're about to blunder, beyond what the board already shows? Our team labelled almost 700,000 moves from Lichess blitz games with Stockfish and trained models to predict severe blunders before they happen. Final project for Data Science Laboratory, fall 2026.</p>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <ul class="chips"><li>Python</li><li>LightGBM</li><li>PyTorch</li><li>scikit-learn</li><li>Stockfish</li><li>python-chess</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap split">
+    <figure class="shot">
+      <div class="art-frame" data-project="Predicting chess blunders"></div>
+      <figcaption>Blunder risk is predictable before the move, almost entirely from the position.</figcaption>
+    </figure>
+    <div>
+      <h2>The question</h2>
+      <p>A position you solve easily with two minutes left can become a disaster with ten seconds left. Most chess tools grade a move only after it's played, from the board alone. We wanted to know whether a player's clock history, how much time they have and how they've been spending it, adds anything once the position is known.</p>
+      <p>Our target is a <strong>severe blunder</strong>: following Lichess, we turn the engine evaluation into a win probability, and a move is a blunder if the mover's win chance drops by more than 20 points. That happens on about 3.4% of moves.</p>
+      <dl class="facts" style="margin-top:28px">
+        <div><dt>Course</dt><dd>Data Science Laboratory, UT Austin</dd></div>
+        <div><dt>When</dt><dd>Fall 2026</dd></div>
+        <div><dt>Team</dt><dd>Colin Tan, Boping Li, Nash Wu, Egan Wang</dd></div>
+        <div><dt>Data</dt><dd>694,373 moves from 9,451 games</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <h2>We predict before the player starts thinking</h2>
+    <p>The prediction instant is the moment the opponent's move lands and the mover's clock starts. Anything known before then is a fair feature. Anything about the move itself would leak the answer.</p>
+    <figure class="diagram" aria-label="A timeline from left to right. Earlier plies give clock history. The opponent's move gives the position, engine evaluation and volatility. Then the prediction is issued as the mover's clock starts. Time spent thinking, the move itself and the evaluation after it are excluded.">
+      <svg viewBox="0 0 900 190" role="img" aria-hidden="true">
+        <rect x="10" y="40" width="200" height="80" rx="6" class="box"/><text x="110" y="74">Earlier plies</text><text x="110" y="98" class="small">clock history, move times</text>
+        <path d="M210 80 H240" class="wire"/>
+        <rect x="240" y="40" width="200" height="80" rx="6" class="box"/><text x="340" y="74">Opponent's move</text><text x="340" y="98" class="small">eval, volatility, their clock</text>
+        <path d="M440 80 H470" class="wire"/>
+        <rect x="470" y="40" width="190" height="80" rx="6" class="fill-b"/><text x="565" y="74" class="on">Forecast issued</text><text x="565" y="98" class="on small">the mover's clock starts</text>
+        <path d="M680 20 V170" style="fill:none;stroke:var(--ink);stroke-width:3"/>
+        <rect x="700" y="40" width="190" height="80" rx="6" class="fill-p"/><text x="795" y="74">Excluded</text><text x="795" y="98" class="small">think time, the move, eval after</text>
+        <text x="340" y="160" class="small">allowed</text><text x="795" y="160" class="small">never used</text>
+      </svg>
+    </figure>
+    <div class="cols" style="margin-top:32px">
+      <div><h3>Labelling it ourselves</h3><p>All 104,000 source games carry clock times, but only 13.2% have Lichess evaluations, and mostly from strong players who asked for analysis. So we ran Stockfish 16 on every position of 9,451 games balanced across rating bands. Our labels agree with Lichess's deeper evaluations 98.3% of the time.</p></div>
+      <div><h3>No player in both train and test</h3><p>Every game has two players, so you can't just group by one ID. We linked each game to both players, merged connected groups with union-find, and kept each group in one fold. A script confirms zero shared players across all five folds.</p></div>
+      <div><h3>Three models</h3><p>A logistic regression baseline, LightGBM on 24 pre-move features with ablations that drop feature groups, and a GRU that reads the last ten plies directly. Because blunders are rare, we score with PR-AUC, where guessing gets 0.034.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Results</h2>
+    <p>Engineered features did most of the work, taking logistic regression from 0.053 to 0.165. LightGBM added another 0.023, about 3.6 times the three-feature baseline. The GRU came close behind.</p>
+    <figure class="diagram" aria-label="Bar chart of PR-AUC. Chance 0.034, logistic regression with 3 features 0.053, LightGBM with clock and context only 0.073, logistic regression with 24 features 0.165, GRU 0.182, LightGBM board only 0.186, LightGBM with everything 0.188.">
+      <svg viewBox="0 0 900 340" role="img" aria-hidden="true">
+          <text x="270" y="42" style="text-anchor:end" class="small">Chance (base rate)</text><rect x="285" y="24" width="95" height="26" rx="3" class="box"/><text x="390" y="42" style="text-anchor:start">0.034</text>
+          <text x="270" y="86" style="text-anchor:end" class="small">Logistic regression, 3 features</text><rect x="285" y="68" width="148" height="26" rx="3" class="box"/><text x="443" y="86" style="text-anchor:start">0.053</text>
+          <text x="270" y="130" style="text-anchor:end" class="small">LightGBM, clock + context only</text><rect x="285" y="112" width="204" height="26" rx="3" class="fill-y"/><text x="499" y="130" style="text-anchor:start">0.073</text>
+          <text x="270" y="174" style="text-anchor:end" class="small">Logistic regression, 24 features</text><rect x="285" y="156" width="462" height="26" rx="3" class="box"/><text x="757" y="174" style="text-anchor:start">0.165</text>
+          <text x="270" y="218" style="text-anchor:end" class="small">GRU on last 10 plies</text><rect x="285" y="200" width="510" height="26" rx="3" class="fill-p"/><text x="805" y="218" style="text-anchor:start">0.182</text>
+          <text x="270" y="262" style="text-anchor:end" class="small">LightGBM, board only (no clock)</text><rect x="285" y="244" width="521" height="26" rx="3" class="fill-b"/><text x="816" y="262" style="text-anchor:start">0.186</text>
+          <text x="270" y="306" style="text-anchor:end" class="small">LightGBM, everything</text><rect x="285" y="288" width="526" height="26" rx="3" class="fill-b"/><text x="821" y="306" style="text-anchor:start">0.188</text>
+      </svg>
+    </figure>
+    <p class="note" style="margin-top:12px">PR-AUC, player-disjoint 5-fold cross-validation, about 138,900 test moves per fold.</p>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>The clock adds nothing</h2>
+      <p>This went against our own hypothesis. LightGBM with only the board scores 0.186. Adding all eight clock-history features changes that by +0.001, with a confidence interval that spans zero. Even in time scrambles under ten seconds, the clock adds just 0.003.</p>
+      <p>Time pressure is real: holding the position's sharpness fixed, blunder rates rise as the clock runs down, from 1.1% to 2.0% in calm positions and 16.2% to 20.1% in sharp ones. But sharpness alone moves the risk about fifteenfold, and scrambles happen in sharp positions, so the board features already capture what the clock would say.</p>
+    </div>
+    <div>
+      <h2>Is tilt real?</h2>
+      <p>As a stretch goal we checked whether a time-pressure blunder makes a player worse in the next game, when they queue again within two minutes. A pooled model suggested they blunder <em>less</em>, but that was selection: comparing each player only with themselves, the effect vanished (&minus;0.24 points, CI &minus;1.15 to +0.67), and a placebo with a longer break showed nothing either.</p>
+      <p>So, no evidence of tilt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What I took away</h2>
+    <div class="cols">
+      <div><h3>Worked</h3><p>Position volatility and the opponent's last mistake carry the signal. Gradient boosting fixed the baseline's underfitting, and strict timing plus player-disjoint folds make the result defensible.</p></div>
+      <div><h3>Didn't</h3><p>Our hypothesis. The GRU didn't beat hand-built features, and our first feature plan leaked by using time spent on the current move.</p></div>
+      <div><h3>Next</h3><p>Deeper Stockfish labels, shallower trees trained longer, a GRU on all the data for more epochs, and board-structure features like hanging pieces.</p></div>
+    </div>
+    <p class="note" style="margin-top:24px">Data: Lichess open database (CC0), February 2024 blitz games. Tools: Stockfish 16, python-chess, scikit-learn, LightGBM, PyTorch, statsmodels.</p>
+  </div>
+</section>
+</main>
+<footer class="foot band">
+  <div><strong>Boping Li</strong><br>Boping@utexas.edu</div>
+  <nav aria-label="Elsewhere"><a href="https://github.com/bopingli">GitHub</a><a href="resume.html">Resume</a><a href="contact.html">Say hello</a></nav>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -34,7 +34,10 @@ window.PROJECTS = [
    code:"", demo:"", more:"connect-four.html"},
   {title:"POI-KB knowledge base", year:2026, tags:["Research"], stack:"RDF, OWL, SPARQL, Knowledge graphs", ink:"blue", art:"waves", img:"",
    text:"Research at UT Austin's Dell Medical School: a knowledge graph for AI and NLP-based education on perioperative injury. I keep the RDF pipelines stable and write OWL/SPARQL benchmarks that check its results.",
-   code:"", demo:"", more:"poi-kb.html"}
+   code:"", demo:"", more:"poi-kb.html"},
+  {title:"Predicting chess blunders", year:2026, tags:["Data"], stack:"Python, LightGBM, PyTorch, scikit-learn, Stockfish", ink:"pink", art:"sun", img:"",
+   text:"Data Science Lab team project: can a player's clock predict a blunder in online blitz chess? We labelled 694,000 Lichess moves with Stockfish and trained logistic regression, LightGBM and a GRU. Blunders are predictable before the move, but from the position, not the clock.",
+   code:"", demo:"", more:"chess.html"}
 ];
 
 {
