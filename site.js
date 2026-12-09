@@ -20,11 +20,12 @@ window.ART = {
    art picks the drawn pattern (rings, stripes, dots, waves, blocks, sun).
    img: "images/library.png" uses your own picture instead of the drawn pattern.
    code / demo: paste a link to show that button, or leave "".
+   more: a page with the full write-up, e.g. "library.html", shows a "Read more" link.
    ============================================================ */
 window.PROJECTS = [
-  {title:"Online library system", year:2026, tags:["Software"], stack:"Java, JavaFX, TCP/IP, Multithreading", ink:"blue", art:"blocks", img:"",
-   text:"A client-server library app with a JavaFX interface and its own TCP socket protocol. Checkouts and returns are synchronized so two people can't take the same book, and it has logins, role-based access, catalog search and user chat.",
-   code:"", demo:""},
+  {title:"Online library system", year:2026, tags:["Software"], stack:"Java, JavaFX, TCP/IP, Multithreading", ink:"blue", art:"blocks", img:"images/library-card.webp",
+   text:"A client-server library app: a multithreaded socket server, a JavaFX client and a plain-text protocol I designed. Borrows and returns are synchronized so two people can't take the last copy, and checkouts are saved between runs.",
+   code:"https://github.com/bopingli/online-library", demo:"", more:"library.html"},
   {title:"FPGA timer", year:2025, tags:["Hardware"], stack:"Verilog, RTL design, Xilinx Vivado", ink:"pink", art:"rings", img:"",
    text:"A multi-mode timer on a Basys3 board. I turned a high-level state machine into a custom datapath and controller, wired up 10 switches, push buttons and four 7-segment displays, and timed it to 10 ms.",
    code:"", demo:""},
@@ -43,7 +44,7 @@ window.PROJECTS = [
 
   /* one-ink riso artwork, seeded so each project always gets the same picture */
   function art(p, i){
-    if (p.img) return `<img class="art" src="${esc(p.img)}" alt="" style="object-fit:cover">`;
+    if (p.img) return `<img class="art" src="${esc(p.img)}" alt="" style="object-fit:cover;object-position:0 0">`;
     let s = 1234 + i * 7919;
     const r = () => (s = s * 16807 % 2147483647) / 2147483647;
     const ink = INK[p.ink] || INK.blue, two = SECOND[p.ink] || SECOND.blue;
@@ -92,7 +93,7 @@ window.PROJECTS = [
     <h3>${esc(p.title)} <span class="yr">${esc(p.year)}</span></h3>
     <p>${esc(p.text)}</p>
     <ul class="chips">${esc(p.stack).split(", ").map(t => `<li>${t}</li>`).join("")}</ul>
-    ${p.code || p.demo ? `<div class="links">${p.code ? `<a href="${esc(p.code)}">Code</a>` : ""}${p.demo ? `<a href="${esc(p.demo)}">Live demo</a>` : ""}</div>` : ""}
+    ${p.code || p.demo || p.more ? `<div class="links">${p.more ? `<a href="${esc(p.more)}">Read more</a>` : ""}${p.code ? `<a href="${esc(p.code)}">Code</a>` : ""}${p.demo ? `<a href="${esc(p.demo)}">Live demo</a>` : ""}</div>` : ""}
   </div></article>`;
 
   /* logo button: cycles the colour schemes defined in site.css and remembers the choice across pages */

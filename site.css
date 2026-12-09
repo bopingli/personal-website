@@ -111,6 +111,32 @@ p{margin:0 0 1em;max-width:66ch}
 .card .yr{font-weight:500;color:var(--muted);font-size:14px;font-stretch:100%;white-space:nowrap}
 .empty{padding:40px 0;color:var(--muted)}
 
+/* project write-up pages (library.html) */
+.crumb{margin:0 0 18px;font-weight:600}
+.shot{margin:0;display:flex;flex-direction:column;gap:10px}
+.shot img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:6px;box-shadow:7px 7px 0 var(--blue);background:#f4f4f4}
+.shot figcaption{font-size:14px;color:var(--muted)}
+.shots{align-items:start}
+.shots .shot img{box-shadow:5px 5px 0 var(--pink)}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{position:relative;padding-left:26px;margin-bottom:.6em}
+.ticks li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:3px 2px 0 color-mix(in srgb,var(--blue) 70%,transparent)}
+.diagram{margin:8px 0 0;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:680px;height:auto}
+.diagram text{font:700 15px Archivo,sans-serif;font-stretch:110%;text-anchor:middle;fill:var(--ink)}
+.diagram .small{font:500 13px "Instrument Sans",sans-serif}
+.diagram .on{fill:#fff}
+.diagram .box{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.diagram .fill-b{fill:var(--blue)}
+.diagram .fill-p{fill:color-mix(in srgb,var(--pink) 55%,var(--paper))}
+.diagram .fill-y{fill:var(--yellow)}
+.diagram .fill-y+text{fill:#17181d}
+.diagram .wire{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 5}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 5px;border-radius:3px}
+.term{margin:0;padding:20px 22px;background:#17181d;color:#e9e9e4;border-radius:6px;box-shadow:7px 7px 0 var(--yellow);font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre}
+.term .you{color:var(--ink-y)}
+.term .you::before{content:"> ";color:var(--ink-p)}
+
 /* resume */
 .metro{margin-top:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .metro svg{display:block;width:100%;min-width:720px;height:auto;overflow:visible}
