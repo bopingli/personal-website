@@ -241,3 +241,22 @@ main a:not(.btn):hover{text-decoration-color:var(--pink);text-underline-offset:5
 .timer-art .sw{fill:var(--paper);stroke:var(--ink);stroke-width:2}
 .timer-art .knob{fill:var(--ink)}
 .timer-art .btn-start,.timer-art .btn-reset{fill:var(--yellow);stroke:var(--ink);stroke-width:2.5}
+/* Connect Four page: drawing of the LCD, slide pot and buttons */
+.c4-art .pcb{fill:color-mix(in srgb,var(--blue) 18%,var(--paper))}
+.c4-art .bezel{fill:#17181d}
+.c4-art .screen{fill:#0c0d10}
+.c4-art .slot{fill:var(--blue)}
+.c4-art .hole{fill:#0c0d10}
+.c4-art .red{fill:var(--pink)}
+.c4-art .yel{fill:var(--yellow)}
+.c4-art .lcd{font:600 22px "Instrument Sans",sans-serif;fill:#e9e9e4}
+.c4-art .lab{font:800 13px Archivo,sans-serif;font-stretch:110%;letter-spacing:.06em;fill:var(--ink);text-anchor:middle}
+.c4-art .sub{font:500 14px "Instrument Sans",sans-serif;fill:var(--ink);text-anchor:middle}
+.c4-art .tick{font:700 13px Archivo,sans-serif;fill:var(--muted);text-anchor:middle}
+.c4-art .track{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.c4-art .knob{fill:var(--ink)}
+.c4-art .btn-r{fill:var(--pink);stroke:var(--ink);stroke-width:2.5}
+.c4-art .btn-y{fill:var(--yellow);stroke:var(--ink);stroke-width:2.5}
+.c4-art .blab{font:800 20px Archivo,sans-serif;fill:#17181d;text-anchor:middle}
+.c4-art .spk{fill:#17181d}
+.c4-art .spk-ring{fill:none;stroke:color-mix(in srgb,var(--paper) 45%,#17181d);stroke-width:2}
