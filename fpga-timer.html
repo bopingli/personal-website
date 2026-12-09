@@ -97,7 +97,7 @@
 <section class="band tint">
   <div class="wrap">
     <h2>Four modes</h2>
-    <p>Two switches pick the mode. In the preset modes, eight more switches set the starting seconds as two decimal digits, four switches each.</p>
+    <p>Two switches pick the mode. In the preset modes, eight more switches set the starting seconds as two decimal digits, four switches each. All four modes ran on the board in our demo.</p>
     <div class="cols">
       <div><h3>00 &middot; Stopwatch</h3><p>Starts at 00.00 and counts up to 99.99, where it stops. Start/stop pauses and resumes; reset goes back to 00.00.</p></div>
       <div><h3>01 &middot; Timer</h3><p>Starts at 99.99 and counts down to 00.00. Same pause, resume and reset behaviour, but reset goes back to 99.99.</p></div>
@@ -168,7 +168,7 @@
     <div class="cols">
       <div><h3>Design on paper first</h3><p>Drawing the HLSM and the datapath before writing Verilog made the code mostly a translation. The states and register operations were already decided.</p></div>
       <div><h3>Hardware isn't software</h3><p>Things that are free in code, like reading a button, need real care on a chip: synchronizing inputs, catching edges, and keeping everything on one clock.</p></div>
-      <div><h3>Spec to bitstream</h3><p>With no step-by-step manual, we owned the whole flow: architecture, Verilog modules, pin constraints, and Vivado synthesis through bitstream onto the board.</p></div>
+      <div><h3>Spec to bitstream</h3><p>With no step-by-step manual, we owned the whole flow: architecture, Verilog modules, pin constraints, and Vivado synthesis through bitstream onto the board, where all four modes worked.</p></div>
     </div>
     <p class="note" style="margin-top:24px">Tools: Verilog, Xilinx Vivado, Digilent Basys3. Lab code isn&rsquo;t posted, so future students can&rsquo;t copy it.</p>
   </div>
