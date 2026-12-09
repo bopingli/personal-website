@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Embedded Connect Four | Boping Li</title>
-<meta name="description" content="Connect Four on an MSPM0 microcontroller, in C++ and Assembly, with graphics and sound.">
+<meta name="description" content="Two-player Connect Four on a TI MSPM0 microcontroller, in C: the final game lab of UT Austin's ECE 319K, built from the drivers of the eight labs before it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,17 +21,17 @@
   <nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
 </header>
 <main>
-<!-- Article page. Text is from the resume for now; replace it as the full write-up comes in.
-     The picture is the project's drawn art from site.js; set img: on the project there to use a photo. -->
+<!-- Article page. Source: ECE 319K (spring 2025) Canvas assignments, the class lab list, and the Lab 9 code Boping and Eric Shi submitted.
+     The picture is an inline SVG of the game; swap in a photo with an <img> in the same figure. -->
 <section class="band art-slot">
   <div class="wrap">
     <p class="crumb"><a href="projects.html">&larr; All projects</a></p>
     <div class="head">
       <h1 class="misreg">Embedded Connect Four</h1>
-      <p>Connect Four running on a TI MSPM0 microcontroller, written in C++ and Assembly, with LCD graphics, sound effects and a lot of time with an oscilloscope.</p>
+      <p>A two-player Connect Four game on a TI MSPM0 LaunchPad, written in C with Eric Shi. It was Lab 9, the final game project of Introduction to Embedded Systems, and it pulls together nearly everything the eight labs before it built: buttons, a DAC, an LCD driver, an ADC and timer interrupts.</p>
     </div>
     <div class="row" style="margin-top:24px">
-      <ul class="chips"><li>C++</li><li>Assembly</li><li>MSPM0</li><li>UART</li><li>DAC / ADC</li></ul>
+      <ul class="chips"><li>C</li><li>ARM Assembly</li><li>MSPM0G3507</li><li>ADC</li><li>DAC</li><li>Interrupts</li><li>ST7735 LCD</li></ul>
     </div>
   </div>
 </section>
@@ -39,22 +39,23 @@
 <section class="band" style="padding-top:0">
   <div class="wrap split">
     <figure class="shot">
-      <div class="art-frame" data-project="Embedded Connect Four"></div>
-      <figcaption>Photos and diagrams coming soon.</figcaption>
+      <div class="art-frame"><svg class="art c4-art" viewBox="0 0 600 450" role="img" aria-label="Drawing of the game: a colour LCD showing a six by six Connect Four board in mid-game, with a cursor piece above the fourth column and the score line underneath. To the right are the slide potentiometer that picks the column, buttons A and B, and the speaker."><rect x="0" y="0" width="600" height="450" class="pcb"/><rect x="28" y="13" width="344.0" height="424.0" rx="10" class="bezel"/><rect x="40" y="25" width="320.0" height="400.0" class="screen"/><circle cx="215.0" cy="50.0" r="20.0" class="yel cur"/><rect x="40.0" y="75.0" width="50.0" height="50.0" class="slot"/><circle cx="65.0" cy="100.0" r="19.0" class="hole"/><rect x="90.0" y="75.0" width="50.0" height="50.0" class="slot"/><circle cx="115.0" cy="100.0" r="19.0" class="hole"/><rect x="140.0" y="75.0" width="50.0" height="50.0" class="slot"/><circle cx="165.0" cy="100.0" r="19.0" class="hole"/><rect x="190.0" y="75.0" width="50.0" height="50.0" class="slot"/><circle cx="215.0" cy="100.0" r="19.0" class="hole"/><rect x="240.0" y="75.0" width="50.0" height="50.0" class="slot"/><circle cx="265.0" cy="100.0" r="19.0" class="hole"/><rect x="290.0" y="75.0" width="50.0" height="50.0" class="slot"/><circle cx="315.0" cy="100.0" r="19.0" class="hole"/><rect x="40.0" y="125.0" width="50.0" height="50.0" class="slot"/><circle cx="65.0" cy="150.0" r="19.0" class="hole"/><rect x="90.0" y="125.0" width="50.0" height="50.0" class="slot"/><circle cx="115.0" cy="150.0" r="19.0" class="hole"/><rect x="140.0" y="125.0" width="50.0" height="50.0" class="slot"/><circle cx="165.0" cy="150.0" r="19.0" class="hole"/><rect x="190.0" y="125.0" width="50.0" height="50.0" class="slot"/><circle cx="215.0" cy="150.0" r="19.0" class="hole"/><rect x="240.0" y="125.0" width="50.0" height="50.0" class="slot"/><circle cx="265.0" cy="150.0" r="19.0" class="hole"/><rect x="290.0" y="125.0" width="50.0" height="50.0" class="slot"/><circle cx="315.0" cy="150.0" r="19.0" class="hole"/><rect x="40.0" y="175.0" width="50.0" height="50.0" class="slot"/><circle cx="65.0" cy="200.0" r="19.0" class="hole"/><rect x="90.0" y="175.0" width="50.0" height="50.0" class="slot"/><circle cx="115.0" cy="200.0" r="19.0" class="hole"/><rect x="140.0" y="175.0" width="50.0" height="50.0" class="slot"/><circle cx="165.0" cy="200.0" r="19.0" class="hole"/><rect x="190.0" y="175.0" width="50.0" height="50.0" class="slot"/><circle cx="215.0" cy="200.0" r="19.0" class="yel"/><rect x="240.0" y="175.0" width="50.0" height="50.0" class="slot"/><circle cx="265.0" cy="200.0" r="19.0" class="hole"/><rect x="290.0" y="175.0" width="50.0" height="50.0" class="slot"/><circle cx="315.0" cy="200.0" r="19.0" class="hole"/><rect x="40.0" y="225.0" width="50.0" height="50.0" class="slot"/><circle cx="65.0" cy="250.0" r="19.0" class="hole"/><rect x="90.0" y="225.0" width="50.0" height="50.0" class="slot"/><circle cx="115.0" cy="250.0" r="19.0" class="hole"/><rect x="140.0" y="225.0" width="50.0" height="50.0" class="slot"/><circle cx="165.0" cy="250.0" r="19.0" class="yel"/><rect x="190.0" y="225.0" width="50.0" height="50.0" class="slot"/><circle cx="215.0" cy="250.0" r="19.0" class="red"/><rect x="240.0" y="225.0" width="50.0" height="50.0" class="slot"/><circle cx="265.0" cy="250.0" r="19.0" class="hole"/><rect x="290.0" y="225.0" width="50.0" height="50.0" class="slot"/><circle cx="315.0" cy="250.0" r="19.0" class="hole"/><rect x="40.0" y="275.0" width="50.0" height="50.0" class="slot"/><circle cx="65.0" cy="300.0" r="19.0" class="hole"/><rect x="90.0" y="275.0" width="50.0" height="50.0" class="slot"/><circle cx="115.0" cy="300.0" r="19.0" class="red"/><rect x="140.0" y="275.0" width="50.0" height="50.0" class="slot"/><circle cx="165.0" cy="300.0" r="19.0" class="red"/><rect x="190.0" y="275.0" width="50.0" height="50.0" class="slot"/><circle cx="215.0" cy="300.0" r="19.0" class="yel"/><rect x="240.0" y="275.0" width="50.0" height="50.0" class="slot"/><circle cx="265.0" cy="300.0" r="19.0" class="red"/><rect x="290.0" y="275.0" width="50.0" height="50.0" class="slot"/><circle cx="315.0" cy="300.0" r="19.0" class="hole"/><rect x="40.0" y="325.0" width="50.0" height="50.0" class="slot"/><circle cx="65.0" cy="350.0" r="19.0" class="yel"/><rect x="90.0" y="325.0" width="50.0" height="50.0" class="slot"/><circle cx="115.0" cy="350.0" r="19.0" class="red"/><rect x="140.0" y="325.0" width="50.0" height="50.0" class="slot"/><circle cx="165.0" cy="350.0" r="19.0" class="yel"/><rect x="190.0" y="325.0" width="50.0" height="50.0" class="slot"/><circle cx="215.0" cy="350.0" r="19.0" class="red"/><rect x="240.0" y="325.0" width="50.0" height="50.0" class="slot"/><circle cx="265.0" cy="350.0" r="19.0" class="red"/><rect x="290.0" y="325.0" width="50.0" height="50.0" class="slot"/><circle cx="315.0" cy="350.0" r="19.0" class="yel"/><text x="48" y="407.0" class="lcd">Red: 2, Yellow: 1</text><text x="490" y="44" class="lab">SLIDE POT</text><rect x="400" y="62" width="180" height="22" rx="11" class="track"/><rect x="466" y="52" width="26" height="42" rx="5" class="knob"/><text x="415" y="114" class="tick">1</text><text x="445" y="114" class="tick">2</text><text x="475" y="114" class="tick">3</text><text x="505" y="114" class="tick">4</text><text x="535" y="114" class="tick">5</text><text x="565" y="114" class="tick">6</text><text x="490" y="140" class="sub">picks the column</text><circle cx="445" cy="225" r="30" class="btn-r"/><text x="445" y="231" class="blab">A</text><circle cx="535" cy="225" r="30" class="btn-y"/><text x="535" y="231" class="blab">B</text><text x="490" y="285" class="sub">A drops red, B drops yellow</text><circle cx="490" cy="360" r="34" class="spk"/><circle cx="490" cy="360" r="8" class="spk-ring"/><circle cx="490" cy="360" r="16" class="spk-ring"/><circle cx="490" cy="360" r="24" class="spk-ring"/><text x="490" y="420" class="sub">5-bit DAC to speaker</text></svg></div>
+      <figcaption>The game in play: a 6&times;6 board on the 128&times;160 LCD, a slide pot to aim, two buttons to drop pieces.</figcaption>
     </figure>
     <div>
-      <h2>What it does</h2>
+      <h2>The game</h2>
       <ul class="ticks">
-        <li><strong>Full game logic</strong> with finite state machines for turns, wins and menus.</li>
-        <li><strong>Graphics on an LCD,</strong> with sprites and game data loaded over UART.</li>
-        <li><strong>Sound effects</strong> played through the DAC.</li>
-        <li><strong>Analog input</strong> read through the ADC for gameplay controls.</li>
+        <li><strong>Aim with a slide pot.</strong> Sliding it moves a cursor across the six columns.</li>
+        <li><strong>Drop with a button.</strong> Button A drops a red piece and button B a yellow one, with a short falling animation. A full column refuses the piece.</li>
+        <li><strong>Wins, ties and a score.</strong> After every move the game checks rows, columns and both diagonals for four in a row, calls a tie when the board fills, and keeps a running Red/Yellow score between rounds.</li>
+        <li><strong>Sound.</strong> A drop sound on every move and an explosion when someone wins, played through a 5-bit DAC.</li>
+        <li><strong>English or Spanish.</strong> The start screen shows US and Spanish flags; every message after that is in the language you pick.</li>
       </ul>
       <dl class="facts" style="margin-top:28px">
-        <div><dt>When</dt><dd>Feb – May 2025</dd></div>
-        <div><dt>Chip</dt><dd>TI MSPM0</dd></div>
-        <div><dt>Languages</dt><dd>C++, Assembly</dd></div>
-        <div><dt>Peripherals</dt><dd>DAC, ADC, UART, LCD</dd></div>
+        <div><dt>Course</dt><dd>ECE 319K Introduction to Embedded Systems, UT Austin</dd></div>
+        <div><dt>When</dt><dd>Spring 2025 (Lab 9, final project)</dd></div>
+        <div><dt>Team</dt><dd>Boping Li and Eric Shi</dd></div>
+        <div><dt>Chip</dt><dd>TI MSPM0G3507 (Arm Cortex-M0+), 80&nbsp;MHz</dd></div>
       </dl>
     </div>
   </div>
@@ -62,19 +63,71 @@
 
 <section class="band tint">
   <div class="wrap">
-    <h2>How it works</h2>
-    <div class="cols">
-      <div><h3>Game logic and FSMs</h3><p>The game is organised with object-oriented C++ and finite state machines, so menus, turns and win checks stay separate.</p></div>
-      <div><h3>Talking to hardware</h3><p>I wired up the DAC for sound, the ADC for input and general I/O, and used UART to load sprites and game data onto the graphical LCD.</p></div>
-      <div><h3>Debugging with a scope</h3><p>When data transfers misbehaved I probed the UART, DAC and ADC signals with a digital oscilloscope to find and fix the problems.</p></div>
+    <h2>How it runs</h2>
+    <p>The game is split between two interrupts and a main loop, the pattern the course builds toward. Interrupts do the timing-critical work; anything slow, like drawing on the LCD, waits for the main loop.</p>
+    <figure class="diagram" aria-label="Block diagram. The slide pot feeds the ADC and the two buttons feed GPIO inputs. Both are read by the game engine, which runs in a 30 Hz timer interrupt: it picks the column, places pieces, checks for a win and sets a flag. The main loop waits on that flag, then draws on the LCD, updates the score and starts a sound. A separate 11 kHz SysTick interrupt plays the sound one sample at a time through the 5-bit DAC to the speaker.">
+      <svg viewBox="0 0 900 270" role="img" aria-hidden="true">
+        <rect x="10" y="30" width="190" height="72" rx="6" class="box"/><text x="105" y="62">Slide pot &rarr; ADC</text><text x="105" y="84" class="small">0&ndash;4095 &rarr; column 1&ndash;6</text>
+        <rect x="10" y="170" width="190" height="72" rx="6" class="box"/><text x="105" y="202">Buttons A, B</text><text x="105" y="224" class="small">GPIO inputs</text>
+        <path d="M200 66 H260 V110" class="wire"/><path d="M200 206 H260 V160" class="wire"/>
+        <rect x="260" y="100" width="200" height="72" rx="6" class="fill-y"/><text x="360" y="132">Game engine</text><text x="360" y="154" class="small">30 Hz timer interrupt</text>
+        <path d="M460 136 H500" class="wire"/>
+        <rect x="500" y="100" width="190" height="72" rx="6" class="fill-b"/><text x="595" y="132" class="on">Main loop</text><text x="595" y="154" class="on small">waits on a flag</text>
+        <path d="M690 120 H730 V66" class="wire"/><path d="M690 152 H730 V206" class="wire"/>
+        <rect x="730" y="30" width="160" height="72" rx="6" class="box"/><text x="810" y="62">ST7735 LCD</text><text x="810" y="84" class="small">sprites, text, score</text>
+        <rect x="730" y="170" width="160" height="72" rx="6" class="fill-p"/><text x="810" y="202">Sound</text><text x="810" y="224" class="small">11 kHz SysTick &rarr; DAC</text>
+      </svg>
+    </figure>
+    <div class="cols" style="margin-top:32px">
+      <div><h3>A 30 Hz game engine</h3><p>A hardware timer fires 30 times a second. Each time it samples the slide pot, maps the reading to one of six columns, reads the buttons, drops a piece into the lowest free row and runs the win check.</p></div>
+      <div><h3>No drawing in interrupts</h3><p>The interrupt only records what happened and raises a flag. The main loop sees the flag and does the slow parts: animating the drop, printing the winner, updating the score.</p></div>
+      <div><h3>Sound from samples</h3><p>The drop and explosion sounds are stored as arrays of samples. Starting a sound arms SysTick at 11&nbsp;kHz, and each tick writes the next sample to the DAC until the sound ends, without blocking the game.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>What I learned</h2>
-    <p class="muted">The full write-up for this project is on its way.</p>
+    <h2>The labs that built it</h2>
+    <p>ECE 319K is nine labs, and the game is the last one. Most of the earlier labs left behind a driver or a technique that ended up inside it.</p>
+    <div style="margin-top:20px">
+      <div class="entry"><div class="when">Labs 1 &amp; 2</div><div>
+        <h3>Cortex-M0+ in assembly; switches and LEDs</h3>
+        <p>Writing ARM assembly from scratch, then reading switches and driving LEDs through GPIO registers. The game's two buttons are read the same way.</p></div></div>
+      <div class="entry"><div class="when">Lab 3</div><div>
+        <h3>Intro to C and debugging dumps</h3>
+        <p>Moving to C and recording data and timing in a dump while the program runs. The game keeps that habit: its interrupt toggles a pin so a logic analyzer can show exactly when and how long it runs.</p></div></div>
+      <div class="entry"><div class="when">Lab 4</div><div>
+        <h3>Traffic light finite state machine</h3>
+        <p>Designing a Moore FSM for a traffic intersection. The game's flow, from language menu to who-goes-first, play, game over and score, follows the same idea of explicit states and transitions.</p></div></div>
+      <div class="entry"><div class="when">Lab 5</div><div>
+        <h3>Digital piano with a 5-bit DAC</h3>
+        <p>Building a resistor-ladder DAC and playing waveforms from a SysTick interrupt. The game's sound driver reuses this DAC and the same interrupt-driven playback.</p></div></div>
+      <div class="entry"><div class="when">Lab 6</div><div>
+        <h3>LCD device driver in assembly</h3>
+        <p>Low-level routines that send commands and data to the ST7735 colour LCD, plus fixed-point number output. Every sprite and message in the game goes through that display.</p></div></div>
+      <div class="entry"><div class="when">Lab 7</div><div>
+        <h3>Real-time position monitor</h3>
+        <p>Reading a slide potentiometer with the ADC at a fixed rate from a timer interrupt and showing the position on the LCD. In the game that slide pot became the column selector.</p></div></div>
+      <div class="entry"><div class="when">Lab 8</div><div>
+        <h3>Distributed data acquisition over UART</h3>
+        <p>Sending measurements between two boards over a serial port with interrupts and a FIFO queue. The game runs on a single board, so this is the one lab it doesn't use directly, but its interrupt-driven I/O and FIFO queues are the same tools.</p></div></div>
+      <div class="entry"><div class="when">Lab 9</div><div>
+        <h3>The game</h3>
+        <p>A two-person game of our own design, built on a starter project into which you paste code from the earlier labs. The handout walks through the pieces: design the modules, make the game work in more than one language, make sprites, wire up switches and LEDs, add sound, then put it all together. We picked Connect Four, demoed it at checkout and made a video of it.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <h2>What I took away</h2>
+    <div class="cols">
+      <div><h3>Small drivers add up</h3><p>Each lab felt self-contained at the time. The game was the first time all of those drivers had to share one chip, one clock and a handful of interrupt priorities.</p></div>
+      <div><h3>Split work by timing</h3><p>Deciding what belongs in an interrupt and what belongs in the main loop was the core design choice. Keeping LCD output out of interrupts kept the input and sound responsive.</p></div>
+      <div><h3>Reuse beats rewrite</h3><p>Lab 9 starts from the earlier labs&rsquo; drivers. Having written the DAC, LCD and ADC code ourselves made it quick to see which pieces to reuse and where they needed changing.</p></div>
+    </div>
+    <p class="note" style="margin-top:24px">Tools: C, ARM assembly, TI Code Composer Studio, MSPM0G3507 LaunchPad. Lab code isn&rsquo;t posted, so future students can&rsquo;t copy it.</p>
   </div>
 </section>
 </main>
