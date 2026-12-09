@@ -231,3 +231,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--art-p
 main a:not(.btn){text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:text-decoration-color .15s ease,text-underline-offset .15s ease}
 main a:not(.btn):hover{text-decoration-color:var(--pink);text-underline-offset:5px}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}.btn:hover,.filters button:hover,.card:hover,.card:hover .art,.ink-btn:hover svg{transform:none}.ink-btn.spin svg{animation:none}}
+/* FPGA timer page: drawing of the board's display and switches */
+.timer-art .pcb{fill:color-mix(in srgb,var(--blue) 18%,var(--paper))}
+.timer-art .panel{fill:#17181d}
+.timer-art .lit{fill:var(--pink)}
+.timer-art .dim{fill:color-mix(in srgb,var(--pink) 14%,#17181d)}
+.timer-art .cap{font:600 13px "Instrument Sans",sans-serif;letter-spacing:.12em;fill:color-mix(in srgb,var(--pink) 60%,#17181d);text-anchor:middle}
+.timer-art .lab{font:800 13px Archivo,sans-serif;font-stretch:110%;letter-spacing:.06em;fill:var(--ink);text-anchor:middle}
+.timer-art .sw{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.timer-art .knob{fill:var(--ink)}
+.timer-art .btn-start,.timer-art .btn-reset{fill:var(--yellow);stroke:var(--ink);stroke-width:2.5}
