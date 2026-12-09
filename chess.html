@@ -37,8 +37,8 @@
 <section class="band" style="padding-top:0">
   <div class="wrap split">
     <figure class="shot">
-      <div class="art-frame" data-project="Predicting chess blunders"></div>
-      <figcaption>Blunder risk is predictable before the move, almost entirely from the position.</figcaption>
+      <img src="images/chess-heatmap.webp" width="817" height="555" alt="Heatmap of blunder rate by the mover's clock and how sharp the position is. In calm positions the rate goes from 1.1% with over a minute left to 2.0% under ten seconds; in sharp positions from 16.2% to 20.1%.">
+      <figcaption>Blunder rate by clock and position sharpness. Low time raises it a little; a sharp position raises it about fifteenfold.</figcaption>
     </figure>
     <div>
       <h2>The question</h2>
@@ -109,6 +109,12 @@
       <p>As a stretch goal we checked whether a time-pressure blunder makes a player worse in the next game, when they queue again within two minutes. A pooled model suggested they blunder <em>less</em>, but that was selection: comparing each player only with themselves, the effect vanished (&minus;0.24 points, CI &minus;1.15 to +0.67), and a placebo with a longer break showed nothing either.</p>
       <p>So, no evidence of tilt.</p>
     </div>
+  </div>
+  <div class="wrap" style="margin-top:36px">
+    <figure class="shot" style="max-width:760px">
+      <img src="images/chess-buckets.webp" width="866" height="532" alt="Grouped bar chart of PR-AUC by the mover's remaining clock, comparing a board-only model with one that adds clock features. The bars are nearly identical in every bucket, with differences between -0.002 and +0.003." loading="lazy">
+      <figcaption>Even in time scrambles, adding the clock barely moves the score. Error bars are 95% bootstrap intervals over games.</figcaption>
+    </figure>
   </div>
 </section>
 
