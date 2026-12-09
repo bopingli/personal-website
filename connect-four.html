@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedded Connect Four | Boping Li</title>
+<meta name="description" content="Connect Four on an MSPM0 microcontroller, in C++ and Assembly, with graphics and sound.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<script>try{var k=localStorage.getItem("ink");if(k)document.documentElement.dataset.ink=k}catch(e){}</script>
+</head>
+<body data-page="article">
+<!-- Top banner: the same on every page. Change the name here and in the footer. -->
+<header class="top">
+  <div class="brand"><button class="ink-btn" type="button" id="ink-btn" aria-label="Change colour scheme" title="Change colours"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><circle cx="11" cy="15" r="10" style="fill:var(--ink-b)"/><circle cx="19" cy="15" r="10" style="fill:var(--ink-p);mix-blend-mode:multiply"/></svg></button><a href="index.html">Boping Li</a></div>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<!-- Article page. Text is from the resume for now; replace it as the full write-up comes in.
+     The picture is the project's drawn art from site.js; set img: on the project there to use a photo. -->
+<section class="band art-slot">
+  <div class="wrap">
+    <p class="crumb"><a href="projects.html">&larr; All projects</a></p>
+    <div class="head">
+      <h1 class="misreg">Embedded Connect Four</h1>
+      <p>Connect Four running on a TI MSPM0 microcontroller, written in C++ and Assembly, with LCD graphics, sound effects and a lot of time with an oscilloscope.</p>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <ul class="chips"><li>C++</li><li>Assembly</li><li>MSPM0</li><li>UART</li><li>DAC / ADC</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap split">
+    <figure class="shot">
+      <div class="art-frame" data-project="Embedded Connect Four"></div>
+      <figcaption>Photos and diagrams coming soon.</figcaption>
+    </figure>
+    <div>
+      <h2>What it does</h2>
+      <ul class="ticks">
+        <li><strong>Full game logic</strong> with finite state machines for turns, wins and menus.</li>
+        <li><strong>Graphics on an LCD,</strong> with sprites and game data loaded over UART.</li>
+        <li><strong>Sound effects</strong> played through the DAC.</li>
+        <li><strong>Analog input</strong> read through the ADC for gameplay controls.</li>
+      </ul>
+      <dl class="facts" style="margin-top:28px">
+        <div><dt>When</dt><dd>Feb – May 2025</dd></div>
+        <div><dt>Chip</dt><dd>TI MSPM0</dd></div>
+        <div><dt>Languages</dt><dd>C++, Assembly</dd></div>
+        <div><dt>Peripherals</dt><dd>DAC, ADC, UART, LCD</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="cols">
+      <div><h3>Game logic and FSMs</h3><p>The game is organised with object-oriented C++ and finite state machines, so menus, turns and win checks stay separate.</p></div>
+      <div><h3>Talking to hardware</h3><p>I wired up the DAC for sound, the ADC for input and general I/O, and used UART to load sprites and game data onto the graphical LCD.</p></div>
+      <div><h3>Debugging with a scope</h3><p>When data transfers misbehaved I probed the UART, DAC and ADC signals with a digital oscilloscope to find and fix the problems.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What I learned</h2>
+    <p class="muted">The full write-up for this project is on its way.</p>
+  </div>
+</section>
+</main>
+<footer class="foot band">
+  <div><strong>Boping Li</strong><br>Boping@utexas.edu</div>
+  <nav aria-label="Elsewhere"><a href="https://github.com/bopingli">GitHub</a><a href="resume.html">Resume</a><a href="contact.html">Say hello</a></nav>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
