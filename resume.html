@@ -70,10 +70,25 @@
         <ul><li>Planned and executed an anime convention serving 3,000+ guests, generating over $16k in profit in one day.</li>
         <li>Managed communications for 213 vendors, 50 volunteers, 16 panelists and venue representatives.</li></ul></div></div>
 
+      <div class="entry"><div class="when">Jun 2021 – May 2024</div><div>
+        <h3>Student intern and researcher</h3>
+        <p class="muted" style="margin:0">EnPower Resources Inc., Sugar Land, TX</p>
+        <ul><li>Helped build remote oil-well pressure monitors: pressure sensor, solar power, relays and microcontroller firmware written in C.</li>
+        <li>Assisted field engineers with monitor installs and with reading and analyzing the pressure data.</li>
+        <li>Researched cost-effective onsite solar for the company's move toward renewables and presented the plan to its advisors.</li></ul></div></div>
+      <div class="entry"><div class="when">Aug 2021 – May 2024</div><div>
+        <h3>Tournament manager and co-team lead</h3>
+        <p class="muted" style="margin:0">Dulles Speech and Debate and SciNOW, Sugar Land, TX</p>
+        <ul><li>Ran two in-school debate tournaments with 300+ entries and volunteers, and coached novices through the travel season.</li>
+        <li>Co-led a dozen high schoolers teaching hands-on science lessons at elementary schools, and helped run a Math and Science Night for 150+ students and 30+ STEM companies.</li></ul></div></div>
+
       <h2 style="margin-top:40px">Education</h2>
       <div class="entry"><div class="when">Expected May 2028</div><div>
         <h3>B.S. Electrical and Computer Engineering, The University of Texas at Austin</h3>
         <p>GPA 3.72/4. Coursework: algorithms, embedded systems, circuit theory, linear systems and signals, Software Design I and II, random processes, discrete math, digital logic design, software lab, data science lab.</p></div></div>
+      <div class="entry"><div class="when">Aug 2020 – May 2024</div><div>
+        <h3>Dulles High School: Math and Science Academy, Sugar Land, TX</h3>
+        <p>GPA 4.5 (weighted), ranked 21 of 634. Coursework beyond AP: Computer Science III (data structures), multivariable calculus, organic chemistry, plus AP Physics C, Calculus BC and Computer Science A.</p></div></div>
 
       <h2 style="margin-top:40px">Projects</h2>
       <div class="entry"><div class="when">Jan – May 2026</div><div>
@@ -96,13 +111,19 @@
         <li>Ran the game engine in a 30 Hz timer interrupt, reading a slide pot through the ADC and two buttons through GPIO.</li>
         <li>Drew sprites and bilingual (English/Spanish) text on an ST7735 LCD, with win, tie and score tracking.</li>
         <li>Played sampled sound effects through a 5-bit DAC from an 11 kHz SysTick interrupt.</li></ul></div></div>
+      <div class="entry"><div class="when">Summer 2022</div><div>
+        <h3>Wireless garage controller</h3>
+        <p class="muted" style="margin:0">Particle, C++, PCB soldering</p>
+        <ul><li>Built a Wi-Fi controller for the garage door and lights that also reports temperature and sunlight.</li>
+        <li>Wrote Particle cloud functions so a desktop and phone app could send commands and read sensor data.</li>
+        <li>Soldered relays, diodes and resistors onto a PCB and designed the enclosure it's mounted in.</li></ul></div></div>
     </div>
     <aside>
       <section><h3>Programming and web</h3><ul class="chips"><li>Python</li><li>Java</li><li>C++</li><li>C</li><li>JavaScript</li><li>Assembly</li><li>Verilog</li><li>MATLAB</li><li>HTML</li><li>CSS</li></ul></section>
       <section><h3>Tools and platforms</h3><ul class="chips"><li>Git</li><li>GitHub</li><li>Linux</li><li>JavaFX</li><li>QEMU</li><li>U-Boot</li><li>Yocto</li><li>Xilinx Vivado</li><li>KiCad</li><li>SolidWorks</li></ul></section>
       <section><h3>Software</h3><ul class="chips"><li>OOP</li><li>Client-server</li><li>TCP/IP</li><li>Multithreading</li><li>Synchronization</li></ul></section>
       <section><h3>Data</h3><ul class="chips"><li>RDF</li><li>OWL</li><li>SPARQL</li><li>Knowledge graphs</li><li>Data pipelines</li><li>Data validation</li><li>Provenance tracking</li><li>Excel</li></ul></section>
-      <section><h3>Honors and languages</h3><p>AIME qualifier (2022–23). English and Mandarin Chinese.</p></section>
+      <section><h3>Honors and languages</h3><p>AIME qualifier (2022–23). TFA State and NSDA Nationals qualifier in Public Forum debate (2022–23). UIL Spelling State qualifier (2023). AP Scholar with Distinction.</p><p>English and Mandarin Chinese.</p></section>
       <section><h3>Want a PDF?</h3><p>Email me and I'll send the latest version. <a href="contact.html">Contact</a></p></section>
     </aside>
   </div>
@@ -111,9 +132,12 @@
 <script>{
   /* EDIT: one row per role. start (a) and end (b) are year + fraction (Jun 2026 = 2026.42).
      Use NOW as the end for things that are still going. k picks the line: school, work or community. */
-  const FROM = 2022, TO = 2029, NOW = 2026.95;
+  const FROM = 2020, TO = 2029, NOW = 2026.95;
   const LINES = [["community", "Community", "var(--pink)"], ["school", "School", "var(--blue)"], ["work", "Work", "var(--ink)"]];
   const rows = [
+    {t: "Dulles High", k: "school", a: 2020.6, b: 2024.4, d: "Aug 2020"},
+    {t: "Speech and Debate", k: "community", a: 2021.6, b: 2024.4, d: "Aug 2021"},
+    {t: "EnPower", k: "work", a: 2021.42, b: 2024.4, d: "Jun 2021"},
     {t: "KomoriCon", k: "community", a: 2022.17, b: NOW, d: "Mar 2022"},
     {t: "TXvotes", k: "community", a: 2024.58, b: NOW, d: "Aug 2024"},
     {t: "UT Austin", k: "school", a: 2024.6, b: 2028.4, d: "Aug 2024", end: ["Graduate", "May 2028"]},
@@ -141,7 +165,7 @@
     if (b > NOW) s += `<line x1="${x(NOW)}" x2="${x(b)}" y1="${y}" y2="${y}" class="track ahead" style="stroke:${c}"/>`;
     else s += `<path d="M${+x(NOW) + 8} ${y - 12} l14 12 l-14 12" class="arrow" style="stroke:${c}"/>`;
     rs.forEach((r, i) => {
-      const up = k === "community" ? true : k === "school" ? false : i % 2 === 0;
+      const up = k === "school" ? false : i % 2 === 0;
       s += `<circle class="st" cx="${x(r.a)}" cy="${y}" r="9"/>` + label(x(r.a), y, up, r.t, r.d);
       if (r.end) s += `<circle class="st" cx="${x(r.b)}" cy="${y}" r="9"/>` + label(x(r.b), y, up, r.end[0], r.end[1]);
     });
