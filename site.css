@@ -159,8 +159,6 @@ code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:color-
 .metro .track.ahead{stroke-dasharray:2 14}
 .metro .arrow{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .metro .st{fill:var(--paper);stroke:var(--ink);stroke-width:3.5}
-.metro .track.plan{stroke-width:6;stroke-dasharray:10 9;stroke-linecap:butt}
-.metro .st.plan{stroke:var(--muted);stroke-dasharray:5 4}
 .tl-key .swipe{display:none}
 @media(max-width:760px){.tl-key .swipe{display:inline}}
 .tl-key{font-size:14px;color:var(--muted);margin-top:10px}

@@ -32,7 +32,7 @@
     <h2>At a glance</h2>
     <!-- The metro map is drawn from the list in the script at the bottom of this page. -->
     <div class="metro" id="metro"></div>
-    <p class="tl-key">Each line is a part of life and each station is a role. Roles that overlap run side by side, a track stops where a role ended, an arrow means it is still going, and dashed track is a plan.<span class="swipe"> Swipe sideways to see earlier years.</span></p>
+    <p class="tl-key">Each line is a part of life and each station is a role. Roles that overlap run side by side, a track stops where a role ended, and an arrow means it is still going.<span class="swipe"> Swipe sideways to see earlier years.</span></p>
   </div>
 </section>
 
@@ -132,7 +132,7 @@
 <script>{
   /* EDIT: one row per role. start (a) and end (b) are year + fraction (Jun 2026 = 2026.42).
      Use NOW as the end for things that are still going. k picks the line: school, work or community. */
-  const FROM = 2020, TO = 2030, NOW = 2026.95;
+  const FROM = 2020, TO = 2029, NOW = 2026.95;
   const LINES = [["community", "Community", "var(--pink)"], ["school", "School", "var(--blue)"], ["work", "Work", "var(--ink)"]];
   const rows = [
     {t: "Dulles High", k: "school", a: 2020.6, b: 2024.4, d: "Aug 2020"},
@@ -143,7 +143,6 @@
     {t: "UT Austin", k: "school", a: 2024.6, b: 2028.4, d: "Aug 2024", end: ["Graduate", "May 2028"]},
     {t: "SkyStar", k: "work", a: 2025.42, b: 2025.67, d: "Jun 2025"},
     {t: "Inspire Semiconductor", k: "work", a: 2026.42, b: 2026.67, d: "Jun 2026"},
-    {t: "Summer internship + return offer", k: "work", a: 2027.42, b: TO, d: "Summer 2027, tentative", plan: true}, /* plan: a dashed, tentative arrow */
     {t: "POI-KB research", k: "work", a: 2026.58, b: NOW, d: "Aug 2026"}
   ];
   const L = 130, R = 985, x = y => (L + (y - FROM) / (TO - FROM) * (R - L)).toFixed(1);
@@ -170,11 +169,6 @@
     let tracks = "", stops = "", alt = 0;
     for (const r of rs) {
       const y = ly(r.lane);
-      if (r.plan) {
-        tracks += `<line x1="${x(r.a)}" x2="${+x(r.b) - 14}" y1="${y}" y2="${y}" class="track plan" style="stroke:${c}"/><path d="M${+x(r.b) - 14} ${y - 11} l13 11 l-13 11" class="arrow" style="stroke:${c}"/>`;
-        stops += `<circle class="st plan" cx="${x(r.a)}" cy="${y}" r="9"/>` + label(((+x(r.a) + +x(r.b)) / 2).toFixed(1), ly(0), true, r.t, r.d); /* label sits over the middle of the plan */
-        continue;
-      }
       tracks += `<line x1="${x(r.a)}" x2="${x(Math.min(r.b, NOW))}" y1="${y}" y2="${y}" class="track" style="stroke:${c}"/>`;
       if (r.b > NOW && r.end) tracks += `<line x1="${x(NOW)}" x2="${x(r.b)}" y1="${y}" y2="${y}" class="track ahead" style="stroke:${c}"/>`;
       else if (r.b >= NOW) tracks += `<path d="M${+x(NOW) + 8} ${y - 9} l11 9 l-11 9" class="arrow" style="stroke:${c}"/>`;
