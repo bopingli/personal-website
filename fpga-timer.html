@@ -22,7 +22,7 @@
 </header>
 <main>
 <!-- Article page. Source: the ECE 316 Lab 6 handout and our submitted report (fall 2025).
-     The picture is an inline SVG of the board; swap in a photo with an <img> in the same figure. -->
+     The lead picture is a photo (images/basys3.webp); the inline SVG further down is a drawing of the controls. -->
 <section class="band art-slot">
   <div class="wrap">
     <p class="crumb"><a href="projects.html">&larr; All projects</a></p>
@@ -38,6 +38,31 @@
 
 <section class="band" style="padding-top:0">
   <div class="wrap split">
+    <figure class="shot">
+      <img src="images/basys3.webp" width="1200" height="1240" alt="A blue Digilent Basys3 board on a grey woven cushion, powered over USB, with a red 7 lit on its display and a hand on the row of switches.">
+      <figcaption>The Basys3 board, powered over USB, with the switches along the bottom edge.</figcaption>
+    </figure>
+    <div>
+      <h2>The brief</h2>
+      <p>Build a custom processor that runs a stopwatch/timer. The two left digits show seconds and the two right digits show hundredths, so the right pair runs 00 to 99 every second. One button starts and stops; the other resets.</p>
+      <p>We had to capture the design formally first, as a high-level state machine (HLSM) and then a datapath plus controller FSM, and only then write the Verilog and show it working on the board.</p>
+      <dl class="facts" style="margin-top:28px">
+        <div><dt>Course</dt><dd>ECE 316 Digital Logic Design, UT Austin</dd></div>
+        <div><dt>When</dt><dd>Fall 2025 (Lab 6, final lab)</dd></div>
+        <div><dt>Team</dt><dd>Boping Li and a lab partner</dd></div>
+        <div><dt>Board</dt><dd>Digilent Basys3 (Artix-7), 100&nbsp;MHz clock</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="split with-drawing">
+    <div>
+    <h2>Four modes</h2>
+    <p>Two switches pick the mode. In the preset modes, eight more switches set the starting seconds as two decimal digits, four switches each. All four modes ran on the board in our demo.</p>
+    </div>
     <figure class="shot">
       <div class="art-frame"><svg class="art timer-art" viewBox="0 0 600 450" role="img" aria-label="Drawing of the timer on the board: four 7-segment digits reading 42.07, with two mode switches, eight preset switches and the start/stop and reset buttons below.">
   <rect x="0" y="0" width="600" height="450" class="pcb"/>
@@ -80,24 +105,7 @@
 </svg></div>
       <figcaption>The board's interface: four 7-segment digits, two mode switches, eight preset switches and two buttons.</figcaption>
     </figure>
-    <div>
-      <h2>The brief</h2>
-      <p>Build a custom processor that runs a stopwatch/timer. The two left digits show seconds and the two right digits show hundredths, so the right pair runs 00 to 99 every second. One button starts and stops; the other resets.</p>
-      <p>We had to capture the design formally first, as a high-level state machine (HLSM) and then a datapath plus controller FSM, and only then write the Verilog and show it working on the board.</p>
-      <dl class="facts" style="margin-top:28px">
-        <div><dt>Course</dt><dd>ECE 316 Digital Logic Design, UT Austin</dd></div>
-        <div><dt>When</dt><dd>Fall 2025 (Lab 6, final lab)</dd></div>
-        <div><dt>Team</dt><dd>Boping Li and a lab partner</dd></div>
-        <div><dt>Board</dt><dd>Digilent Basys3 (Artix-7), 100&nbsp;MHz clock</dd></div>
-      </dl>
     </div>
-  </div>
-</section>
-
-<section class="band tint">
-  <div class="wrap">
-    <h2>Four modes</h2>
-    <p>Two switches pick the mode. In the preset modes, eight more switches set the starting seconds as two decimal digits, four switches each. All four modes ran on the board in our demo.</p>
     <div class="cols">
       <div><h3>00 &middot; Stopwatch</h3><p>Starts at 00.00 and counts up to 99.99, where it stops. Start/stop pauses and resumes; reset goes back to 00.00.</p></div>
       <div><h3>01 &middot; Timer</h3><p>Starts at 99.99 and counts down to 00.00. Same pause, resume and reset behaviour, but reset goes back to 99.99.</p></div>
