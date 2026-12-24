@@ -346,14 +346,16 @@ function popup(from, nodes, cls = '', keys = true) {
   closeMenu();
   menuFrom = from;
   m.className = 'menu ' + cls;
-  m.style.left = m.style.top = '';
+  m.style.left = m.style.top = m.style.maxHeight = '';
   m.replaceChildren(...nodes);
   m.hidden = false; m.scrollTop = 0;
   from.setAttribute('aria-expanded', 'true');
   if (!(phone.matches && cls)) {
     const r = from.getBoundingClientRect(), o = document.body.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight, H = o.height;
     m.style.left = Math.max(8, Math.min(from.closest('.fmt') ? r.left : r.right - w, innerWidth - w - 8)) + 'px';
-    m.style.top = Math.max(8, r.bottom - o.top + h + 8 > H ? r.top - o.top - h - 6 : r.bottom - o.top + 6) + 'px';
+    // the Insert list stays under its button and scrolls when the window is short
+    if (cls === 'gallery') { m.style.top = r.bottom - o.top + 6 + 'px'; m.style.maxHeight = H - (r.bottom - o.top) - 14 + 'px'; }
+    else m.style.top = Math.max(8, r.bottom - o.top + h + 8 > H ? r.top - o.top - h - 6 : r.bottom - o.top + 6) + 'px';
   }
   if (keys) m.querySelector('button')?.focus();
 }
