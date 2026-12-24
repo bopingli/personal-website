@@ -4,6 +4,7 @@
   python3 tools/rate.py "Item name" --rating 4.5 --category "Board games" \\
       --photo ~/photo.jpg --alt "What the photo shows" --words "How I liked it."
 
+For something not tried yet, pass --status "Yet to play" in place of --rating.
 Running it again with the same name changes only the fields you pass.
 --remove takes the item and its photo off. Commit and push rated/ to publish.
 """
@@ -57,6 +58,7 @@ def main():
     p.add_argument("--id", help="the item's address; made from the name if left out")
     p.add_argument("--rename", help="a new name for an existing item")
     p.add_argument("--rating", type=rating)
+    p.add_argument("--status", help="shown instead of a score until there is a rating")
     p.add_argument("--category")
     p.add_argument("--words", help="the description; a blank line starts a new paragraph")
     p.add_argument("--photo")
@@ -79,10 +81,14 @@ def main():
     else:
         done = "Changed" if item else "Added"
         if not item:
-            missing = [f for f in ("rating", "category", "words") if getattr(a, f) is None]
+            missing = [] if a.category else ["category"]
+            if a.rating is None and not a.status:
+                missing.append("rating")
+            if a.words is None and a.rating is not None:
+                missing.append("words")
             if missing:
                 raise SystemExit("A new item needs: " + ", ".join("--" + m for m in missing))
-            item = {"id": item_id, "name": a.name, "date": datetime.date.today().isoformat()}
+            item = {"id": item_id, "name": a.name, "words": "", "date": datetime.date.today().isoformat()}
             items.append(item)
         # reuse the spelling of a category that is already there
         if a.category:
@@ -90,6 +96,11 @@ def main():
         for field in ("rating", "category", "words", "alt", "date"):
             if getattr(a, field) is not None:
                 item[field] = getattr(a, field)
+        if a.rating is not None:
+            item.pop("status", None)
+        elif a.status:
+            item.pop("rating", None)
+            item["status"] = a.status
         if a.rename:
             item["name"] = a.rename
         if a.tags is not None:

@@ -59,6 +59,9 @@ main{flex:1;position:relative;display:flex;
 .score .dec{font-size:.48em;line-height:.74}
 .score .of{font:700 13px/.8 "Sofia Sans",sans-serif;white-space:nowrap;margin-top:auto}
 
+/* no score yet: a short note in its place, such as "Yet to play" */
+.score.unrated{display:block;max-width:3.2em;font-size:30px;line-height:.9;letter-spacing:0;text-align:right;color:var(--red-dark)}
+
 .notice{position:absolute;left:var(--side);top:72px;max-width:min(460px,calc(100% - 2*var(--side)));background:#fff;border-radius:3px;padding:20px 24px}
 .notice p{margin:0;font:800 30px/1.05 var(--big);text-wrap:balance;overflow-wrap:anywhere}
 .notice button{margin-top:16px;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer;transition:transform .12s ease}
@@ -73,6 +76,7 @@ dialog::backdrop{background:#191512b8}
 .item-text{padding:36px 36px 40px}
 .item-text .score{font-size:170px;padding:22px 20px;margin-bottom:26px;border-radius:3px;background:var(--red);color:#fff}
 .item-text .score.best{background:var(--best);color:var(--ink)}
+.item-text .score.unrated{display:inline-block;max-width:none;font-size:64px;line-height:.9;text-align:left}
 .item-text .of{font-size:20px}
 h2{margin:0;font:800 46px/.95 var(--big);text-wrap:balance;overflow-wrap:anywhere}
 .meta{margin:8px 0 20px;color:var(--soft)}
@@ -103,5 +107,6 @@ h2{margin:0;font:800 46px/.95 var(--big);text-wrap:balance;overflow-wrap:anywher
   .name{font-size:21px}
   .kind{margin-top:2px}
   .score{font-size:56px;align-self:flex-start}
+  .tag .score.unrated{max-width:none;font-size:30px;line-height:1.3;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

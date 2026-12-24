@@ -12,7 +12,8 @@ function el(tag, cls, text) {
 // lower case, no accents, so "pokemon" finds "Pokémon"
 const plain = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").toLowerCase();
 
-function score(rating) {
+function score({ rating, status }) {
+  if (rating == null) return el("span", "score unrated", status);
   const [whole, dec] = String(rating).split(".");
   const box = el("span", "score" + (rating === 5 ? " best" : ""));
   box.setAttribute("role", "img");
@@ -43,7 +44,7 @@ function shelfItem(item) {
   const tag = el("span", "tag" + (item.rating === 5 ? " best" : ""));
   const words = el("span");
   words.append(el("span", "name", item.name), el("span", "kind", item.category));
-  tag.append(words, score(item.rating));
+  tag.append(words, score(item));
   a.append(stand, tag);
   li.append(a);
   return li;
@@ -52,8 +53,9 @@ function shelfItem(item) {
 const byNew = (a, b) => b.date.localeCompare(a.date) || b.order - a.order;
 const sorts = {
   new: byNew,
-  high: (a, b) => b.rating - a.rating || byNew(a, b),
-  low: (a, b) => a.rating - b.rating || byNew(a, b),
+  // things without a score yet go last either way
+  high: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || byNew(a, b),
+  low: (a, b) => (a.rating ?? 9) - (b.rating ?? 9) || byNew(a, b),
   az: (a, b) => a.name.localeCompare(b.name, "en", { numeric: true }),
 };
 
@@ -102,12 +104,12 @@ function syncItem() {
   if (!item) { if (box.open) box.close(); document.title = "rated.boping.li"; return; }
   $("item-photo").replaceChildren(...(item.photo ? [photo(item)] : []));
   $("item-photo").hidden = !item.photo;
-  $("item-score").replaceChildren(score(item.rating));
+  $("item-score").replaceChildren(score(item));
   $("item-name").textContent = item.name;
   const when = new Date(item.date + "T12:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
-  $("item-meta").textContent = `${item.category}, rated ${when}`;
-  $("item-words").replaceChildren(...item.words.split(/\n{2,}/).map(p => el("p", "", p)));
-  document.title = `${item.name}, ${item.rating} out of 5`;
+  $("item-meta").textContent = `${item.category}, ${item.rating == null ? "added" : "rated"} ${when}`;
+  $("item-words").replaceChildren(...item.words.split(/\n{2,}/).filter(Boolean).map(p => el("p", "", p)));
+  document.title = `${item.name}, ${item.rating == null ? item.status.toLowerCase() : item.rating + " out of 5"}`;
   if (!box.open) box.showModal();
   box.scrollTop = 0;
 }
@@ -131,7 +133,7 @@ $("sort").onchange = e => { state.sort = e.target.value; draw(); };
 $("clear").onclick = () => { state.q = state.cat = $("q").value = ""; draw(); $("q").focus(); };
 
 fetch("items.json").then(r => { if (!r.ok) throw r.status; return r.json(); }).then(items => {
-  state.items = items.map((i, order) => ({ ...i, order, text: plain([i.name, i.category, i.words, (i.tags || []).join(" ")].join(" ")) }));
+  state.items = items.map((i, order) => ({ ...i, order, text: plain([i.name, i.category, i.words, i.status || "", (i.tags || []).join(" ")].join(" ")) }));
   state.q = $("q").value;
   $("sort").value = state.sort;
   draw();
