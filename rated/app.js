@@ -12,10 +12,13 @@ function el(tag, cls, text) {
 // lower case, no accents, so "pokemon" finds "Pokémon"
 const plain = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").toLowerCase();
 
+// a 5 gets the yellow label; anything above 5 also bursts out of it
+const label = rating => rating > 5 ? " best over" : rating === 5 ? " best" : "";
+
 function score({ rating, status }) {
   if (rating == null) return el("span", "score unrated", status);
   const [whole, dec] = String(rating).split(".");
-  const box = el("span", "score" + (rating === 5 ? " best" : ""));
+  const box = el("span", "score" + label(rating));
   box.setAttribute("role", "img");
   box.setAttribute("aria-label", `${rating} out of 5`);
   const side = el("span");
@@ -40,8 +43,14 @@ function shelfItem(item) {
   const a = el("a", "thing");
   a.href = "#" + item.id;
   const stand = el("span", "stand");
-  if (item.photo) stand.append(photo(item, true));
-  const tag = el("span", "tag" + (item.rating === 5 ? " best" : ""));
+  if (item.photo) {
+    const frame = el("span", "frame");
+    const img = photo(item, true);
+    img.classList.toggle("whole", !!item.whole);
+    frame.append(img);
+    stand.append(frame);
+  }
+  const tag = el("span", "tag" + label(item.rating));
   const words = el("span");
   words.append(el("span", "name", item.name), el("span", "kind", item.category));
   tag.append(words, score(item));

@@ -3,7 +3,7 @@
    Every shelf is exactly --row tall, so the shelves are one repeating background
    and carry on past the last item. */
 :root{
-  --wall:#cfe0e9;--hole:#b4cbd7;--red:#d5301a;--red-dark:#a92110;
+  --wall:#cfe0e9;--hole:#b4cbd7;--mat:#e8eff3;--red:#d5301a;--red-dark:#a92110;
   --label:#fff;--best:#ffd60a;--ink:#191512;--soft:#5b5550;
   --bay:300px;--edge:128px;--row:calc(var(--bay) + var(--edge));
   --side:max(20px,3vw);
@@ -41,9 +41,15 @@ main{flex:1;position:relative;display:flex;
 .shelves{flex:1;list-style:none;margin:0;padding:0 calc(var(--side) - 10px);display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:var(--row);align-content:start;min-height:calc(var(--row)*2)}
 .thing{display:block;height:100%;width:100%;padding:0 10px;border:0;background:none;text-align:left;text-decoration:none;color:inherit}
 .stand{height:var(--bay);padding-top:28px;display:flex;align-items:flex-end;justify-content:center}
-.stand img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;box-shadow:0 0 0 1px #0002,5px 0 0 -1px #0000001f;transition:transform .16s ease;transform-origin:50% 100%}
-.thing:hover img{transform:translateY(-10px)}
-.thing:active img{transform:translateY(-3px)}
+/* every photo sits in the same square white frame, with the colours turned down a little until you
+   point at it, so very different pictures still look like one set. Photos fill the frame;
+   boxes and covers ("whole" in items.json) are shown whole on the pale mat. */
+.frame{display:block;width:100%;max-width:256px;aspect-ratio:1;padding:10px;background:#fff;box-shadow:0 0 0 1px #19151214,5px 0 0 -1px #1915121f;transition:transform .16s ease;transform-origin:50% 100%}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;background:var(--mat);filter:saturate(.8) contrast(.93) brightness(1.04);transition:filter .16s ease}
+.frame .whole{object-fit:contain;padding:10px}
+.thing:hover .frame{transform:translateY(-10px)}
+.thing:active .frame{transform:translateY(-3px)}
+.thing:hover img,.thing:focus-visible img{filter:none}
 .tag{height:calc(var(--edge) - 22px);margin-top:14px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--label);border-radius:3px}
 .thing:focus-visible{outline:0}
 .thing:focus-visible .tag{outline:4px solid var(--ink);outline-offset:0}
@@ -59,6 +65,10 @@ main{flex:1;position:relative;display:flex;
 .score .dec{font-size:.48em;line-height:.74}
 .score .of{font:700 13px/.8 "Sofia Sans",sans-serif;white-space:nowrap;margin-top:auto}
 
+/* above 5: the score is on a starburst too big for its label */
+.score.over{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpolygon fill='%23191512' points='100.0,0.0 116.4,17.6 138.3,7.6 146.7,30.2 170.7,29.3 169.8,53.3 192.4,61.7 182.4,83.6 200.0,100.0 182.4,116.4 192.4,138.3 169.8,146.7 170.7,170.7 146.7,169.8 138.3,192.4 116.4,182.4 100.0,200.0 83.6,182.4 61.7,192.4 53.3,169.8 29.3,170.7 30.2,146.7 7.6,138.3 17.6,116.4 0.0,100.0 17.6,83.6 7.6,61.7 30.2,53.3 29.3,29.3 53.3,30.2 61.7,7.6 83.6,17.6'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;color:var(--best);padding:36px 25px 34px 29px;margin:-40px -20px -30px -24px;rotate:-7deg;transition:rotate .16s ease,scale .16s ease}
+.thing:hover .score.over{rotate:5deg;scale:1.06}
+
 /* no score yet: a short note in its place, such as "Yet to play" */
 .score.unrated{display:block;max-width:3.2em;font-size:30px;line-height:.9;letter-spacing:0;text-align:right;color:var(--red-dark)}
 
@@ -71,11 +81,12 @@ main{flex:1;position:relative;display:flex;
 dialog{width:min(1040px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:4px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog[open]{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 dialog::backdrop{background:#191512b8}
-.item-photo{background:var(--wall);display:flex;align-items:center;justify-content:center;min-height:320px}
-.item-photo img{display:block;width:100%;height:auto;max-height:calc(100dvh - 32px);object-fit:contain}
+.item-photo{background:var(--wall);display:flex;align-items:center;justify-content:center;min-height:320px;padding:28px}
+.item-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 88px);border:12px solid #fff;box-shadow:0 0 0 1px #19151214}
 .item-text{padding:36px 36px 40px}
-.item-text .score{font-size:170px;padding:22px 20px;margin-bottom:26px;border-radius:3px;background:var(--red);color:#fff}
-.item-text .score.best{background:var(--best);color:var(--ink)}
+.item-text .score{font-size:170px;padding:22px 20px;margin-bottom:26px;border-radius:3px;background-color:var(--red);color:#fff}
+.item-text .score.best:not(.over){background:var(--best);color:var(--ink)}
+.item-text .score.over{background-color:transparent;color:var(--best);padding:64px 46px 62px 54px;margin:-14px 0 12px -14px}
 .item-text .score.unrated{display:inline-block;max-width:none;font-size:64px;line-height:.9;text-align:left}
 .item-text .of{font-size:20px}
 h2{margin:0;font:800 46px/.95 var(--big);text-wrap:balance;overflow-wrap:anywhere}
@@ -91,8 +102,8 @@ h2{margin:0;font:800 46px/.95 var(--big);text-wrap:balance;overflow-wrap:anywher
   .cats{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--side));padding:3px var(--side);flex:0 0 calc(100% + 2*var(--side));scrollbar-width:none}
   .cats button{flex:none}
   dialog[open]{grid-template-columns:minmax(0,1fr)}
-  .item-photo{min-height:0}
-  .item-photo img{max-height:56dvh}
+  .item-photo{min-height:0;padding:16px}
+  .item-photo img{max-height:52dvh;border-width:8px}
   .item-text{padding:22px 20px 28px}
   .item-text .score{font-size:120px;padding:16px}
   h2{font-size:38px}
@@ -103,10 +114,13 @@ h2{margin:0;font:800 46px/.95 var(--big);text-wrap:balance;overflow-wrap:anywher
   .shelves{grid-template-columns:1fr 1fr;padding:0 10px}
   .thing{padding:0 5px}
   .stand{padding-top:20px}
+  .frame{padding:7px}
+  .frame .whole{padding:7px}
   .tag{flex-direction:column-reverse;align-items:stretch;justify-content:space-between;gap:4px;padding:10px}
   .name{font-size:21px}
   .kind{margin-top:2px}
   .score{font-size:56px;align-self:flex-start}
+  .tag .score.over{padding:24px 18px 24px 22px;margin:-36px 0 -14px -14px}
   .tag .score.unrated{max-width:none;font-size:30px;line-height:1.3;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

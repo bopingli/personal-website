@@ -24,8 +24,9 @@ def slug(name):
 
 def rating(text):
     n = round(float(text), 2)
-    if not 0 <= n <= 5:
-        raise argparse.ArgumentTypeError("must be from 0 to 5")
+    # above 5 is allowed on purpose: it gets its own starburst
+    if not 0 <= n <= 10:
+        raise argparse.ArgumentTypeError("is out of 5; only a joke score may go above it, up to 10")
     return int(n) if n == int(n) else n
 
 
@@ -63,6 +64,7 @@ def main():
     p.add_argument("--words", help="the description; a blank line starts a new paragraph")
     p.add_argument("--photo")
     p.add_argument("--alt")
+    p.add_argument("--whole", action=argparse.BooleanOptionalAction, help="show all of the photo in its frame; use it for boxes and covers")
     p.add_argument("--tags", help="extra search words, separated by commas")
     p.add_argument("--date", type=lambda d: datetime.date.fromisoformat(d).isoformat(), help="YYYY-MM-DD, today if left out")
     p.add_argument("--remove", action="store_true")
@@ -105,6 +107,8 @@ def main():
             item["name"] = a.rename
         if a.tags is not None:
             item["tags"] = [t.strip() for t in a.tags.split(",") if t.strip()]
+        if a.whole is not None:
+            item["whole"] = a.whole
         if a.photo:
             item.update(save_photo(a.photo, item_id))
 

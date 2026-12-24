@@ -9,7 +9,8 @@
     "alt": "The dark red Exploding Kittens box, original edition",
     "photo": "exploding-kittens-261224064339.webp",
     "w": 1384,
-    "h": 924
+    "h": 924,
+    "whole": true
   },
   {
     "id": "unstable-unicorns",
@@ -21,7 +22,8 @@
     "alt": "The Unstable Unicorns box, Diamond Edition, with cartoon unicorns in each corner",
     "photo": "unstable-unicorns-261224064339.webp",
     "w": 1174,
-    "h": 1384
+    "h": 1384,
+    "whole": true
   },
   {
     "id": "unstable-unicorns-dragons-expansion-pack",
@@ -33,7 +35,8 @@
     "status": "Yet to play",
     "photo": "unstable-unicorns-dragons-expansion-pack-261224064340.webp",
     "w": 684,
-    "h": 984
+    "h": 984,
+    "whole": true
   },
   {
     "id": "cult",
@@ -45,7 +48,8 @@
     "alt": "The Cult box, with a hooded figure in front of flames",
     "photo": "cult-261224064340.webp",
     "w": 1284,
-    "h": 1284
+    "h": 1284,
+    "whole": true
   },
   {
     "id": "tao",
@@ -58,9 +62,9 @@
     "tags": [
       "restaurant"
     ],
-    "photo": "tao-261224064340.webp",
+    "photo": "tao-261224065022.webp",
     "w": 1400,
-    "h": 787
+    "h": 1015
   },
   {
     "id": "bleaching-shirts",
@@ -73,5 +77,17 @@
     "photo": "bleaching-shirts-261224064857.webp",
     "w": 874,
     "h": 866
+  },
+  {
+    "id": "basketball",
+    "name": "Basketball",
+    "words": "I love.",
+    "date": "2026-12-24",
+    "rating": 6,
+    "category": "Activities",
+    "alt": "A hand holding up a basketball on an outdoor court at sunset, with the hoop behind",
+    "photo": "basketball-261224064947.webp",
+    "w": 1050,
+    "h": 1400
   }
 ]
