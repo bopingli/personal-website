@@ -1,0 +1,18 @@
+/* icons.js: 24px line drawings, two units thick. */
+const P = {
+  list: 'M4 6h16M4 12h16M4 18h10', close: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14', more: 'M5 12h.01M12 12h.01M19 12h.01',
+  minus: 'M5 12h14', target: 'M4 12h13M12 6l6 6-6 6M21 5v14', chev: 'M9 6l6 6-6 6', down: 'M7 10l5 5 5-5', search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4 4',
+  pen: 'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19zM14 7l3 3', both: 'M4 5h16v14H4zM12 5v14', book: 'M12 6.5C10 5 7 4.5 3.5 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20',
+  outline: 'M4 6h12M8 12h12M8 18h8', undo: 'M8 5L4 9l4 4M4 9h10a5.500 5.500 0 010 11H9', redo: 'M16 5l4 4-4 4M20 9H10a5.500 5.500 0 000 11h5',
+  bold: 'M7 5h6.200a3.400 3.400 0 010 6.900H7zM7 11.900h7.200a3.550 3.550 0 010 7.100H7z', italic: 'M10 5h8M6 19h8M14 5l-4 14', underline: 'M7 4v7a5 5 0 0010 0V4M5 20h14', strike: 'M4 12h16M17 7.500C16.500 5.500 14.500 4.500 12 4.500c-3 0-5 1.500-5 3.700 0 1.700 1 2.900 3 3.800M7 16c.4 2.200 2.400 3.500 5 3.500 3 0 5-1.500 5-3.900 0-1.500-.7-2.700-2-3.600',
+  mark: 'M9 15l-3-3 9-9 6 6-9 9zM9 15l3 3M7.500 13.500L5 18l4 .5 1.500-2M3 21h10', code: 'M8 7l-5 5 5 5M16 7l5 5-5 5', codeblock: 'M4 4h16v16H4zM10 9l-3 3 3 3M14 9l3 3-3 3',
+  h: 'M6 5v14M18 5v14M6 12h12', text: 'M5 7V5h14v2M12 5v14M9 19h6',
+  bullet: 'M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01', number: 'M10 6h10M10 12h10M10 18h10M4 4.500l1.500-.8V9M3.700 14.800c.3-1.700 2.800-1.500 2.800.1 0 1.200-1.500 2-2.900 3.600h3.100', task: 'M4 5h6v6H4zM14 8h6M14 17h6M4 17l2 2 4-4.500',
+  quote: 'M10 7H5v6h5zM10 13c0 2.500-1.300 4-4 4.500M19 7h-5v6h5zM19 13c0 2.500-1.300 4-4 4.500', callout: 'M4 5h16v14H4zM12 9v3.500M12 15.500h.01', rule: 'M4 12h16M7 6h10M7 18h10',
+  link: 'M10 14a4 4 0 005.700 0l3-3A4 4 0 0013 5.300l-1 1M14 10a4 4 0 00-5.700 0l-3 3A4 4 0 0011 18.700l1-1', note: 'M6 3h8l5 5v13H6zM14 3v5h5M9.500 14h5M12 11.500v5', picture: 'M4 5h16v14H4zM4 16l4.500-4.500 4 4 2.500-2.500 5 5M15.500 9h.01', file: 'M6 3h8l5 5v13H6zM14 3v5h5',
+  table: 'M4 5h16v14H4zM4 10h16M4 14.500h16M12 5v14', math: 'M17 7V5H6l6 7-6 7h11v-2', inline: 'M4 12.500l2.500-1L9 18l4-13h7M14 11l5 6M19 11l-5 6', matrix: 'M8 4H5v16h3M16 4h3v16h-3M10 9h.01M14 9h.01M10 15h.01M14 15h.01', cases: 'M9 4c-4 0-1 8-5 8 4 0 1 8 5 8M13 8h7M13 16h7', align: 'M4 8h6M14 8h6M4 16h6M14 16h6M12 5v14',
+  foot: 'M4 7h9M4 12h9M4 17h5M17 5l2-1v7M17 11h4', date: 'M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7', cite: 'M8 4H5v16h3M16 4h3v16h-3M12 8.500V15M10 10l2-1.500', label: 'M4 4h8l8 8-8 8-8-8zM8 8h.01', toc: 'M4 6h10M18 6h2M4 12h10M18 12h2M4 18h10M18 18h2', bib: 'M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z',
+  circuit: 'M2 12h4l1.500-4 3 8 3-8 3 8 1.500-4h4', plot: 'M4 4v16h16M7 16c4 0 3-9 7-9 2.500 0 3 2 5 2', draw: 'M5 5h7v7H5zM16 12a4 4 0 100 8 4 4 0 000-8M12 8.500h4V12', page: 'M6 3h12v7M6 3v7M3 13h18M6 16v5h12v-5',
+  rowplus: 'M4 5h16v6H4zM12 14.500v6M9 17.500h6', colplus: 'M5 4h6v16H5zM14.500 12h6M17.500 9v6', rowminus: 'M4 5h16v6H4zM9 17.500h6', colminus: 'M5 4h6v16H5zM14.500 12h6', left: 'M4 6h16M4 12h9M4 18h13', center: 'M4 6h16M7.500 12h9M5.500 18h13', right: 'M4 6h16M11 12h9M7 18h13', trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', copy: 'M8 8h12v12H8zM16 8V4H4v12h4'
+};
+export const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"${n === 'more' || n === 'matrix' ? ' class="dots"' : ''}><path d="${P[n]}"/></svg>`;

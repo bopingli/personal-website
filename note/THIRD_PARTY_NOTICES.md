@@ -7,7 +7,7 @@
 | BibTeX (TeX Live), as built in the npm package @arnon3339/thtex 0.1.1 | `tex/bibtex.*` | TeX Live's own terms |
 | LaTeX packages, BibTeX styles and fonts from TeX Live 2025 and 2026 | `tex/pack.tar.gz`, `tex/bst/` | LPPL, GPL, GUST Font Licence, OFL and others, each stated in the file |
 | CodeMirror, Lezer, markdown-it and plugins, KaTeX, fflate | `vendor/lib.js`, `vendor/katex.css` | MIT |
-| KaTeX fonts, Atkinson Hyperlegible Next and Mono | `vendor/fonts/` | SIL Open Font Licence 1.1 |
+| KaTeX fonts, Instrument Sans, JetBrains Mono | `vendor/fonts/` | SIL Open Font Licence 1.1 |
 
 The rest of this file is TeXyoN's own notice.
 

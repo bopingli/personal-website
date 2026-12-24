@@ -6,8 +6,8 @@
 <title>note.boping.li</title>
 <meta name="description" content="Boping Li's notebook: Markdown notes and LaTeX documents.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#dce8d3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1a231d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1b1c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="app.webmanifest">
@@ -18,27 +18,37 @@
 <body>
 <aside class="side" id="side" aria-label="Notes">
   <header>
-    <h1>note</h1>
+    <h1><span>note</span></h1>
     <button class="ib" id="b-close" type="button" aria-label="Hide the list"></button>
   </header>
+  <div class="new"><button type="button" id="b-md">New note</button><button type="button" id="b-tex" title="New LaTeX document">LaTeX</button></div>
   <div class="find"><input type="search" id="find" placeholder="Search notes" aria-label="Search notes" autocomplete="off" spellcheck="false"></div>
-  <div class="new"><button type="button" id="b-md">New note</button><button type="button" id="b-tex">New LaTeX</button></div>
-  <nav id="list" aria-label="All notes"></nav>
+    <nav id="list" aria-label="All notes"></nav>
   <footer><button type="button" id="b-sync"></button></footer>
 </aside>
 <button class="veil" id="veil" type="button" tabindex="-1" aria-label="Hide the list" hidden></button>
 <main id="main">
   <header class="bar">
     <button class="ib" id="b-open" type="button" aria-label="Show the list"></button>
-    <input id="title" aria-label="Title" placeholder="Untitled" autocomplete="off" enterkeyhint="done">
+    <button type="button" id="crumb" title="Move to a folder"></button>
     <div class="seg" id="kind" role="group" aria-label="Written in"><button type="button" data-kind="md">Markdown</button><button type="button" data-kind="tex">LaTeX</button></div>
-    <div class="seg" id="view" role="group" aria-label="View"><button type="button" data-view="write">Write</button><button type="button" data-view="both">Both</button><button type="button" data-view="read">Read</button></div>
-    <button class="ib" id="b-insert" type="button" aria-label="Insert" aria-haspopup="menu"></button>
+    <button class="ib" id="b-outline" type="button" aria-label="Headings in this note" title="Headings" aria-haspopup="menu"></button>
+    <div class="seg icons" id="view" role="group" aria-label="View"><button type="button" data-view="write" aria-label="Write" title="Write"></button><button type="button" data-view="both" aria-label="Side by side" title="Side by side"></button><button type="button" data-view="read" aria-label="Read" title="Read"></button></div>
     <button class="ib" id="b-more" type="button" aria-label="Note menu" aria-haspopup="menu"></button>
   </header>
   <div class="tabs" id="tabs" role="tablist" aria-label="Files in this document" hidden></div>
   <section class="work" id="work">
-    <div class="write" id="write"></div>
+    <div class="write" id="write">
+      <div class="fmt" id="fmt" role="toolbar" aria-label="Formatting">
+        <button type="button" id="b-insert" aria-haspopup="menu"></button>
+        <button type="button" id="b-style" aria-haspopup="menu" title="Paragraph style"></button>
+        <div class="strip" id="strip"></div>
+      </div>
+      <div class="scroll" id="scroll">
+        <textarea id="title" rows="1" aria-label="Title" placeholder="Untitled" autocomplete="off" enterkeyhint="done" spellcheck="true"></textarea>
+        <div id="ed"></div>
+      </div>
+    </div>
     <div class="grip" id="grip" role="separator" aria-orientation="vertical" aria-label="Resize" tabindex="0"></div>
     <div class="read" id="read">
       <div class="pdfbar" id="pdfbar">

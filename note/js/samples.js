@@ -1,20 +1,25 @@
 /* samples.js: what a browser with no notes starts with. They go away when you sign in, unless edited. */
-export const WELCOME = `Everything you type is **Markdown**. The marks tuck themselves away as you leave each line, so what you see is already the finished note.
+export const WELCOME = `Write here and it looks finished as you go. Press **Insert**, or type / on a new line, to add anything you see on this page.
 
 - [x] Open the notebook
 - [ ] Tick a box
-- [ ] Link to another note: [[RC low-pass filter]]
+- [ ] Follow a link to another note: [[RC low-pass filter]]
 
-Math works inline, like $V_{out} = \\frac{V_{in}}{\\sqrt{1 + (\\omega RC)^2}}$, or on its own:
+> [!tip] Tables are for typing in
+> Click a cell and write. Tab moves on, and the + at the edges adds rows and columns.
+
+| Part | Value | Why |
+| --- | --- | --- |
+| R | 1 kΩ | Sets the corner with C |
+| C | 100 nF | ==Film, not ceramic== |
+
+## Math and code
+
+It works in a line, like $V_{out} = \\frac{V_{in}}{\\sqrt{1 + (\\omega RC)^2}}$, or on its own:
 
 $$
 H(j\\omega) = \\frac{1}{1 + j\\omega RC}
 $$
-
-| Part | Value |
-| --- | --- |
-| R | 1 kΩ |
-| C | 100 nF |
 
 \`\`\`python
 fc = 1 / (2 * 3.14159 * 1e3 * 100e-9)  # about 1.6 kHz
@@ -22,7 +27,7 @@ fc = 1 / (2 * 3.14159 * 1e3 * 100e-9)  # about 1.6 kHz
 
 ## When a note needs to be a document
 
-Press **LaTeX** at the top. The note becomes a real LaTeX file, with the typeset pages beside it. **Markdown** turns it back.
+Press **LaTeX** at the top. The note becomes a real LaTeX file with its typeset pages beside it, and Insert writes LaTeX from then on. **Markdown** turns it back.
 `;
 
 export const SAMPLE_TEX = `\\documentclass[11pt]{article}

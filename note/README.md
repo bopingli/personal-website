@@ -3,7 +3,8 @@
 A private notebook. Each note is Markdown (edited the way Obsidian's live preview works) or LaTeX (source beside typeset pages, like Overleaf),
 chosen with the switch at the top. Static, no build. Push to `main` deploys it (its own Vercel project, with Root Directory `note`).
 
-- `js/main.js` page, list, menus, dialogs. `js/editor.js` the CodeMirror editor. `js/md.js` Markdown to HTML and to and from LaTeX.
+- `js/main.js` page, list, menus, dialogs. `js/editor.js` the CodeMirror editor. `js/format.js` everything the formatting bar, Insert and the / menu
+  add, once in Markdown and once in LaTeX (add a new thing to `ITEMS` there). `js/table.js` Markdown tables edited cell by cell. `js/md.js` Markdown to HTML and to and from LaTeX.
   `js/tex.js` compiling and the page preview. `js/bibtex-worker.js` BibTeX. `js/store.js` IndexedDB first, then sync. `js/cloud.js` the server calls.
 - `schema.sql` is the server side, in the same Supabase project as life. Everything needs a sign-in token; how to reset the password is at the top of it.
 - LaTeX runs in the browser: `tex/` holds the engine (TeXyoN, a XeTeX build), about 4,800 TeX files (`pack.tar.gz`) and BibTeX. A package that isn't

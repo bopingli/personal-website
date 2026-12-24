@@ -10,7 +10,9 @@ import {
   autocompletion, startCompletion, closeBrackets, closeBracketsKeymap, completionKeymap, snippetCompletion, setDiagnostics, lintGutter,
   markdown, markdownLanguage, tags as t, latexLanguage, codeLanguages
 } from '../vendor/lib.js';
-import {math, INLINE_MATH, WIKI, TAG, toHtml} from './md.js';
+import {math, INLINE_MATH, WIKI, TAG, CALLOUT, tone, callName, toHtml} from './md.js';
+import {TableWidget, gridAt} from './table.js';
+import * as format from './format.js';
 
 /* ---- Markdown extras the parser doesn't know: math, [[links]], ==marks==, #tags ---- */
 const DOLLAR = 36;
@@ -104,6 +106,31 @@ class Dot extends WidgetType {
   toDOM() { const el = document.createElement('span'); el.className = 'cm-dot'; el.textContent = '•'; return el; }
 }
 
+/* the line above a block of code: its language, and a way to take the code away */
+class CodeHead extends WidgetType {
+  constructor(lang) { super(); this.lang = lang; }
+  eq(o) { return o.lang === this.lang; }
+  toDOM(view) {
+    const el = document.createElement('span'), name = document.createElement('span'), b = document.createElement('button');
+    el.className = 'cm-codehead'; name.textContent = this.lang || 'code'; b.type = 'button'; b.textContent = 'Copy'; b.tabIndex = -1;
+    b.onmousedown = e => { e.preventDefault(); e.stopPropagation(); };
+    b.onclick = async () => {
+      const {doc} = view.state, out = [];
+      for (let i = doc.lineAt(view.posAtDOM(el)).number + 1; i <= doc.lines && !/^\s*(```|~~~)/.test(doc.line(i).text); i++) out.push(doc.line(i).text);
+      try { await navigator.clipboard.writeText(out.join('\n')); b.textContent = 'Copied'; } catch { b.textContent = 'Couldn’t copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+    };
+    el.append(name, b);
+    return el;
+  }
+  ignoreEvent(e) { return !!e.target.closest?.('button'); }
+}
+class Word extends WidgetType {
+  constructor(text) { super(); this.text = text; }
+  eq(o) { return o.text === this.text; }
+  toDOM() { const el = document.createElement('span'); el.textContent = this.text; return el; }
+}
+
 const hide = Decoration.replace({}), cls = c => Decoration.mark({class: c}), lineCls = c => Decoration.line({class: c});
 const touches = (sel, from, to) => sel.ranges.some(r => r.from <= to && r.to >= from);
 const refresh = StateEffect.define();
@@ -145,7 +172,9 @@ const inlinePreview = env => ViewPlugin.fromClass(class {
             const l = doc.line(i);
             if (l.to < from || l.from > to) continue;
             line(l.from, 'cm-codeline' + (i === first ? ' cm-codetop' : '') + (i === last ? ' cm-codeend' : ''));
-            if (name === 'FencedCode' && !open && (i === first || (i === last && /^\s*(```|~~~)/.test(l.text)))) line(l.from, 'cm-fence');
+            if (name !== 'FencedCode' || open) continue;
+            if (i === first && l.to > l.from) out.push(Decoration.replace({widget: new CodeHead(l.text.replace(/^[\s`~]+/, '').split(/\s/)[0])}).range(l.from, l.to));
+            else if (i === last && /^\s*(```|~~~)/.test(l.text)) line(l.from, 'cm-fence');
           }
           return;
         }
@@ -184,26 +213,43 @@ const inlinePreview = env => ViewPlugin.fromClass(class {
           return;
         }
         case 'Tag': out.push(cls('cm-tag').range(a, b)); return;
-        case 'Blockquote':
-          for (let p = a; p <= b;) { const l = line(p, 'cm-quote'); p = l.to + 1; }
+        case 'Blockquote': {
+          const top = doc.lineAt(a), m = CALLOUT.exec(top.text.replace(/^\s*>\s?/, '')), look = m ? `cm-quote cm-callout ${tone(m[1])}` : 'cm-quote';
+          for (let p = a; p <= b;) { const l = line(p, look); p = l.to + 1; }
+          if (m) {
+            const at = top.from + top.text.indexOf('[!'), len = m[0].length, end = doc.lineAt(b);
+            line(top.from, 'cm-ctitle'); line(end.from, 'cm-cend');
+            if (!on(top.from, top.to)) out.push((at + len >= top.to ? Decoration.replace({widget: new Word(callName(m[1]))}) : hide).range(at, Math.min(at + len, top.to)));
+            else out.push(cls('cm-ckind').range(at, at + m[0].trimEnd().length));
+          }
           return;
+        }
         case 'QuoteMark': {
           const l = doc.lineAt(a);
           if (!on(l.from, l.to)) out.push(hide.range(a, Math.min(b + (doc.sliceString(b, b + 1) === ' ' ? 1 : 0), l.to)));
           return;
         }
-        case 'ListItem': line(a, 'cm-li'); return;
+        case 'ListItem': {
+          // wrapped lines hang under the words, and every level steps in by the same amount
+          let deep = 0;
+          for (let p = up; p; p = p.parent) if (p.name === 'ListItem') deep++;
+          const l = doc.lineAt(a), ws = l.text.length - l.text.trimStart().length;
+          line(a, 'cm-li');
+          out.push(Decoration.line({attributes: {style: `padding-left:${(deep + 1) * 27}px;text-indent:-27px`}}).range(l.from));
+          if (ws && a === l.from + ws) out.push(hide.range(l.from, a));
+          return;
+        }
         case 'ListMark': {
           const task = up.getChild('Task');
-          if (up.parent.name === 'OrderedList') { out.push(cls('cm-num').range(a, b)); return; }
+          if (up.parent.name === 'OrderedList') { out.push(cls('cm-num').range(a, Math.min(b + 1, doc.lineAt(a).to))); return; }
           if (on(a, b)) return;
           if (task) out.push(hide.range(a, Math.min(b + 1, doc.lineAt(a).to)));
-          else out.push(Decoration.replace({widget: new Dot()}).range(a, b));
+          else out.push(Decoration.replace({widget: new Dot()}).range(a, Math.min(b + 1, doc.lineAt(a).to)));
           return;
         }
         case 'TaskMarker': {
           const done = /x/i.test(doc.sliceString(a, b));
-          if (!on(a, b - 1)) out.push(Decoration.replace({widget: new Check(done)}).range(a, b));
+          if (!on(a, b - 1)) out.push(Decoration.replace({widget: new Check(done)}).range(a, Math.min(b + 1, doc.lineAt(a).to)));
           if (done) { const l = doc.lineAt(a); if (l.to > b + 1) out.push(cls('cm-done').range(b + 1, l.to)); }
           return;
         }
@@ -217,6 +263,8 @@ const inlinePreview = env => ViewPlugin.fromClass(class {
   eventHandlers: {
     // a link opens on click once it is drawn as a link; while the cursor is in it, Ctrl or Cmd click
     mousedown(e, view) {
+      const tag = !e.button && e.target.closest?.('.cm-tag');
+      if (tag && (!view.hasFocus || e.metaKey || e.ctrlKey)) { e.preventDefault(); env.find(tag.textContent); return true; }
       const el = e.target.closest?.('.cm-a');
       if (!el || e.button) return false;
       const pos = view.posAtDOM(el), editing = view.hasFocus && touches(view.state.selection, view.state.doc.lineAt(pos).from, view.state.doc.lineAt(pos).to) && !e.metaKey && !e.ctrlKey;
@@ -236,12 +284,14 @@ const blockPreview = env => {
     const out = [], {doc, selection} = state, tree = ensureSyntaxTree(state, doc.length, 60) || syntaxTree(state);
     tree.iterate({enter: n => {
       if (n.name !== 'BlockMath' && n.name !== 'Table') return !/^(Paragraph|FencedCode|ATXHeading\d|CodeBlock)$/.test(n.name);
-      const from = doc.lineAt(n.from).from, to = doc.lineAt(n.to).to;
-      if (touches(selection, from, to) && state.field(focused)) return false;
+      const from = doc.lineAt(n.from).from, to = doc.lineAt(n.to).to, open = touches(selection, from, to) && state.field(focused);
       if (from !== n.from) return false; // inside a list or a quote: leave the source
       const src = doc.sliceString(n.from, n.to);
-      const html = n.name === 'Table' ? toHtml(src, env) : math(src.replace(/^\$\$|\$\$\s*$/g, '').trim(), true);
-      out.push(Decoration.replace({widget: new Html(html, n.name === 'Table' ? 'cm-table' : 'cm-mathblock', 'div'), block: true}).range(from, to));
+      if (n.name === 'Table') { if (!open) out.push(Decoration.replace({widget: new TableWidget(doc.sliceString(from, to), env), block: true}).range(from, to)); return false; }
+      const tex = src.replace(/^\$\$|\$\$\s*$/g, '').trim();
+      if (!open) out.push(Decoration.replace({widget: new Html(math(tex, true), 'cm-mathblock', 'div'), block: true}).range(from, to));
+      // while it is being written, the finished equation shows underneath
+      else if (tex) out.push(Decoration.widget({widget: new Html(math(tex, true), 'cm-mathblock cm-mathlive', 'div'), block: true, side: 1}).range(to));
       return false;
     }});
     return Decoration.set(out, true);
@@ -268,15 +318,31 @@ const colours = syntaxHighlighting(HighlightStyle.define([
 ]));
 
 /* ---- editing help ---- */
-const wrap = (mark, end = mark) => view => {
-  if (view.state.readOnly) return false;
-  view.dispatch(view.state.changeByRange(r => {
-    const {doc} = view.state, a = r.from - mark.length, b = r.to + end.length;
-    if (a >= 0 && doc.sliceString(a, r.from) === mark && doc.sliceString(r.to, b) === end)
-      return {changes: [{from: a, to: r.from}, {from: r.to, to: b}], range: EditorSelection.range(a, a + r.to - r.from)};
-    return {changes: [{from: r.from, insert: mark}, {from: r.to, insert: end}], range: EditorSelection.range(r.from + mark.length, r.to + mark.length)};
-  }), {userEvent: 'input', scrollIntoView: true});
+/* arrows walk into a drawn table instead of over it, and Backspace under one goes to its last cell */
+const intoTable = dir => view => {
+  const {state} = view, r = state.selection.main, l = state.doc.lineAt(r.head), next = l.number + dir;
+  if (!r.empty || next < 1 || next > state.doc.lines) return false;
+  const near = state.doc.line(next), grid = [...view.dom.querySelectorAll('.cm-table')].map(d => d.grid).find(g => g && (dir > 0 ? g.pos === near.from : g.pos + g.src.length === near.to));
+  if (!grid) return false;
+  if (dir > 0 ? view.coordsAtPos(l.to)?.bottom - (view.coordsAtPos(r.head)?.bottom || 0) > 8 : (view.coordsAtPos(r.head)?.top || 0) - view.coordsAtPos(l.from)?.top > 8) return false;
+  grid.focus(dir > 0 ? 0 : grid.data.rows.length - 1, 0);
   return true;
+};
+const backTable = view => {
+  const {state} = view, r = state.selection.main, l = state.doc.lineAt(r.head);
+  if (!r.empty || r.head !== l.from || !intoTable(-1)(view)) return false;
+  const g = gridAt(view, view.posAtDOM(document.activeElement.closest('.cm-table')));
+  g.focus(g.data.rows.length - 1, g.data.align.length - 1);
+  return true;
+};
+const slash = (kind, env) => cx => {
+  const m = cx.matchBefore(kind === 'md' ? /^\s*(?:[-*+]\s+)?\/[\w ]{0,20}$/ : /^\s*\/[\w ]{0,20}$/);
+  if (!m) return null;
+  const at = m.from + m.text.indexOf('/');
+  return {from: at + 1, validFor: /^[\w ]{0,20}$/, options: format.itemsFor(kind).filter(i => i.g !== 0 && i.id !== 'inline').map((i, n) => ({
+    label: i.name, detail: i[kind], boost: -n, type: 'text',
+    apply(view, c, from, to) { view.dispatch({changes: {from: at, to}, userEvent: 'delete'}); format.run(view, kind, env, i.id); }
+  }))};
 };
 const mdLink = view => {
   const {from, to} = view.state.selection.main, text = view.state.sliceDoc(from, to), isUrl = /^https?:\/\/\S+$/.test(text);
@@ -346,10 +412,14 @@ const texFold = foldService.of((state, from, to) => {
 });
 
 /* ---- the editor itself ---- */
-export function createEditor(parent, env) {
+export function createEditor(parent, scroller, env) {
   const lang = new Compartment(), lock = new Compartment();
   let mute = false;
   const view = new EditorView({parent});
+  let kindNow = 'md';
+  const does = id => () => { format.run(view, kindNow, env, id); return true; };
+  const keys = list => Prec.high(keymap.of(list.map(([key, id]) => ({key, run: does(id)}))));
+  const LINES = [['Mod-Alt-1', 'h1'], ['Mod-Alt-2', 'h2'], ['Mod-Alt-3', 'h3'], ['Mod-Alt-0', 'text'], ['Mod-Shift-7', 'number'], ['Mod-Shift-8', 'bullet'], ['Mod-Shift-9', 'task']];
   const base = [
     highlightSpecialChars(), history(), drawSelection(), dropCursor(), EditorView.lineWrapping, bracketMatching(), closeBrackets(),
     highlightSelectionMatches({minSelectionLength: 3}), search({top: true}), colours, indentUnit.of('  '), EditorState.tabSize.of(4),
@@ -361,13 +431,15 @@ export function createEditor(parent, env) {
     md: () => [
       EditorView.editorAttributes.of({class: 'md'}), watchFocus,
       markdown({base: markdownLanguage, extensions: [extras], codeLanguages}), inlinePreview(env), blockPreview(env), pasteLink,
-      placeholder('Write something'), autocompletion({override: [mdComplete(env)], icons: false}),
-      Prec.high(keymap.of([{key: 'Mod-b', run: wrap('**')}, {key: 'Mod-i', run: wrap('*')}, {key: 'Mod-k', run: mdLink}, {key: 'Mod-Shift-x', run: wrap('~~')}, {key: 'Mod-Shift-m', run: wrap('$')}]))
+      placeholder('Write something, or type / to add a table, a list, math…'), autocompletion({override: [mdComplete(env), slash('md', env)], icons: false}),
+      Prec.high(keymap.of([{key: 'ArrowDown', run: intoTable(1)}, {key: 'ArrowUp', run: intoTable(-1)}, {key: 'Backspace', run: backTable}, {key: 'Mod-k', run: mdLink}])),
+      keys([['Mod-b', 'bold'], ['Mod-i', 'italic'], ['Mod-Shift-x', 'strike'], ['Mod-Shift-h', 'mark'], ['Mod-Shift-m', 'inline'], ...LINES])
     ],
     tex: () => [
       EditorView.editorAttributes.of({class: 'tex'}), latexLanguage, lineNumbers(), foldGutter({openText: '⌄', closedText: '›'}), lintGutter(), highlightActiveLine(), texFold,
-      autocompletion({override: [texComplete(env)], icons: false}),
-      Prec.high(keymap.of([{key: 'Mod-b', run: wrap('\\textbf{', '}')}, {key: 'Mod-i', run: wrap('\\textit{', '}')}, {key: 'Mod-Shift-m', run: wrap('$')}, {key: 'Mod-/', run: comment}]))
+      autocompletion({override: [texComplete(env), slash('tex', env)], icons: false}),
+      Prec.high(keymap.of([{key: 'Mod-/', run: comment}, {key: 'Mod-k', run: does('link')}])), keymap.of([{key: 'Enter', run: format.texEnter}]),
+      keys([['Mod-b', 'bold'], ['Mod-i', 'italic'], ['Mod-u', 'underline'], ['Mod-Shift-m', 'inline'], ...LINES])
     ],
     // .bib and other attached text
     plain: () => [EditorView.editorAttributes.of({class: 'tex'}), latexLanguage, lineNumbers(), highlightActiveLine()]
@@ -384,13 +456,13 @@ export function createEditor(parent, env) {
   return {
     view,
     show(id, text, kind) {
-      if (key) memory.set(key, {sel: view.state.selection.toJSON(), top: view.scrollDOM.scrollTop});
-      key = id;
+      if (key) memory.set(key, {sel: view.state.selection.toJSON(), top: scroller.scrollTop});
+      key = id; kindNow = kind;
       const was = memory.get(id);
       let selection;
       try { selection = was && EditorSelection.fromJSON(was.sel); if (selection && selection.ranges.some(r => r.to > text.length)) selection = undefined; } catch { /* start at the top */ }
       view.setState(EditorState.create({doc: text, selection, extensions: [lang.of(kinds[kind]()), lock.of([]), ...base]}));
-      requestAnimationFrame(() => { view.scrollDOM.scrollTop = was?.top || 0; });
+      requestAnimationFrame(() => { scroller.scrollTop = was?.top || 0; });
     },
     /* new text from another device: change only what differs, so the cursor stays put */
     replace(text) {
@@ -404,12 +476,15 @@ export function createEditor(parent, env) {
       view.dispatch({changes: {from: a, to: old.length - b, insert: text.slice(a, text.length - b)}});
       mute = false;
     },
-    insert(text, caret) {
-      const {from, to} = view.state.selection.main, line = view.state.doc.lineAt(from);
-      const own = text.includes('\n'), pre = own && line.text.slice(0, from - line.from).trim() ? '\n\n' : '', post = own ? '\n' : '';
-      view.dispatch({changes: {from, to, insert: pre + text + post}, selection: {anchor: from + pre.length + (caret ?? text.length)}, scrollIntoView: true, userEvent: 'input'});
-      view.focus();
-    },
+    /* the formatting bar */
+    run: id => { format.run(view, kindNow, env, id); },
+    table(rows, cols) { view.focus(); format.table(view, kindNow, env, rows, cols); },
+    texTable: what => { format.texTable(view, what); view.focus(); },
+    link(words, url) { format.addLink(view, kindNow, env, words, url); view.focus(); },
+    text(text) { format.addText(view, kindNow, env, text); view.focus(); },
+    block(text, pkgs) { format.addBlock(view, kindNow, env, text, pkgs); view.focus(); },
+    active: () => kindNow === 'plain' ? new Set() : format.active(view.state, kindNow),
+    selected: () => view.state.sliceDoc(view.state.selection.main.from, view.state.selection.main.to),
     goto(n) {
       const line = view.state.doc.line(Math.max(1, Math.min(n, view.state.doc.lines)));
       view.dispatch({selection: {anchor: line.from}, effects: EditorView.scrollIntoView(line.from, {y: 'center'})});
@@ -423,7 +498,7 @@ export function createEditor(parent, env) {
         return {from: Math.min(l.from + pad, l.to), to: l.to, severity: d.severity, message: d.message};
       }).sort((a, b) => a.from - b.from)));
     },
-    link: () => startCompletion(view),
+    suggest: () => startCompletion(view),
     line: () => view.state.doc.lineAt(view.state.selection.main.head).number,
     focus: () => view.focus()
   };

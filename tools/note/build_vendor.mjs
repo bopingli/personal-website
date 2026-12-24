@@ -21,9 +21,9 @@ cpSync(nm + '/@texyon/wasm/dist/texyon_wasm.wasm', tex + '/texyon_wasm.wasm');
 // KaTeX: only the woff2 fonts, which every current browser reads
 writeFileSync(out + '/katex.css', readFileSync(nm + '/katex/dist/katex.min.css', 'utf8').replace(/,url\([^)]*\.(woff|ttf)\) format\("[a-z]+"\)/g, ''));
 for (const f of readdirSync(nm + '/katex/dist/fonts')) if (f.endsWith('.woff2')) cpSync(`${nm}/katex/dist/fonts/${f}`, `${out}/fonts/${f}`);
-for (const [pkg, short] of [['next', 'Next'], ['mono', 'Mono']])
+for (const [pkg, short] of [['instrument-sans', 'InstrumentSans'], ['jetbrains-mono', 'JetBrainsMono']])
   for (const style of ['normal', 'italic'])
-    cpSync(`${nm}/@fontsource-variable/atkinson-hyperlegible-${pkg}/files/atkinson-hyperlegible-${pkg}-latin-wght-${style}.woff2`, `${out}/fonts/Atkinson${short}-${style}.woff2`);
+    cpSync(`${nm}/@fontsource-variable/${pkg}/files/${pkg}-latin-wght-${style}.woff2`, `${out}/fonts/${short}-${style}.woff2`);
 
 // BibTeX itself, from a package that is 75 MB of other things: take its two files and leave the rest
 const BIB = '@arnon3339/thtex@0.1.1', dir = mkdtempSync(join(tmpdir(), 'thtex-'));

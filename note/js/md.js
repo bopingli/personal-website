@@ -79,7 +79,35 @@ md.core.ruler.after('inline', 'tasks', st => {
     t.children.unshift(box);
   });
 });
+/* > [!tip] Title, the way Obsidian writes a callout */
+export const CALLOUT = /^\[!(\w+)\][+-]?[ \t]*/;
+const TONE = {tip: 'good', hint: 'good', success: 'good', check: 'good', done: 'good', warning: 'care', caution: 'care', attention: 'care', question: 'care', help: 'care', faq: 'care', important: 'bad', danger: 'bad', error: 'bad', bug: 'bad', failure: 'bad', fail: 'bad', missing: 'bad', quote: 'calm', cite: 'calm', example: 'calm'};
+export const tone = kind => TONE[kind.toLowerCase()] || 'note';
+export const callName = kind => kind[0].toUpperCase() + kind.slice(1).toLowerCase();
+md.core.ruler.after('inline', 'callouts', st => {
+  for (let i = 0; i < st.tokens.length - 2; i++) {
+    const [q, p, t] = st.tokens.slice(i, i + 3);
+    if (q.type !== 'blockquote_open' || p.type !== 'paragraph_open' || t.type !== 'inline') continue;
+    const m = CALLOUT.exec(t.content), first = t.children[0];
+    if (!m || first?.type !== 'text' || !CALLOUT.test(first.content + ' ')) continue;
+    first.content = first.content.replace(CALLOUT, '');
+    const cut = t.children.findIndex(c => c.type === 'softbreak' || c.type === 'hardbreak'), title = new st.Token('callout_title', '', 0);
+    title.children = cut < 0 ? t.children : t.children.slice(0, cut);
+    title.meta = {name: callName(m[1]), blank: !title.children.some(c => c.type !== 'text' || c.content.trim())};
+    t.children = cut < 0 ? [] : t.children.slice(cut + 1);
+    q.meta = {callout: m[1].toLowerCase()};
+    q.attrJoin('class', `callout ${tone(m[1])}`);
+    for (let d = 0, k = i; k < st.tokens.length; k++) {
+      if (st.tokens[k].type === 'blockquote_open') d++;
+      if (st.tokens[k].type === 'blockquote_close' && !--d) { st.tokens[k].meta = {callout: true}; break; }
+    }
+    if (cut < 0) st.tokens.splice(i + 1, 3, title); else st.tokens.splice(i + 1, 0, title);
+  }
+});
+const fence = md.renderer.rules.fence;
 Object.assign(md.renderer.rules, {
+  fence: (t, i, o, env, self) => `<div class="codebox"><span>${esc(t[i].info.trim().split(/\s/)[0] || 'code')}</span><button type="button" class="copy">Copy</button>${fence(t, i, o, env, self)}</div>\n`,
+  callout_title: (t, i, o, env) => `<p class="ctitle">${t[i].meta.blank ? t[i].meta.name : md.renderer.renderInline(t[i].children, o, env)}</p>\n`,
   math: (t, i) => math(t[i].content, t[i].meta.display),
   math_block: (t, i) => `<div class="mathblock">${math(t[i].content, true)}</div>\n`,
   wiki: (t, i, o, env) => `<a class="wiki${env.known?.(t[i].content) ? '' : ' new'}" href="#" data-wiki="${esc(t[i].content)}">${esc(t[i].meta.label || t[i].content)}</a>`,
@@ -99,6 +127,7 @@ function picture(src, alt, env) {
 }
 
 export const toHtml = (text, env = {}) => md.render(text, env);
+export const inlineHtml = (text, env = {}) => md.renderInline(text, env);
 
 /* the notes a text links to */
 export const wikiLinks = text => [...text.replace(/```[\s\S]*?```|`[^`\n]*`/g, '').matchAll(/(?<!!)\[\[([^\[\]|\n]+)(?:\|[^\[\]\n]+)?\]\]/g)].map(m => m[1].trim());
@@ -162,8 +191,9 @@ export function mdToTex(text, title) {
       case 'bullet_list_close': body += '\\end{itemize}\n\n'; break;
       case 'ordered_list_close': body += '\\end{enumerate}\n\n'; break;
       case 'list_item_open': body += '\\item '; break;
-      case 'blockquote_open': body += '\\begin{quote}\n'; break;
-      case 'blockquote_close': body = body.trimEnd() + '\n\\end{quote}\n\n'; break;
+      case 'callout_title': use.add('\\usepackage{tcolorbox}'); body += `\\begin{tcolorbox}[title={${t.meta.blank ? t.meta.name : inline(t.children)}}]\n`; break;
+      case 'blockquote_open': if (t.meta?.callout) break; body += '\\begin{quote}\n'; break;
+      case 'blockquote_close': body = body.trimEnd() + `\n\\end{${t.meta?.callout ? 'tcolorbox' : 'quote'}}\n\n`; break;
       case 'fence': case 'code_block': body += `\\begin{verbatim}\n${t.content.replace(/\n?$/, '\n')}\\end{verbatim}\n\n`; break;
       case 'math_block': body += /^\\begin\{(align|gather|equation|multline)/.test(t.content) ? t.content + '\n\n' : `\\[\n${t.content}\n\\]\n\n`; break;
       case 'hr': body += '\\bigskip\\hrule\\bigskip\n\n'; break;
@@ -206,7 +236,7 @@ export function texToMd(src) {
   for (let i = 0, was; i < 6 && was !== s; i++) {
     was = s;
     s = s.replace(/\\textbf\{([^{}]*)\}/g, '**$1**').replace(/\\(?:emph|textit)\{([^{}]*)\}/g, '*$1*').replace(/\\texttt\{([^{}]*)\}/g, '`$1`')
-      .replace(/\\sout\{([^{}]*)\}/g, '~~$1~~').replace(/\\href\{([^{}]*)\}\{([^{}]*)\}/g, '[$2]($1)').replace(/\\url\{([^{}]*)\}/g, '<$1>')
+      .replace(/\\sout\{([^{}]*)\}/g, '~~$1~~').replace(/\\colorbox\{yellow\}\{([^{}]*)\}/g, '==$1==').replace(/\\underline\{([^{}]*)\}/g, '$1').replace(/\\href\{([^{}]*)\}\{([^{}]*)\}/g, '[$2]($1)').replace(/\\url\{([^{}]*)\}/g, '<$1>')
       .replace(/\\(section|subsection|subsubsection|paragraph)\*?\{([^{}]*)\}/g, (_, k, t) => '\n\n' + '#'.repeat({section: 1, subsection: 2, subsubsection: 3, paragraph: 4}[k]) + ` ${t}\n\n`)
       .replace(/\\caption\{([^{}]*)\}/g, '*$1*').replace(/\\footnote\{([^{}]*)\}/g, ' ($1)');
   }
@@ -218,6 +248,7 @@ export function texToMd(src) {
     s = s.slice(0, m.index) + '\n\n' + keep(text) + '\n\n' + s.slice(m.index + m[0].length);
   }
   s = s.replace(/\\begin\{(quote|quotation)\}([\s\S]*?)\\end\{\1\}/g, (_, e, c) => '\n\n' + c.trim().replace(/^/gm, '> ') + '\n\n');
+  s = s.replace(/\\begin\{tcolorbox\}(?:\[(?:title=)?\{?([^\]}]*)\}?\])?([\s\S]*?)\\end\{tcolorbox\}/g, (_, t, c) => `\n\n> [!${/^\w+$/.test(t || '') ? t.toLowerCase() : 'note'}] ${/^\w+$/.test(t || '') ? '' : t || ''}`.trimEnd() + '\n' + c.trim().replace(/^/gm, '> ') + '\n\n');
   while (/\u0001\d+\u0002/.test(s)) s = s.replace(/\u0001(\d+)\u0002/g, (_, i) => kept[i].includes('$') || kept[i].startsWith('`') ? kept[i].replace(/\$/g, '\u0003') : kept[i]);
   s = s.replace(/^(?!```)[^`\u0003]*$/gm, l => l.replace(/\\\\\s*$/, '').replace(/\\([$&#%_{}])/g, '$1').replace(/\\text(backslash|asciitilde|asciicircum)\{\}/g, (_, k) => ({backslash: '\\', asciitilde: '~', asciicircum: '^'}[k])));
   return s.replace(/\u0003/g, '$').replace(/``([^`']*)''/g, '"$1"').replace(/\n{3,}/g, '\n\n').trim() + '\n';

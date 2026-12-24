@@ -4,7 +4,7 @@ export { EditorView, ViewPlugin, Decoration, WidgetType, keymap, drawSelection, 
 export { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo } from '@codemirror/commands';
 export { HighlightStyle, LanguageDescription, StreamLanguage, LanguageSupport, bracketMatching, ensureSyntaxTree, foldGutter, foldKeymap, foldService, indentUnit, syntaxHighlighting, syntaxTree } from '@codemirror/language';
 export { search, searchKeymap, highlightSelectionMatches, openSearchPanel } from '@codemirror/search';
-export { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap, snippetCompletion, startCompletion } from '@codemirror/autocomplete';
+export { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap, snippet, snippetCompletion, startCompletion } from '@codemirror/autocomplete';
 export { setDiagnostics, lintGutter } from '@codemirror/lint';
 export { markdown, markdownLanguage, markdownKeymap } from '@codemirror/lang-markdown';
 export { tags, styleTags, highlightCode, classHighlighter, tagHighlighter } from '@lezer/highlight';
