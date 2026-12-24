@@ -1,0 +1,33 @@
+:root{--blue:#0078bf;--yellow:#ffd400;--ink:#141414;--pink:#ff3fa8}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--blue)}
+body{color:#fff;font:500 16px/1.35 Saira,system-ui,sans-serif;touch-action:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;user-select:none;-webkit-user-select:none;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#rule,#match{position:fixed;inset:0}
+canvas{position:absolute;left:0;top:0}
+.note{position:absolute;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.note.on-blade{color:var(--ink);flex-direction:column;justify-content:center;text-align:center}
+.note.line{flex-wrap:nowrap;white-space:nowrap;font-size:14px;flex-direction:row}
+button{font:600 16px/1 Saira,system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation;transition:transform .12s,box-shadow .12s}
+.on-blade button{background:transparent;line-height:1.2}
+.line button{min-height:36px;padding:4px 12px;font-size:14px}
+button.main{background:var(--yellow)}
+@media (hover:hover){button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}}
+button:active{transform:translate(1px,1px);box-shadow:none}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.card{position:absolute;z-index:1;background:#fff}
+.edge{position:absolute;touch-action:none;outline-offset:-8px}
+.edge::before,.edge::after{content:"";position:absolute;background:var(--pink)}
+.across .edge{top:0;bottom:0;right:-24px;width:48px;cursor:ew-resize}
+.across .edge::before{top:0;bottom:0;right:24px;width:2px}
+.across .edge::after{top:50%;right:4px;width:20px;height:56px;margin-top:-28px;border-radius:0 8px 8px 0}
+.down .edge{left:0;right:0;bottom:-24px;height:48px;cursor:ns-resize}
+.down .edge::before{left:0;right:0;bottom:24px;height:2px}
+.down .edge::after{left:120px;bottom:4px;height:20px;width:56px;margin-left:-28px;border-radius:0 0 8px 8px}
+.panel{z-index:2;position:absolute;display:flex;flex-direction:column;gap:14px;max-width:420px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:360px){.row{gap:6px}.row button{padding:8px 9px;font-size:15px}}
+#less,#more{width:48px;font-size:22px;padding:0}
+@media (prefers-reduced-motion:reduce){button{transition:none}}

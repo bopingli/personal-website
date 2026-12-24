@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Pinch zoom is off on purpose: a ruler that has been zoomed is wrong. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ruler</title>
+<meta name="description" content="A real-size ruler for whatever screen you are on, in centimetres and inches.">
+<meta name="theme-color" content="#0078bf">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700&family=Saira:wght@500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="rule">
+  <h1 class="sr">Real-size ruler in centimetres and inches</h1>
+  <canvas id="blade" aria-hidden="true"></canvas>
+  <div class="note" id="note">
+    <p id="status" role="status"></p>
+    <button type="button" id="open"></button>
+  </div>
+</main>
+
+<section id="match" aria-labelledby="how" hidden>
+  <div class="card" id="card"><div class="edge" id="edge" role="slider" tabindex="0" aria-label="Card edge" aria-valuemin="1" aria-valuemax="40"></div></div>
+  <div class="panel" id="panel">
+    <p id="how"></p>
+    <div class="row">
+      <button type="button" id="less" aria-label="Slightly smaller">&minus;</button>
+      <button type="button" id="more" aria-label="Slightly bigger">+</button>
+      <button type="button" id="done" class="main">It matches</button>
+      <button type="button" id="cancel">Cancel</button>
+    </div>
+  </div>
+</section>
+<script src="scale.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
