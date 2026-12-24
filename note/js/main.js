@@ -299,8 +299,10 @@ $('b-tex').onclick = () => create('tex', folderNow());
 const folderNow = () => note?.folder ? {folder: note.folder} : {};
 
 /* ---- title, counts, links ---- */
-const fitTitle = () => { const t = $('title'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
-addEventListener('resize', () => note && fitTitle());
+/* as tall as its text; measured again whenever it appears or its width changes */
+const fitTitle = () => { const t = $('title'); t.style.height = 'auto'; t.style.height = t.scrollHeight ? t.scrollHeight + 'px' : ''; };
+let titleWide = 0;
+new ResizeObserver(([e]) => { const w = e.contentRect.width; if (w !== titleWide) { titleWide = w; if (w) requestAnimationFrame(fitTitle); } }).observe($('title'));
 document.fonts?.ready.then(() => note && fitTitle());
 $('title').oninput = e => { if (/\n/.test(e.target.value)) e.target.value = e.target.value.replace(/\s*\n\s*/g, ' '); fitTitle(); if (note) document.title = `${e.target.value || 'Untitled'} · note`; };
 $('title').onchange = e => {
