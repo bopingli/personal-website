@@ -61,5 +61,17 @@
     "photo": "tao-261224064340.webp",
     "w": 1400,
     "h": 787
+  },
+  {
+    "id": "bleaching-shirts",
+    "name": "Bleaching shirts",
+    "words": "Fun and easy, but hard to get straight lines. On this attempt I think it came out well.",
+    "date": "2026-12-24",
+    "rating": 4,
+    "category": "Activities",
+    "alt": "A black T-shirt with a horned, masked figure holding a long needle, drawn in orange bleach lines",
+    "photo": "bleaching-shirts-261224064857.webp",
+    "w": 874,
+    "h": 866
   }
 ]
