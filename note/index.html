@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>note.boping.li</title>
+<meta name="description" content="Boping Li's notebook: Markdown notes and LaTeX documents.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dce8d3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a231d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="vendor/katex.css">
+<link rel="stylesheet" href="app.css">
+<link rel="modulepreload" href="vendor/lib.js">
+</head>
+<body>
+<aside class="side" id="side" aria-label="Notes">
+  <header>
+    <h1>note</h1>
+    <button class="ib" id="b-close" type="button" aria-label="Hide the list"></button>
+  </header>
+  <div class="find"><input type="search" id="find" placeholder="Search notes" aria-label="Search notes" autocomplete="off" spellcheck="false"></div>
+  <div class="new"><button type="button" id="b-md">New note</button><button type="button" id="b-tex">New LaTeX</button></div>
+  <nav id="list" aria-label="All notes"></nav>
+  <footer><button type="button" id="b-sync"></button></footer>
+</aside>
+<button class="veil" id="veil" type="button" tabindex="-1" aria-label="Hide the list" hidden></button>
+<main id="main">
+  <header class="bar">
+    <button class="ib" id="b-open" type="button" aria-label="Show the list"></button>
+    <input id="title" aria-label="Title" placeholder="Untitled" autocomplete="off" enterkeyhint="done">
+    <div class="seg" id="kind" role="group" aria-label="Written in"><button type="button" data-kind="md">Markdown</button><button type="button" data-kind="tex">LaTeX</button></div>
+    <div class="seg" id="view" role="group" aria-label="View"><button type="button" data-view="write">Write</button><button type="button" data-view="both">Both</button><button type="button" data-view="read">Read</button></div>
+    <button class="ib" id="b-insert" type="button" aria-label="Insert" aria-haspopup="menu"></button>
+    <button class="ib" id="b-more" type="button" aria-label="Note menu" aria-haspopup="menu"></button>
+  </header>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Files in this document" hidden></div>
+  <section class="work" id="work">
+    <div class="write" id="write"></div>
+    <div class="grip" id="grip" role="separator" aria-orientation="vertical" aria-label="Resize" tabindex="0"></div>
+    <div class="read" id="read">
+      <div class="pdfbar" id="pdfbar">
+        <button type="button" id="b-problems" aria-expanded="false"></button>
+        <span class="gap"></span>
+        <button class="ib" type="button" id="b-find" aria-label="Show the cursor's line on the page" title="Show the cursor's line on the page"></button>
+        <button class="ib" type="button" id="b-out" aria-label="Zoom out"></button>
+        <button type="button" id="b-fit" title="Fit the width">Fit</button>
+        <button class="ib" type="button" id="b-in" aria-label="Zoom in"></button>
+        <button type="button" id="b-pdf"><span>Download </span>PDF</button>
+      </div>
+      <ul class="problems" id="problems" hidden></ul>
+      <div class="desk" id="desk"></div>
+      <article class="page" id="page"></article>
+    </div>
+  </section>
+  <footer class="foot"><button type="button" id="b-links" hidden></button><span id="count"></span><span class="gap"></span><span id="saved" role="status"></span></footer>
+</main>
+<div class="menu" id="menu" role="menu" hidden></div>
+<dialog id="dialog"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<input type="file" id="pick" multiple hidden>
+<noscript>This notebook needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
