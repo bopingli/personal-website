@@ -1,4 +1,4 @@
-/* samples.js: what a browser with no notes starts with. They go away when you sign in, unless edited. */
+/* samples.js: the two notes an empty notebook starts with. */
 export const WELCOME = `Write here and it looks finished as you go. Press **Insert**, or type / on a new line, to add anything you see on this page.
 
 - [x] Open the notebook

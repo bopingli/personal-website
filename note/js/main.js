@@ -1,4 +1,4 @@
-/* main.js: the page around the editor: list, title, views, menus, files, signing in. */
+/* main.js: the page around the editor: list, title, views, menus, files, the door. */
 
 import * as store from './store.js';
 import * as cloud from './cloud.js';
@@ -145,7 +145,7 @@ function flush() {
   clearTimeout(saveTimer);
   if (!note) return;
   const saved = store.get(note.id);
-  if (file) { const f = store.get(file.id); if (f && fileDirty(f)) store.put({id: f.id, text: file.text}); return; }
+  if (file) { const f = store.get(file.id); if (f && fileDirty(f)) store.put({id: f.id, text: file.text, sample: false}); return; }
   if (saved && saved.body !== note.body) store.put({id: note.id, body: note.body, sample: false});
   if (note.type === 'md' && shown() !== 'write') drawPage();
 }
@@ -700,7 +700,7 @@ function shortcuts() {
   ask('Keyboard shortcuts', '', [['Close', '']], [el('dl', {className: 'keys'}, ...rows.flatMap(([a, k]) => [el('dt', {textContent: a}), el('dd', {}, el('kbd', {textContent: k}))]))]);
 }
 addEventListener('keydown', e => {
-  if ($('dialog').open) return;
+  if ($('dialog').open || locked()) return;
   const mod = MAC ? e.metaKey : e.ctrlKey, k = e.key.toLowerCase();
   if (mod && !e.altKey && !e.shiftKey && (k === 'p' || k === 'o')) { e.preventDefault(); side(true); $('find').focus(); $('find').select(); }
   else if (mod && !e.shiftKey && k === 's') { e.preventDefault(); flush(); store.sync(); if (note?.type === 'tex') compile(0); }
@@ -709,67 +709,72 @@ addEventListener('keydown', e => {
   else if (e.altKey && e.code === 'KeyN' && !mod) { e.preventDefault(); create('md', folderNow()); }
 }, true);
 
-/* ---- signing in ---- */
+/* ---- the door: "It's me", or off to boping.li ---- */
 const STATE = {
-  local: ['Sign in to sync', 'Saved on this device'], saving: ['Syncing', 'Saving'], saved: ['Synced', 'Saved'], offline: ['Can’t reach sync', 'Saved on this device'],
-  error: ['Sync has a problem', 'Saved on this device'], expired: ['Sign in again to sync', 'Saved on this device'], full: ['Storage is full', 'Not saved: storage is full'], nodisk: ['Sign in to sync', 'Not saved on this device']
+  local: ['', ''], expired: ['', ''], nodisk: ['', ''], saving: ['Syncing', 'Saving'], saved: ['Synced', 'Saved'], offline: ['Can’t reach sync', 'Saved on this device'],
+  error: ['Sync has a problem', 'Saved on this device'], full: ['Storage is full', 'Not saved: storage is full']
 };
 function drawState() {
   const {state} = store.status();
   $('b-sync').textContent = STATE[state][0]; $('b-sync').dataset.state = state;
   $('saved').textContent = STATE[state][1]; $('saved').className = /^Not/.test(STATE[state][1]) ? 'bad' : '';
+  if (!store.signedIn()) shut();
 }
-$('b-sync').onclick = () => store.signedIn() ? account() : signIn();
-async function account() {
+const locked = () => document.body.classList.contains('locked');
+function shut() {
+  if (locked()) return;
+  flush();
+  if ($('dialog').open) $('dialog').close('');
+  $('menu').hidden = $('toast').hidden = true;
+  document.body.classList.add('locked');
+  document.title = 'note.boping.li';
+  $('door').hidden = false; $('door-err').textContent = ''; $('phrase').value = '';
+  $('phrase').focus();
+}
+$('door').onsubmit = async e => {
+  e.preventDefault();
+  // typed loosely, like life.boping.li: "It's Boping" and "itsboping" are the same
+  const said = $('phrase').value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!said) return $('phrase').focus();
+  $('b-me').disabled = true; $('door-err').textContent = '';
+  try {
+    const r = await cloud.login(said);
+    if (r.error === 'wrong') return location.assign($('b-not').href);
+    if (!r.token) throw new Error(r.error);
+    await store.begin(r.token);
+    if (store.blank()) examples();
+    if (store.signedIn()) enter();
+  } catch (x) {
+    console.error(x);
+    $('door-err').textContent = 'Can’t check right now. Your notes are safe. Try again in a few minutes.';
+  } finally { $('b-me').disabled = false; }
+};
+// coming back with the Back button after being sent away
+addEventListener('pageshow', e => { if (e.persisted) { $('b-me').disabled = false; $('phrase').value = ''; } });
+function enter() {
+  $('door').hidden = true;
+  document.body.classList.remove('locked');
+  note = file = null;
+  drawState(); list(); home();
+}
+$('b-sync').onclick = async () => {
   const {state, pending} = store.status();
-  const text = state === 'saved' ? 'Everything here is also on your other signed-in devices.' : state === 'offline' ? `The sync server isn’t answering. ${pending ? 'Your changes are safe on this device and will go up when it does.' : ''}` : 'Your latest changes are on their way.';
-  const a = await ask('Your notes', text, [['Sync now', 'sync', 'main'], ['Download all notes', 'zip'], ['Sign out', 'out']]);
+  const text = state === 'saved' ? 'Everything here is also on your other devices.' : state === 'offline' ? `The sync server isn’t answering. ${pending ? 'Your changes are safe on this device and will go up when it does.' : ''}` : 'Your latest changes are on their way.';
+  const a = await ask('Your notes', text, [['Sync now', 'sync', 'main'], ['Download all notes', 'zip'], ['Lock', 'lock']]);
   if (a === 'sync') store.sync();
   if (a === 'zip') downloadAll();
-  if (a === 'out') {
-    if (await ask('Sign out here?', 'The notes come off this device. They stay on your others.', [['Sign out', 'yes', 'main'], ['Cancel', '']]) !== 'yes') return;
+  if (a === 'lock') {
+    if (await ask('Lock this device?', 'The notes come off this device and stay online. Say “It’s me” to get them back.', [['Lock', 'yes', 'main'], ['Cancel', '']]) !== 'yes') return;
     flush();
-    if (!await store.end()) toast('Some changes haven’t reached the server yet, so you’re still signed in.');
+    if (!await store.end()) toast('Some changes haven’t reached the server yet, so this device stays open.');
+    else location.reload();
   }
-}
-async function signIn() {
-  const d = $('dialog');
-  let fresh = false;
-  try { fresh = !(await cloud.ready()); }
-  catch { if (await ask('Sync isn’t answering', 'Your notes are safe on this device. Try again in a few minutes.', [['Close', ''], ['Download all notes', 'zip']]) === 'zip') downloadAll(); return; }
-  const pass = el('input', {id: 'd-pass', type: 'password', required: true, autocomplete: fresh ? 'new-password' : 'current-password'}), again = el('input', {id: 'd-again', type: 'password', required: true, autocomplete: 'new-password'});
-  const user = el('input', {type: 'text', name: 'username', value: 'note.boping.li', autocomplete: 'username', hidden: true}), err = el('p', {className: 'err'}), go = el('button', {type: 'submit', className: 'main', textContent: fresh ? 'Set the password' : 'Sign in'});
-  err.setAttribute('role', 'alert');
-  const form = el('form', {}, el('h2', {textContent: fresh ? 'Choose a password' : 'Sign in'}),
-    el('p', {textContent: fresh ? 'It keeps these notes yours. Use at least 10 characters, and not the phrase from your other sites.' : 'Notes on this device join the ones you have online.'}), user,
-    el('label', {htmlFor: 'd-pass', textContent: 'Password'}), pass, ...(fresh ? [el('label', {htmlFor: 'd-again', textContent: 'Same again'}), again] : []), err,
-    el('div', {className: 'acts'}, go, el('button', {type: 'button', textContent: 'Cancel', onclick: () => d.close('')})));
-  form.onsubmit = async e => {
-    e.preventDefault();
-    if (fresh && pass.value.length < 10) { err.textContent = 'Use at least 10 characters.'; return pass.focus(); }
-    if (fresh && pass.value !== again.value) { err.textContent = 'The two don’t match.'; return again.focus(); }
-    go.disabled = true; err.textContent = '';
-    try {
-      const r = await (fresh ? cloud.setup : cloud.login)(pass.value);
-      if (r.token) {
-        flush();
-        d.close('');
-        await store.begin(r.token);
-        if (!note || !store.get(note.id)) home();
-        if (fresh) toast('Password set. Use it to sign in on your other devices.');
-        return;
-      }
-      err.textContent = {wrong: 'That isn’t the password.', wait: 'Too many tries. Wait 10 minutes.', taken: 'A password has already been set. Close this and sign in with it.', setup: 'No password has been set yet. Close this and try again.', short: 'Use at least 10 characters.'}[r.error];
-      pass.select();
-    } catch { err.textContent = 'The sync server isn’t answering. Try again in a moment.'; }
-    go.disabled = false;
-  };
-  d.replaceChildren(form); d.onclose = null; d.showModal(); pass.focus();
-}
+};
 
 /* ---- keeping up with the store ---- */
 store.subscribe((what, id) => {
   if (what === 'state') return drawState();
+  if (locked()) return;
   if (what === 'conflict') { toast('This note was also changed on another device. Both versions are kept.', 'Show', () => open(id)); return list(); }
   if (what === 'remote' && note) {
     const now = store.get(note.id);
@@ -791,7 +796,7 @@ function home() {
   const want = location.hash.slice(1) || ls('last'), n = store.get(want), pickOne = n && !n.trashed ? n : live().sort((a, b) => b.updated - a.updated)[0];
   if (pickOne) open(pickOne.id); else { draw(); side(true); }
 }
-addEventListener('hashchange', () => { const n = store.get(location.hash.slice(1)); if (n && n.id !== note?.id) open(n.id); });
+addEventListener('hashchange', () => { if (locked()) return; const n = store.get(location.hash.slice(1)); if (n && n.id !== note?.id) open(n.id); });
 
 /* ---- buttons in the bar, resizing ---- */
 $('kind').onclick = e => { const k = e.target.dataset.kind; if (k && note) setKind(k); };
@@ -815,15 +820,16 @@ if (vv) {
 }
 
 /* ---- begin ---- */
-await store.open();
-if (!store.notes().length && !store.signedIn()) {
+// an empty notebook starts with two notes that show the place around
+function examples() {
   const now = Date.now();
   const doc = store.put({id: store.uid(), kind: 'note', type: 'tex', title: 'RC low-pass filter', folder: '', body: SAMPLE_TEX, sample: true, created: now});
   store.put({id: store.uid(), kind: 'file', note: doc.id, name: 'refs.bib', mime: 'text/plain', text: SAMPLE_BIB, sample: true});
   ls('last', store.put({id: store.uid(), kind: 'note', type: 'md', title: 'Start here', folder: '', body: WELCOME, sample: true, created: now}).id);
 }
-for (const n of store.notes()) if (n.sample && n.type === 'md' && n.title === 'Start here' && n.body !== WELCOME) store.put({id: n.id, body: WELCOME});
+await store.open();
 side(!phone.matches && ls('side') !== 'off');
 drawState();
-home();
+if (store.signedIn()) home();
 document.body.classList.add('ready');
+if (locked()) $('phrase').focus();

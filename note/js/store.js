@@ -46,6 +46,8 @@ export const get = id => { const it = items.get(id); return it && !it.deleted ? 
 export const notes = () => [...items.values()].filter(i => i.kind === 'note' && !i.deleted);
 export const files = note => [...items.values()].filter(i => i.kind === 'file' && i.note === note && !i.deleted).sort((a, b) => a.name.localeCompare(b.name));
 export const signedIn = () => !!token;
+// reached the server, and it has never held a note
+export const blank = () => state === 'saved' && !since && !items.size;
 export const status = () => ({state, pending: [...items.values()].filter(i => i.dirty).length});
 
 /* ---- writing ---- */
@@ -133,13 +135,13 @@ async function run() {
 }
 function expired() { token = null; setKv('token', null); state = 'expired'; tell('state'); }
 
-/* ---- signing in and out ---- */
+/* ---- unlocking and locking ---- */
 export async function begin(tok) {
   token = tok; since = 0;
   await setKv('token', tok); setKv('since', 0);
-  // the untouched examples were only there to show the place around
-  for (const it of [...items.values()]) if (it.sample) { if (it.kind === 'note') files(it.id).forEach(f => forget(f.id)); forget(it.id); }
-  // after an expired sign-in the server decides again which versions are current
+  // examples nobody touched don't join the real notes (ones already online come straight back)
+  for (const it of [...items.values()]) if (it.sample && !files(it.id).some(f => !f.sample)) { if (it.kind === 'note') files(it.id).forEach(f => forget(f.id)); forget(it.id); }
+  // after an expired token the server decides again which versions are current
   state = 'saving'; tell('state'); tell('remote');
   await sync();
 }
@@ -149,9 +151,14 @@ export async function end() {
   const tok = token;
   token = null; since = 0;
   items.clear();
-  if (db) { table('items', 'readwrite').clear(); table('kv', 'readwrite').clear(); }
+  // the page reloads after this, which would cut off anything still being wiped
+  if (db) await new Promise((ok, no) => {
+    const t = db.transaction(['items', 'kv'], 'readwrite');
+    t.objectStore('items').clear(); t.objectStore('kv').clear();
+    t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error);
+  });
   state = 'local';
-  cloud.logout(tok).catch(() => {});
+  await cloud.logout(tok).catch(() => {});
   tell('state'); tell('remote');
   return true;
 }

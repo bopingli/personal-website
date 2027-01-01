@@ -17,6 +17,14 @@
 <link rel="modulepreload" href="vendor/lib.js">
 </head>
 <body>
+<form class="door" id="door" hidden>
+  <h1><span>note</span></h1>
+  <label for="phrase">This is Boping’s notebook. If that’s you, say so.</label>
+  <input type="text" name="username" value="note.boping.li" autocomplete="username" hidden>
+  <input type="password" id="phrase" autocomplete="current-password" placeholder="The phrase" aria-describedby="door-err">
+  <div><button type="submit" id="b-me">It’s me</button><a id="b-not" href="https://www.boping.li/">It’s not</a></div>
+  <p class="bad" id="door-err" role="alert"></p>
+</form>
 <aside class="side" id="side" aria-label="Notes">
   <header>
     <h1><span>note</span></h1>

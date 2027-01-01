@@ -1,5 +1,5 @@
 /* cloud.js: the note_* functions in schema.sql. The publishable key is public by design: on its own
-   it can read nothing, because every function also wants the token a device gets by signing in. */
+   it can read nothing, because every function also wants the token a device gets for the phrase. */
 
 const BASE = 'https://vaeebsvvdsoezaocbquu.supabase.co/rest/v1/rpc/';
 const KEY = 'sb_publishable_QnCZpUGAXv-KDmwpJhFR9Q_YZ-r7QW2';
@@ -24,9 +24,14 @@ async function rpc(fn, args = {}) {
   return t ? JSON.parse(t) : null;
 }
 
-export const ready = () => rpc('note_ready');
-export const setup = pass => rpc('note_setup', {pass});
-export const login = pass => rpc('note_login', {pass});
+// "It's me": the phrase the other sites use. It doubles as the password here, set the first time it's given.
+export async function login(phrase) {
+  if (!await rpc('check_pass', {pass: phrase})) return {error: 'wrong'};
+  const pass = 'its me: ' + phrase, r = await rpc('note_login', {pass});
+  const got = r.error === 'setup' ? await rpc('note_setup', {pass}) : r;
+  // the right phrase, but the notes still have an older one: see the top of schema.sql
+  return got.error === 'wrong' ? {error: 'changed'} : got;
+}
 export const logout = tok => rpc('note_logout', {tok});
 export const pull = (tok, since) => rpc('note_pull', {tok, since});
 export const push = (tok, id, kind, base, data, deleted) =>

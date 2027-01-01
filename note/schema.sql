@@ -2,11 +2,11 @@
 -- Run in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
 --
 -- Unlike life and design, nothing here is public. Both tables are closed, and every function below
--- needs a sign-in token. The notes have their own password, chosen on the site the first time it is
--- opened. It is not the "It's me" phrase the other sites use. Only a bcrypt hash of it is stored,
--- and only a SHA-256 of each device's token.
+-- needs a token. A device gets one for the "It's me" phrase: the page (js/cloud.js) asks life's
+-- check_pass() whether the phrase is right, then uses it here as the password, setting it the first time.
+-- Only a bcrypt hash of it is stored, and only a SHA-256 of each device's token.
 --
--- Forgot the password? The notes are safe. Run this, then choose a new one on the site straight away:
+-- Changed the phrase in life? The notes are safe. Run this, then say "It's me" here straight away:
 --   delete from public.note_auth; delete from public.note_tokens;
 
 create table if not exists public.note_items (
