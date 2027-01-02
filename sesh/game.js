@@ -371,7 +371,7 @@ async function handIn() {
     if (last && last.day === now && last.v === VER) { sending = false; adopt(last); refresh(); if (sheetIs === 'submit') board(); return; }
     const hist = Object.assign({}, last && last.v === VER ? last.hist : {}); if (last && last.day && last.v === VER) hist[last.day] = {score: last.score, run: last.run, v: VER}; Object.keys(hist).sort().slice(0, -7).forEach(k => delete hist[k]);
     await soon(ref.set({day: now, score, run, name, top: mem.top, hat: mem.hat, tone: mem.tone, v: VER, hist}), 15000); sending = false; r.sent = score; save(); refresh(); if (sheetIs === 'submit') board(); }
-  catch (e) { sending = false; b.disabled = false; b.textContent = X.submit; if (mode === 'result') results(true); err(e && e.code === 'slow' ? 'This is taking a while. It may still go through, so look at the scores in a minute.' : 'That didn’t go through. Check your connection and try again.'); }
+  catch (e) { sending = false; b.disabled = false; b.textContent = X.submit; if (mode === 'result') results(true); err(e && e.code === 'slow' ? 'This is taking a while. It may still go through, so look at the scores in a minute.' : e && e.code === 'name' ? 'That name can’t go on the board. Try another one.' : 'That didn’t go through. Check your connection and try again.'); }
 }
 
 /* ---------- loose pages ---------- */

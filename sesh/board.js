@@ -7,7 +7,7 @@
 const BASE = 'https://vaeebsvvdsoezaocbquu.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_QnCZpUGAXv-KDmwpJhFR9Q_YZ-r7QW2', MINE = 'sesh:rider', EVERY = 60000;
 async function rpc(fn, args) {
   const r = await fetch(BASE + fn, {method: 'POST', cache: 'no-store', headers: {apikey: KEY, 'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(args || {})});
-  if (!r.ok) throw Object.assign(new Error(fn + ' ' + r.status + ' ' + (await r.text().catch(() => '')).slice(0, 160)), {code: 'server'});
+  if (!r.ok) { const t = (await r.text().catch(() => '')).slice(0, 160); throw Object.assign(new Error(fn + ' ' + r.status + ' ' + t), {code: /name refused/.test(t) ? 'name' : 'server'}); }
   const t = await r.text(); return t ? JSON.parse(t) : null;
 }
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
