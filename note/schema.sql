@@ -1,4 +1,5 @@
 -- note.boping.li, kept in the same Supabase project as life.boping.li.
+-- Supabase refuses an update or delete without a where when the page calls it, so always write one.
 -- Run in Supabase: SQL Editor -> New query -> paste -> Run. Safe to run again.
 --
 -- Unlike life and design, nothing here is public. Both tables are closed, and every function below
@@ -76,10 +77,10 @@ begin
   if not found then return jsonb_build_object('error', 'setup'); end if;
   if a.fails >= 10 and a.last_fail > now() - interval '10 minutes' then return jsonb_build_object('error', 'wait'); end if;
   if a.hash <> crypt(coalesce(pass, ''), a.hash) then
-    update public.note_auth set last_fail = now(), fails = case when a.fails >= 10 then 1 else a.fails + 1 end;
+    update public.note_auth set last_fail = now(), fails = case when a.fails >= 10 then 1 else a.fails + 1 end where id = 1;
     return jsonb_build_object('error', 'wrong');
   end if;
-  update public.note_auth set fails = 0;
+  update public.note_auth set fails = 0 where id = 1;
   return jsonb_build_object('token', public.note_token_new());
 end $$;
 

@@ -740,13 +740,17 @@ $('door').onsubmit = async e => {
   try {
     const r = await cloud.login(said);
     if (r.error === 'wrong') return location.assign($('b-not').href);
-    if (!r.token) throw new Error(r.error);
+    if (!r.token) {
+      $('door-err').textContent = {wait: 'Too many wrong tries. Wait 10 minutes, then try again.', changed: 'That’s the right phrase, but the notes still have an older one. They need resetting in the database.'}[r.error] || 'The notes database gave an answer this page doesn’t know: ' + r.error;
+      return;
+    }
     await store.begin(r.token);
     if (store.blank()) examples();
     if (store.signedIn()) enter();
   } catch (x) {
     console.error(x);
-    $('door-err').textContent = 'Can’t check right now. Your notes are safe. Try again in a few minutes.';
+    $('door-err').textContent = x.status ? `The notes database has a problem (${x.message.slice(0, 120)}). Your notes are safe.`
+      : x.offline ? 'Can’t reach the notes database. Check the connection, or a blocker in this browser.' : `Something broke in this browser (${x.message}). Your notes are safe.`;
   } finally { $('b-me').disabled = false; }
 };
 // coming back with the Back button after being sent away

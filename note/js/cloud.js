@@ -18,7 +18,7 @@ async function rpc(fn, args = {}) {
   if (!r.ok) {
     const t = await r.text().catch(() => '');
     // 404: the tables aren't there yet; 5xx: the free project is asleep or waking up
-    throw Object.assign(new Error(`${fn} ${r.status} ${t.slice(0, 160)}`), {offline: r.status >= 500 || r.status === 404});
+    throw Object.assign(new Error(`${fn} ${r.status} ${t.slice(0, 160)}`), {status: r.status, offline: r.status >= 500 || r.status === 404});
   }
   const t = await r.text();
   return t ? JSON.parse(t) : null;
